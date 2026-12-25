@@ -292,8 +292,21 @@ npx vercel --prod   # put a new version online
 
 ## Use it from an AI app (MCP)
 
-The app has an MCP server at `/api/mcp`, in the file `app/api/mcp/route.ts`. It has one tool, `get_practice_text`. It
-gives the sentences of one lesson: `easy` is level A2, `hard` is B1 or B2.
+The app has an MCP server at `/api/mcp`, in the file `app/api/mcp/route.ts`. With it, an AI app can make exercises for
+you. Write, for example: “Make a Quillcrest exercise from these words: borrow, deadline, improve”. Then:
+
+1. The AI writes the exercise, and the app checks it. If something is wrong, the AI corrects it.
+2. You get a link. Open it in the browser where you practise.
+3. Look at the exercise and press **Import**. Before that, nothing changes in the app.
+
+The link works for about one day. On your own computer, it works until you stop the app. After you press **Import**, the
+exercise is saved in your browser like every other one.
+
+| Tool                 | What it does                                                                      |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `create_exercise`    | Checks a new exercise and gives the link                                          |
+| `get_exercise_rules` | Tells the AI how to write a good exercise, with the rules from `lib/ai-prompt.ts` |
+| `get_practice_text`  | Gives the sentences of one lesson: `easy` is level A2, `hard` is B1 or B2         |
 
 Only an app that knows your token can use it. Make a long random text for the token, for example with
 `openssl rand -hex 32`, and put it in `.env.local`. For Vercel, add it to the Environment Variables too, and deploy

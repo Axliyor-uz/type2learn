@@ -14,6 +14,7 @@ import { SmallButton, SmallLink } from "@/components/SmallButton";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
 import { aiPrompt, isPrompt, problemsForAi, WORDS_PER_EXERCISE } from "@/lib/ai-prompt";
+import { openExerciseLink } from "@/lib/exercise-link";
 import {
   exerciseFileName,
   exerciseText,
@@ -84,6 +85,26 @@ function NewExercise({ onImport }: { onImport: () => void }) {
   useEffect(() => {
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
+  }, []);
+
+  // A link from an AI app, which made the exercise with the MCP server.
+  const showLinked = useEffectEvent((result: { text: string } | { problem: string }) => {
+    window.history.replaceState(null, "", window.location.pathname);
+    change("text" in result ? result.text : "");
+    if ("problem" in result) setProblem(result.problem);
+  });
+  useEffect(() => {
+    let gone = false;
+    const look = async () => {
+      const result = await openExerciseLink(window.location.hash);
+      if (!gone && result) showLinked(result);
+    };
+    void look();
+    window.addEventListener("hashchange", look);
+    return () => {
+      gone = true;
+      window.removeEventListener("hashchange", look);
+    };
   }, []);
 
   return (

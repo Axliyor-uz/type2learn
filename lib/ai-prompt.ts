@@ -49,15 +49,8 @@ export const PROMPT_EXAMPLE: LessonFile = {
 const FENCE = "```";
 const FIRST_LINE = "I speak Uzbek and I am learning English. My level is about B1.";
 
-const PROMPT = `${FIRST_LINE} I practise with an app: I listen to words and sentences, and I type them. Please make exercises for this app from my new words. The words are at the end of this message. If there are no words, ask me for them.
-
-# How to work
-- Make one exercise from the first ${WORDS_PER_EXERCISE} words. Answer only with its JSON, in one ${FENCE}json code block, and stop.
-- When I write "next", make a new exercise from the next ${WORDS_PER_EXERCISE} words, until all words are used. If only 1 to 5 words would be left, take them too.
-- Every word gets its own item. Do not leave out a word, and do not shorten the JSON with "..." or a comment.
-- If there is a translation next to a word, use this meaning. Correct spelling mistakes in my words.
-
-# items: every word with its own sentence
+/** How to write a good exercise. The MCP server gives these rules to an AI app too. */
+export const WRITING_RULES = `# items: every word with its own sentence
 - word: the basic form, without "to", "a" or "the".
 - partOfSpeech: for example noun, verb, phrasal verb, adjective, adverb or expression.
 - ipa: British pronunciation between slashes.
@@ -78,7 +71,17 @@ Every new word must be in at least one mixed sentence. From the second exercise 
 - Start easy, and get a little harder.
 - Use different tenses, questions and negative sentences. Do not start every sentence with "I".
 - I also hear the sentences without the text. So write numbers as words, and use no names of people, no abbreviations, no brackets and no quotation marks.
-- Write correct, natural Uzbek in Latin script.
+- Write correct, natural Uzbek in Latin script.`;
+
+const PROMPT = `${FIRST_LINE} I practise with an app: I listen to words and sentences, and I type them. Please make exercises for this app from my new words. The words are at the end of this message. If there are no words, ask me for them.
+
+# How to work
+- Make one exercise from the first ${WORDS_PER_EXERCISE} words. Answer only with its JSON, in one ${FENCE}json code block, and stop.
+- When I write "next", make a new exercise from the next ${WORDS_PER_EXERCISE} words, until all words are used. If only 1 to 5 words would be left, take them too.
+- Every word gets its own item. Do not leave out a word, and do not shorten the JSON with "..." or a comment.
+- If there is a translation next to a word, use this meaning. Correct spelling mistakes in my words.
+
+${WRITING_RULES}
 
 # Format
 Use exactly the fields from this short example. version is always 1. id and title are new for every exercise: the topic and a number. id has only a-z, 0-9 and "-". level is A2, B1 or B2.
