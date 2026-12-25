@@ -290,6 +290,28 @@ npx vercel          # the first time: log in and answer the questions
 npx vercel --prod   # put a new version online
 ```
 
+## Use it from an AI app (MCP)
+
+The app has an MCP server at `/api/mcp`, in the file `app/api/mcp/route.ts`. It has one tool, `get_practice_text`. It
+gives the sentences of one lesson: `easy` is level A2, `hard` is B1 or B2.
+
+Only an app that knows your token can use it. Make a long random text for the token, for example with
+`openssl rand -hex 32`, and put it in `.env.local`. For Vercel, add it to the Environment Variables too, and deploy
+again. Without a token the server answers to nobody.
+
+```bash
+MCP_TOKEN=...
+```
+
+To connect Claude Code, start the app and run this with your token. For the version on Vercel, use its address in place
+of `http://localhost:3000`.
+
+```bash
+claude mcp add --transport http quillcrest http://localhost:3000/api/mcp --header "Authorization: Bearer YOUR_TOKEN"
+```
+
+This token is secret, so do not share it, and do not start its name with `NEXT_PUBLIC_`.
+
 ## Change the code
 
 ```bash
@@ -299,7 +321,7 @@ npm test        # only the tests
 
 | Folder         | What is inside                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------ |
-| `app/`         | The pages. `(main)` has the menu, `practice` is full screen                                      |
+| `app/`         | The pages. `(main)` has the menu, `practice` is full screen, `api/mcp` is the MCP server         |
 | `components/`  | The screen parts. `practice/` is the game, `pages/` are the other pages                          |
 | `data/lessons` | The lessons of the app                                                                           |
 | `lib/`         | The rules: checking answers, points, review, lesson format, stats. Almost all are pure functions |
