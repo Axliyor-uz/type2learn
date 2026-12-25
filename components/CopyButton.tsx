@@ -31,14 +31,21 @@ export function CopyButton({ text, children, showKey }: CopyButtonProps) {
 
   return (
     <div>
-      <Button kind="main" shortcut={showKey ? "C" : undefined} onClick={copy}>
-        {/* Both texts are in one place, so the button keeps its size. */}
-        <span className="grid text-center *:[grid-area:1/1]">
-          <span className={cx(copied && "opacity-0")}>{children}</span>
-          <span aria-hidden className={cx(!copied && "opacity-0")}>
-            Copied
+      <Button
+        kind="main"
+        shortcut={showKey ? "C" : undefined}
+        onClick={copy}
+        // Both texts are in one place, so the button keeps its size.
+        content={
+          <span className="grid text-center *:[grid-area:1/1]">
+            <span className={cx(copied && "opacity-0")}>{children}</span>
+            <span aria-hidden className={cx(!copied && "opacity-0")}>
+              Copied
+            </span>
           </span>
-        </span>
+        }
+      >
+        {children}
       </Button>
       <p role="status" className={result === "failed" ? "mt-2 text-sm text-bad" : "sr-only"}>
         {copied && "Copied"}

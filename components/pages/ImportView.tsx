@@ -1,7 +1,11 @@
 "use client";
 
+import { Banner } from "@astryxdesign/core/Banner";
+import { Card } from "@astryxdesign/core/Card";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "next/navigation";
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Button, ButtonLink } from "@/components/Button";
 import { CopyButton } from "@/components/CopyButton";
 import { FileButton } from "@/components/FileButton";
@@ -85,11 +89,12 @@ function NewExercise({ onImport }: { onImport: () => void }) {
   return (
     <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
       <div>
-        <textarea
-          aria-label="Your exercise as JSON"
+        <TextArea
+          label="Your exercise as JSON"
+          isLabelHidden
           placeholder="Paste the exercise here (Ctrl + V)"
           value={source}
-          onChange={(event) => change(event.target.value)}
+          onChange={change}
           onFocus={() => setWriting(true)}
           onBlur={() => setWriting(false)}
           onDragOver={(event) => event.preventDefault()}
@@ -100,9 +105,9 @@ function NewExercise({ onImport }: { onImport: () => void }) {
             event.preventDefault();
             void open(file);
           }}
-          spellCheck={false}
+          hasSpellCheck={false}
           autoComplete="off"
-          className="block h-[27rem] w-full resize-y rounded-2xl bg-ink-raised px-5 py-4 font-mono text-sm leading-relaxed caret-crest placeholder:text-paper-faint"
+          controlClassName="[&_textarea]:h-[27rem] [&_textarea]:font-mono [&_textarea]:text-sm [&_textarea]:leading-relaxed [&_textarea]:caret-crest"
         />
         <div className="mt-4 flex flex-wrap gap-3">
           <FileButton onFile={open}>Open a file</FileButton>
@@ -110,7 +115,7 @@ function NewExercise({ onImport }: { onImport: () => void }) {
         </div>
       </div>
       <div aria-live="polite">
-        {problem && <p className="mb-6 font-medium text-bad">{problem}</p>}
+        {problem && <Banner status="error" title={problem} className="mb-6" />}
         {check !== null && imported.length > 0 && (
           <p className="mb-6 text-pretty text-paper-soft">
             “{imported.at(-1)!.title}” is imported. Your text has one more exercise:
@@ -259,7 +264,7 @@ function Preview({
   useKeys(same ? { r: save, k: keepBoth } : { Enter: save }, waitMs);
 
   return (
-    <section className="rounded-2xl bg-ink-raised p-6">
+    <Card padding={6}>
       <p className="text-sm font-semibold text-good">This exercise is ready</p>
       <h2 className="mt-2 text-balance break-words text-3xl font-semibold tracking-tight">{file.title}</h2>
       <p className="mt-2">
@@ -292,7 +297,7 @@ function Preview({
             <Button kind="main" shortcut={showKeys ? "R" : undefined} onClick={save}>
               Replace
             </Button>
-            <Button kind="onCard" shortcut={showKeys ? "K" : undefined} onClick={keepBoth}>
+            <Button shortcut={showKeys ? "K" : undefined} onClick={keepBoth}>
               Keep both
             </Button>
           </>
@@ -302,7 +307,7 @@ function Preview({
           </Button>
         )}
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -312,7 +317,7 @@ function Imported({ files, showKeys }: { files: readonly LessonFile[]; showKeys:
   const href = practiceHref({ id: first.id, imported: true }, "level-1");
   useKeys({ Enter: () => router.push(href) }, 500);
   return (
-    <section className="animate-open rounded-2xl bg-ink-raised p-6">
+    <Card padding={6} className="animate-open">
       <p className="text-sm font-semibold text-good">Imported</p>
       <h2 className="mt-2 text-balance break-words text-3xl font-semibold tracking-tight">{first.title}</h2>
       {others.length > 0 && <p className="mt-1 break-words">and {others.map((file) => file.title).join(", ")}</p>}
@@ -323,7 +328,7 @@ function Imported({ files, showKeys }: { files: readonly LessonFile[]; showKeys:
       <ButtonLink href={href} kind="main" shortcut={showKeys ? "Enter" : undefined} className="mt-6">
         Open Level 1
       </ButtonLink>
-    </section>
+    </Card>
   );
 }
 
@@ -386,7 +391,9 @@ function YourExercises({ onRemove }: { onRemove: (removed: Removed) => void }) {
 function Rename({ file, onClose }: { file: LessonFile; onClose: () => void }) {
   const [title, setTitle] = useState(file.title);
   const [failed, setFailed] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
   const name = title.trim();
+  useEffect(() => field.current?.select(), []);
 
   function save() {
     if (name === "") return;
@@ -396,12 +403,12 @@ function Rename({ file, onClose }: { file: LessonFile; onClose: () => void }) {
 
   return (
     <div className="flex w-full flex-wrap gap-3">
-      <input
-        autoFocus
-        aria-label="New name"
+      <TextInput
+        ref={field}
+        label="New name"
+        isLabelHidden
         value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        onFocus={(event) => event.target.select()}
+        onChange={setTitle}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing) return;
           if (event.key === "Enter") {
@@ -412,7 +419,7 @@ function Rename({ file, onClose }: { file: LessonFile; onClose: () => void }) {
           }
         }}
         autoComplete="off"
-        className="h-11 min-w-0 flex-1 basis-72 rounded-lg bg-ink-raised px-4 text-lg font-semibold caret-crest"
+        containerClassName="min-w-0 flex-1 basis-72"
       />
       <Button kind="main" shortcut="Enter" onClick={save} disabled={name === ""}>
         Save

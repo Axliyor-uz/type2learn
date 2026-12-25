@@ -1,6 +1,6 @@
 /**
- * Google sign-in with Firebase. Only the Settings page loads this file, and only
- * when Firebase is set up, so the other pages stay small.
+ * Google sign-in with Firebase. Only store/account.ts loads this file, and only
+ * when Firebase is set up, so the first page does not wait for it.
  */
 import { initializeApp } from "firebase/app";
 import {
@@ -11,11 +11,8 @@ import {
   signInWithPopup,
   signOut,
   type Auth,
-  type User,
 } from "firebase/auth";
-import { CLOUD } from "./cloud";
-
-export type { User };
+import { CLOUD, type Account } from "./cloud";
 
 let auth: Auth | null = null;
 
@@ -29,11 +26,31 @@ function getSignIn(): Auth {
   return auth;
 }
 
-export const watchUser = (listener: (user: User | null) => void) => onAuthStateChanged(getSignIn(), listener);
+export function watchAccount(listener: (account: Account | null) => void) {
+  return onAuthStateChanged(getSignIn(), (user) =>
+    listener(
+      user && {
+        id: user.uid,
+        name: user.displayName || user.email || "My account",
+        email: user.email ?? "",
+        photo: user.photoURL,
+      },
+    ),
+  );
+}
 
 /** Call it straight from a click, or the browser blocks the window. */
 export async function signIn(): Promise<void> {
-  await signInWithPopup(getSignIn(), new GoogleAuthProvider());
+  const google = new GoogleAuthProvider();
+  // Google shows the list of accounts, also when there is only one.
+  google.setCustomParameters({ prompt: "select_account" });
+  await signInWithPopup(getSignIn(), google);
 }
 
 export const leave = () => signOut(getSignIn());
+
+export async function freshToken(): Promise<string> {
+  const user = getSignIn().currentUser;
+  if (!user) throw new Error("Nobody is signed in.");
+  return user.getIdToken();
+}

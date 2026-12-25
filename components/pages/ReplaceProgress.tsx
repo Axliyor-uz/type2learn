@@ -1,6 +1,7 @@
 /** What a progress file and a cloud save have in common: they replace everything, so they ask first. */
 "use client";
 
+import { Card } from "@astryxdesign/core/Card";
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { UndoBar, type Removed } from "@/components/UndoBar";
@@ -13,7 +14,7 @@ import { useProgress } from "@/store/progress";
 import { useSettings } from "@/store/settings";
 
 /** For example "12 finished rounds, 4 sentences, 9 items in review, 2 exercises". */
-function contentOf({ progress, exercises }: Pick<Backup, "progress" | "exercises">): string {
+export function contentOf({ progress, exercises }: Pick<Backup, "progress" | "exercises">): string {
   return [
     plural(progress.sessions.length, "finished round"),
     plural(progress.writings.length, "sentence"),
@@ -88,7 +89,7 @@ export function Comparison({
   const exercises = useExercises((state) => state.exercises);
   const savedOn = backup.exportedAt ? dayKey(new Date(backup.exportedAt)) : null;
   return (
-    <div className="mt-5 max-w-xl animate-open rounded-2xl bg-ink-raised p-5">
+    <Card variant="muted" padding={5} role="status" className="mt-5 max-w-xl animate-open">
       <h3 className="font-semibold">{question}</h3>
       <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
         <div>
@@ -110,10 +111,10 @@ export function Comparison({
         <Button kind="main" onClick={onReplace}>
           {replaceLabel}
         </Button>
-        <Button kind="onCard" onClick={onCancel}>
+        <Button onClick={onCancel}>
           Cancel
         </Button>
       </div>
-    </div>
+    </Card>
   );
 }

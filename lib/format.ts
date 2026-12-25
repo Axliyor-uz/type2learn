@@ -26,6 +26,11 @@ export function longDay(day: DayKey, today: DayKey): string {
   });
 }
 
+/** "14:05" */
+export function clockTime(at: Date): string {
+  return at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+}
+
 /** "25 Dec", for charts. */
 export function shortDay(day: DayKey): string {
   return dayDate(day).toLocaleDateString("en-GB", { day: "numeric", month: "short" });

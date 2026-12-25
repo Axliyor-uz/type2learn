@@ -1,6 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Slider } from "@astryxdesign/core/Slider";
+import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Choice } from "@/components/Choice";
 import { FileButton } from "@/components/FileButton";
@@ -14,11 +17,13 @@ import { playSuccess } from "@/lib/sounds";
 import { makeBackup, readBackup, type Backup } from "@/lib/transfer";
 import { useSavedDataReady } from "@/store/hydration";
 import { useSettings } from "@/store/settings";
-import { CloudSaving } from "./CloudSaving";
 import { Comparison, savedNow, useReplaceProgress } from "./ReplaceProgress";
 
 /** More than localStorage can hold, so it only stops wrong files. */
 const MOST_BYTES = 20_000_000;
+
+/** The value in the list when the learner did not choose a voice. */
+const BEST_VOICE = "best";
 
 const SAMPLE = "This is my voice. Let’s listen, type, recall and write.";
 
@@ -38,9 +43,6 @@ export function SettingsView() {
       <VoiceSetting />
       <SpeedSetting />
       <OtherSettings />
-      <Row title="Firebase" about="Save a copy online, and load it on another computer. You sign in with Google.">
-        <CloudSaving />
-      </Row>
       <Data />
     </div>
   );
@@ -75,19 +77,18 @@ function VoiceSetting() {
       )}
       {status === "ready" && (
         <div className="flex flex-wrap items-center gap-3">
-          <select
-            aria-label="Voice"
-            value={known ? chosen! : ""}
-            onChange={(event) => change({ voice: event.target.value || null })}
-            className="h-11 min-w-0 max-w-full rounded-lg border-r-12 border-transparent bg-ink-raised pl-4 pr-2 text-paper hover:bg-ink-high"
-          >
-            <option value="">Best voice ({voices[0].name})</option>
-            {voices.map((voice) => (
-              <option key={voice.voiceURI} value={voice.voiceURI}>
-                {voice.name}
-              </option>
-            ))}
-          </select>
+          <Selector
+            label="Voice"
+            isLabelHidden
+            width="100%"
+            containerClassName="min-w-0 max-w-[22.5rem] flex-1 basis-60"
+            value={known ? chosen! : BEST_VOICE}
+            options={[
+              { value: BEST_VOICE, label: `Best voice (${voices[0].name})` },
+              ...voices.map((voice) => ({ value: voice.voiceURI, label: voice.name })),
+            ]}
+            onChange={(voice) => change({ voice: voice === BEST_VOICE ? null : voice })}
+          />
           <Button onClick={() => (speaker.reading?.speaking ? speaker.stop() : speaker.play(SAMPLE))}>
             {speaker.reading?.speaking ? "Stop" : "Listen"}
           </Button>
@@ -104,25 +105,19 @@ function VoiceSetting() {
 
 function SpeedSetting() {
   const rate = useSettings((settings) => settings.rate);
-  const id = useId();
   return (
     <Row title="Speed" about="How fast the voice speaks. 1x is normal speed.">
-      <div className="flex max-w-md items-center gap-4">
-        <label htmlFor={id} className="sr-only">
-          Speed
-        </label>
-        <input
-          id={id}
-          type="range"
-          {...RATE}
-          value={rate}
-          onChange={(event) => change({ rate: Number(event.target.value) })}
-          className="slider h-11 flex-1 rounded-lg"
-        />
-        <output htmlFor={id} className="w-14 text-right text-lg font-semibold tabular-nums">
-          {rate.toFixed(2)}x
-        </output>
-      </div>
+      <Slider
+        label="Speed"
+        isLabelHidden
+        containerClassName="max-w-md"
+        {...RATE}
+        value={rate}
+        valueDisplay="text"
+        formatValue={(value) => `${value.toFixed(2)}x`}
+        // Steps of 0.05 are not exact in a computer.
+        onChange={(value: number) => change({ rate: Number(value.toFixed(2)) })}
+      />
     </Row>
   );
 }
@@ -185,7 +180,7 @@ function Data() {
   return (
     <Row
       title="Your progress"
-      about={`${APP_NAME} saves everything in this browser. Export a file to keep a copy, or to move to another browser. Your own exercises are in it too.`}
+      about={`${APP_NAME} saves everything in this browser. Export a file to keep a copy, or to move to another browser. Your own exercises are in it too. You can also save online on the Account page.`}
     >
       <div className="flex flex-wrap gap-3">
         <Button onClick={() => saveFile(`${STORAGE_PREFIX}-${dayKey()}.json`, makeBackup(savedNow(), new Date()))}>
@@ -194,7 +189,7 @@ function Data() {
         <FileButton onFile={open}>Import progress</FileButton>
       </div>
       <div role="status">
-        {problem && <p className="mt-4 font-medium text-bad">{problem}</p>}
+        {problem && <Banner status="error" title={problem} className="mt-4 max-w-xl" />}
         {backup && (
           <Comparison
             question="Replace your progress with this file?"

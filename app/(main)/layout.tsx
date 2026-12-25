@@ -3,7 +3,7 @@ import { Nav } from "@/components/Nav";
 /** Every page except the practice screen, which has no navigation. */
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="lg:grid lg:grid-cols-[14.5rem_minmax(0,1fr)]">
+    <div className="lg:grid lg:grid-cols-[auto_minmax(0,1fr)]">
       <a
         href="#content"
         className="sr-only z-20 rounded-lg bg-crest px-4 py-2 font-medium text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4"

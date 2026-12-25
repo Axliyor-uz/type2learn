@@ -26,6 +26,15 @@ export const CLOUD = cloudConfig({
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
 });
 
+/** The learner's Google account. */
+export interface Account {
+  id: string;
+  name: string;
+  email: string;
+  /** The address of the photo. */
+  photo: string | null;
+}
+
 export interface CloudSave {
   /** The text of a progress file. */
   data: string;

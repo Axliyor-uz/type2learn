@@ -1,5 +1,8 @@
 "use client";
 
+import { Card } from "@astryxdesign/core/Card";
+import { Button } from "./Button";
+
 export interface Removed {
   text: string;
   undo: () => void;
@@ -10,22 +13,23 @@ export function UndoBar({ removed, onClose }: { removed: Removed | null; onClose
   return (
     <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-10 flex justify-center px-5">
       {removed && (
-        <div className="pointer-events-auto flex animate-open items-center gap-1 rounded-xl bg-paper py-1.5 pl-5 pr-2 text-ink shadow-xl shadow-ink">
-          <p className="mr-3 text-sm">{removed.text}</p>
-          <button
-            type="button"
-            onClick={() => {
-              removed.undo();
-              onClose();
-            }}
-            className="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-ink/10"
-          >
-            Undo
-          </button>
-          <button type="button" onClick={onClose} className="rounded-lg px-3 py-2 text-sm hover:bg-ink/10">
-            Close
-          </button>
-        </div>
+        <Card padding={0} elevation="high" className="pointer-events-auto animate-open bg-ink-high">
+          <div className="flex items-center gap-1 py-1.5 pl-5 pr-2">
+            <p className="mr-3 text-sm">{removed.text}</p>
+            <Button
+              size="sm"
+              onClick={() => {
+                removed.undo();
+                onClose();
+              }}
+            >
+              Undo
+            </Button>
+            <Button kind="quiet" size="sm" onClick={onClose}>
+              Close
+            </Button>
+          </div>
+        </Card>
       )}
     </div>
   );

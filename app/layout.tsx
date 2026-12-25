@@ -1,10 +1,12 @@
+// First: it says in which order the style layers win.
+import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Commissioner, Gentium_Book_Plus } from "next/font/google";
 import { AppSetup } from "@/components/AppSetup";
+import { DesignSystem } from "@/components/DesignSystem";
 import { LessonsProvider } from "@/components/LessonsProvider";
 import { APP_NAME, APP_TAGLINE } from "@/lib/app";
 import { loadLessons } from "@/lib/load-lessons";
-import "./globals.css";
 
 const commissioner = Commissioner({
   subsets: ["latin"],
@@ -30,12 +32,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${commissioner.variable} ${gentium.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">
-        <AppSetup />
-        <LessonsProvider files={loadLessons()}>{children}</LessonsProvider>
+        <DesignSystem>
+          <AppSetup />
+          <LessonsProvider files={loadLessons()}>{children}</LessonsProvider>
+        </DesignSystem>
       </body>
     </html>
   );

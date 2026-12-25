@@ -1,5 +1,7 @@
 "use client";
 
+import { Badge } from "@astryxdesign/core/Badge";
+import { Card } from "@astryxdesign/core/Card";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { useLessons } from "@/components/LessonsProvider";
@@ -52,10 +54,10 @@ export function LessonsView() {
 function LessonCard({ lesson, progress }: { lesson: Lesson; progress: Progress }) {
   const finished = finishedModes(progress, lesson.id).length;
   return (
-    <article className="flex h-full flex-col rounded-2xl bg-ink-raised px-5 pb-4 pt-5">
+    <Card role="article" height="100%" padding={0} className="flex flex-col px-5 pb-4 pt-5">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="min-w-0 text-balance break-words text-xl font-semibold leading-snug">{lesson.title}</h3>
-        <p className="font-semibold text-crest">{lesson.level}</p>
+        <Badge label={lesson.level} variant="orange" />
       </div>
       <p className="mb-5 mt-1 flex items-baseline justify-between gap-4 text-paper-soft">
         <span className="min-w-0 text-pretty break-words font-lesson text-lg leading-snug">{firstWords(lesson.items)}</span>
@@ -72,7 +74,7 @@ function LessonCard({ lesson, progress }: { lesson: Lesson; progress: Progress }
           </li>
         ))}
       </ul>
-    </article>
+    </Card>
   );
 }
 

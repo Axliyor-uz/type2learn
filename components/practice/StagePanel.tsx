@@ -15,11 +15,11 @@ export function StagePanel({ title, children, main, other }: StagePanelProps) {
       <h2 className="text-5xl font-semibold tracking-tight">{title}</h2>
       <div className="mt-4 space-y-1 text-pretty text-lg text-paper-soft">{children}</div>
       <div className="mt-9 flex flex-wrap justify-center gap-3">
-        <Button kind="main" shortcut="Enter" className="min-h-13 px-6 text-lg" onClick={main.onPress}>
+        <Button kind="main" size="lg" shortcut="Enter" className="text-lg" onClick={main.onPress}>
           {main.label}
         </Button>
         {other && (
-          <Button className="min-h-13" onClick={other.onPress}>
+          <Button size="lg" onClick={other.onPress}>
             {other.label}
           </Button>
         )}

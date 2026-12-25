@@ -1,5 +1,6 @@
 "use client";
 
+import { TextArea } from "@astryxdesign/core/TextArea";
 import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink } from "@/components/Button";
 import { Highlighted } from "@/components/Highlighted";
@@ -121,12 +122,13 @@ function EditSentence({ entry, onClose }: { entry: WritingEntry; onClose: () => 
 
   return (
     <div className="mb-5">
-      <textarea
+      <TextArea
         ref={field}
         rows={2}
-        aria-label="Your sentence"
+        label="Your sentence"
+        isLabelHidden
         value={text}
-        onChange={(event) => setText(event.target.value.replace(/\s*\n\s*/g, " "))}
+        onChange={(value) => setText(value.replace(/\s*\n\s*/g, " "))}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing) return;
           if (event.key === "Enter") {
@@ -136,8 +138,8 @@ function EditSentence({ entry, onClose }: { entry: WritingEntry; onClose: () => 
             onClose();
           }
         }}
-        className="block w-full resize-none rounded-xl bg-ink-raised px-4 py-3 font-lesson text-2xl leading-snug caret-crest"
-        spellCheck={false}
+        controlClassName="[&_textarea]:resize-none [&_textarea]:font-lesson [&_textarea]:text-2xl [&_textarea]:leading-snug [&_textarea]:caret-crest"
+        hasSpellCheck={false}
       />
       <div className="mt-4">
         <RatingButtons value={rating} onChange={setRating} />

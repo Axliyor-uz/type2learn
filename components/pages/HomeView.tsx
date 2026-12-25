@@ -1,5 +1,6 @@
 "use client";
 
+import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { ButtonLink } from "@/components/Button";
@@ -75,13 +76,13 @@ function Home({ today }: { today: DayKey }) {
             <b className="font-semibold text-paper">{MODE_INFO[mode].name}.</b> {MODE_INFO[mode].about}
           </p>
           {reason === "continue" && (
-            <div aria-hidden className="mt-6 h-1 max-w-md rounded-full bg-ink-high">
-              <div className="h-full rounded-full bg-crest" style={{ width: `${(100 * done) / lesson.steps.length}%` }} />
+            <div aria-hidden className="mt-6 max-w-md">
+              <ProgressBar label="Done" isLabelHidden value={done} max={lesson.steps.length} />
             </div>
           )}
           <div className="mt-8">
-            <ButtonLink href={href} kind="main" shortcut="Enter" className="min-h-13 px-6 text-lg">
-              {reason === "continue" ? "Continue" : "Open"} {MODE_INFO[mode].name}
+            <ButtonLink href={href} kind="main" size="lg" shortcut="Enter" className="text-lg">
+              {`${reason === "continue" ? "Continue" : "Open"} ${MODE_INFO[mode].name}`}
             </ButtonLink>
           </div>
         </section>

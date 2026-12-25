@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-const LOOK = "rounded-lg px-3 py-2 font-medium transition-colors hover:bg-ink-raised hover:text-paper";
+import { Button, ButtonLink } from "./Button";
 
 export interface SmallButtonProps {
   /** Says what it is about, because a list has many buttons with the same text. */
@@ -9,18 +7,10 @@ export interface SmallButtonProps {
 }
 
 /** A quiet button for the rows of a list. */
-export function SmallButton({ label, onClick, children }: SmallButtonProps & { onClick: () => void }) {
-  return (
-    <button type="button" aria-label={label} onClick={onClick} className={LOOK}>
-      {children}
-    </button>
-  );
+export function SmallButton(props: SmallButtonProps & { onClick: () => void }) {
+  return <Button kind="quiet" size="sm" {...props} />;
 }
 
-export function SmallLink({ label, href, children }: SmallButtonProps & { href: string }) {
-  return (
-    <Link href={href} aria-label={label} className={LOOK}>
-      {children}
-    </Link>
-  );
+export function SmallLink(props: SmallButtonProps & { href: string }) {
+  return <ButtonLink kind="quiet" size="sm" {...props} />;
 }

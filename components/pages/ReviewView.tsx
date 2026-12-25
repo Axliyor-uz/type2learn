@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ButtonLink } from "@/components/Button";
 import { Choice } from "@/components/Choice";
 import { useLessons } from "@/components/LessonsProvider";
+import { SmallButton } from "@/components/SmallButton";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
 import { useToday } from "@/hooks/useToday";
@@ -173,14 +174,9 @@ function CardList({
                 <p className={cx("w-24 text-sm", isDue(card, today) ? "font-semibold text-crest" : "text-paper-soft")}>
                   {card.due === null ? "Learned" : capital(whenDue(card.due, today))}
                 </p>
-                <button
-                  type="button"
-                  aria-label={`Remove “${step.english}” from review`}
-                  onClick={() => remove(card, step)}
-                  className="-mr-2 rounded-lg px-3 py-2 text-sm font-medium text-paper-soft transition-colors hover:bg-ink-raised hover:text-paper"
-                >
+                <SmallButton label={`Remove “${step.english}” from review`} onClick={() => remove(card, step)}>
                   Remove
-                </button>
+                </SmallButton>
               </li>
             );
           })}

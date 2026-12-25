@@ -11,7 +11,7 @@ about B1 level, and it works best on a computer with a keyboard.
 - Review after 1, 3, 7, 14 and 30 days
 - Stats, a page with your own sentences, and export and import of your progress
 - Everything is saved in your browser, without a login
-- [Save it to Firebase](#save-to-firebase) too, if you want it on another computer
+- With a Google account you can [save it online](#your-account) too, and use it on another computer
 
 ## Run it
 
@@ -232,19 +232,23 @@ under them.
 Progress is saved in one browser, for one address. So Firefox and Brave have different progress, and
 `localhost` and your Vercel address too. To move it, use **Settings, Export progress**, and then **Import
 progress** in the other browser. The file also has your own exercises and settings. It is a good backup too,
-because clearing the browser data deletes everything. With [Firebase](#save-to-firebase) you need no file.
+because clearing the browser data deletes everything. With an [account](#your-account) you need no file.
 
-## Save to Firebase
+## Your account
 
-This is not required. Without it, the app works as before.
+This is not required. Without an account, the app works the same, and your progress is saved in the browser.
 
-In **Settings**, under **Firebase**, you sign in with Google and then:
+Press **Sign in** at the bottom of the menu (on a phone: at the top) and choose your Google account. Then the menu
+shows your picture, name and email. Press them for **Account and saving**, **Use another account** and **Sign out**.
 
-- **Save to Firebase:** sends your progress, settings and exercises. It is the same text as **Export progress**.
-- **Load from Firebase:** puts the save in place of what is in this browser. It asks first, and you can press Undo.
+On the **Account** page you see when you saved last, and two buttons:
 
-Nothing is sent by itself, so press Save when you finish practising. If the save in Firebase came from another
-browser, the app asks before it writes over it.
+- **Save online:** sends your progress, settings and exercises. It is the same text as **Export progress**.
+- **Load online save:** puts the save in place of what is in this browser. It asks first, and you can press Undo.
+
+Nothing is sent by itself, so press **Save online** when you finish practising. If the online save came from another
+browser, the app asks before it writes over it. When you sign out, your progress stays in this browser. So on a
+computer that you share, the next person sees it too.
 
 ### Connect your Firebase project
 
@@ -299,9 +303,19 @@ npm test        # only the tests
 | `components/`  | The screen parts. `practice/` is the game, `pages/` are the other pages                          |
 | `data/lessons` | The lessons of the app                                                                           |
 | `lib/`         | The rules: checking answers, points, review, lesson format, stats. Almost all are pure functions |
-| `store/`       | Saved progress, settings and exercises (Zustand and localStorage)                                |
+| `store/`       | Saved progress, settings and exercises (Zustand and localStorage), and who is signed in          |
+| `theme/`       | The colours and sizes for the Astryx components                                                  |
 | `hooks/`       | Voice, timer and keys                                                                            |
 | `tests/`       | Tests for `lib/` and `store/`                                                                    |
+
+The buttons, menus, forms and cards are from [Astryx](https://github.com/meta/astryx), a free design system. The
+typing screen has its own fields, so a click never takes the cursor out of the text. The app's colours are in
+`app/globals.css` and in `theme/source.ts`. After a change in `theme/source.ts`, make the other files in `theme/`
+again:
+
+```bash
+npx @astryxdesign/cli@0.7.35 theme build theme/source.ts --out theme/quillcrest.css
+```
 
 The lesson format is in `lib/lesson-file.ts`. The file `data/lesson.schema.json` is made from it, so do not edit
 it by hand. After a change of the format, run `npx vitest run -u` to make it again.
