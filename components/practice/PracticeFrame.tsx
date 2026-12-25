@@ -1,0 +1,163 @@
+"use client";
+
+import Link from "next/link";
+import { Keys } from "@/components/Keys";
+import { cx } from "@/lib/cx";
+import { clock } from "@/lib/format";
+import { MODE_INFO } from "@/lib/modes";
+import type { Outcome } from "@/lib/scoring";
+import type { Mode } from "@/lib/types";
+import { useSettings } from "@/store/settings";
+import { Perch } from "./Perch";
+
+export interface PracticeFrameProps {
+  title: string;
+  mode: Mode;
+  back: { href: string; label: string };
+  seconds: number;
+  /** Write mode has no score and no combo. */
+  score?: number;
+  combo?: number;
+  count: number;
+  index: number;
+  outcomes: readonly Outcome[];
+  /** null while there is nothing to pause. Write mode has no pause. */
+  onPause?: (() => void) | null;
+  children: React.ReactNode;
+  footer: React.ReactNode;
+}
+
+/** The dark, full screen frame around every practice round. */
+export function PracticeFrame({
+  title,
+  mode,
+  back,
+  seconds,
+  score,
+  combo,
+  count,
+  index,
+  outcomes,
+  onPause,
+  children,
+  footer,
+}: PracticeFrameProps) {
+  const sounds = useSettings((settings) => settings.sounds);
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header className="mx-auto w-full max-w-6xl px-5 pt-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
+            <Link
+              href={back.href}
+              className="inline-flex h-10 shrink-0 items-center rounded-lg bg-ink-raised px-3.5 text-sm font-medium text-paper-soft transition-colors hover:bg-ink-high hover:text-paper"
+            >
+              <span aria-hidden className="mr-2">
+                ←
+              </span>
+              {back.label}
+            </Link>
+            <h1 className="flex min-w-0 gap-2.5 font-semibold">
+              {/* Names of imported exercises can be long. */}
+              <span className="truncate">{title}</span>{" "}
+              <span className="shrink-0 font-normal text-paper-soft">{MODE_INFO[mode].name}</span>
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <Fact label="Time" value={clock(seconds)} />
+            {score !== undefined && <Fact label="Score" value={String(score)} />}
+            {combo !== undefined && <Fact label="Combo" value={String(combo)} strong={combo > 1} />}
+            <div className="flex gap-2">
+              {onPause !== undefined && (
+                <HeaderButton
+                  onPress={onPause ?? (() => {})}
+                  shortcut="Escape"
+                  className={onPause === null ? "invisible" : undefined}
+                >
+                  Pause <Keys keys={["Esc"]} />
+                </HeaderButton>
+              )}
+              <HeaderButton pressed={sounds} onPress={() => useSettings.setState({ sounds: !sounds })}>
+                Sounds {sounds ? "on" : "off"}
+              </HeaderButton>
+            </div>
+          </div>
+        </div>
+        <div className="mt-3">
+          <Perch count={count} index={index} outcomes={outcomes} combo={combo ?? outcomes.length} />
+        </div>
+      </header>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-4 pt-6 sm:px-8">{children}</main>
+      {/* Always visible on a computer. On a phone it would leave too little room. */}
+      <footer className="mx-auto w-full max-w-6xl bg-ink px-3 pb-5 pt-2 sm:sticky sm:bottom-0 sm:px-6">{footer}</footer>
+    </div>
+  );
+}
+
+function HeaderButton({
+  pressed,
+  shortcut,
+  className,
+  onPress,
+  children,
+}: {
+  pressed?: boolean;
+  shortcut?: string;
+  className?: string;
+  onPress: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      aria-keyshortcuts={shortcut}
+      // A click must not take the cursor out of the text.
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onPress}
+      className={cx(
+        "inline-flex h-10 items-center gap-2.5 whitespace-nowrap rounded-lg bg-ink-raised px-3.5 font-medium text-paper-soft transition-colors hover:bg-ink-high hover:text-paper",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Fact({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <p className="text-paper-soft">
+      {label}{" "}
+      <span className={cx("ml-0.5 text-base font-semibold tabular-nums", strong ? "text-crest" : "text-paper")}>
+        {value}
+      </span>
+    </p>
+  );
+}
+
+/** The line under the words: how to play, or what to fix. */
+export function Note({ problem, children }: { problem: boolean; children: React.ReactNode }) {
+  return (
+    <div
+      className={cx(
+        "mt-14 min-h-6 text-center text-sm",
+        problem ? "animate-shake font-medium text-bad" : "text-paper-faint",
+      )}
+    >
+      {typeof children === "string" && children.includes("‸") ? <WithSign text={children} /> : children}
+    </div>
+  );
+}
+
+/** Makes the ‸ sign large enough to see. */
+function WithSign({ text }: { text: string }) {
+  const [before, after] = text.split("‸");
+  return (
+    <>
+      {before}
+      <span className="font-lesson text-2xl font-bold leading-none">‸</span>
+      {after}
+    </>
+  );
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "talking-about-projects",
+  "title": "Talking about projects",
+  "level": "B1",
+  "items": [
+    {
+      "word": "team",
+      "partOfSpeech": "noun",
+      "ipa": "/tiːm/",
+      "uzbek": "jamoa",
+      "sentence": "I worked in a small team.",
+      "sentenceUzbek": "Men kichik jamoada ishladim.",
+      "formInSentence": "team",
+      "note": "British English says “in a team”. Americans often say “on a team”.",
+      "acceptedSentences": [
+        "I worked on a small team.",
+        "I have worked in a small team."
+      ]
+    },
+    {
+      "word": "share",
+      "partOfSpeech": "verb",
+      "ipa": "/ʃeə/",
+      "uzbek": "oʻrtoqlashmoq, boʻlishmoq",
+      "sentence": "I like to work in a team because we share ideas.",
+      "sentenceUzbek": "Jamoada ishlashni yaxshi koʻraman, chunki biz gʻoyalar bilan oʻrtoqlashamiz.",
+      "formInSentence": "share",
+      "note": "You share something “with” people: I shared my idea with the team.",
+      "acceptedSentences": [
+        "I like working in a team because we share ideas.",
+        "I like to work in a team because we share our ideas.",
+        "I like working in a team because we share our ideas.",
+        "I love working in a team because we share ideas.",
+        "I like working on a team because we share ideas."
+      ]
+    },
+    {
+      "word": "test",
+      "partOfSpeech": "verb",
+      "ipa": "/test/",
+      "uzbek": "sinab koʻrmoq, sinovdan oʻtkazmoq",
+      "sentence": "We tested the app with real users.",
+      "sentenceUzbek": "Biz ilovani haqiqiy foydalanuvchilar bilan sinab koʻrdik.",
+      "formInSentence": "tested",
+      "note": "“Test something with people” means that they try it and you watch.",
+      "acceptedSentences": [
+        "We tested the app on real users.",
+        "We tested the application with real users.",
+        "We tried the app with real users.",
+        "We tried out the app with real users.",
+        "We have tested the app with real users."
+      ]
+    },
+    {
+      "word": "user",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈjuːzə/",
+      "uzbek": "foydalanuvchi",
+      "sentence": "Real users found two problems on the first day.",
+      "sentenceUzbek": "Haqiqiy foydalanuvchilar birinchi kuni ikkita muammo topdi.",
+      "formInSentence": "users",
+      "note": "It starts with the sound /j/, so we say “a user”, not “an user”.",
+      "acceptedSentences": [
+        "On the first day, real users found two problems.",
+        "The real users found two problems on the first day.",
+        "Real users found two issues on the first day.",
+        "Real users discovered two problems on the first day."
+      ]
+    },
+    {
+      "word": "launch",
+      "partOfSpeech": "verb",
+      "ipa": "/lɔːntʃ/",
+      "uzbek": "ishga tushirmoq",
+      "sentence": "Our small team launched the app in three months.",
+      "sentenceUzbek": "Kichik jamoamiz ilovani uch oyda ishga tushirdi.",
+      "formInSentence": "launched",
+      "note": "It means to give a new product to the public for the first time.",
+      "acceptedSentences": [
+        "Our small team launched the app within three months.",
+        "Our small team launched the application in three months.",
+        "Our small team released the app in three months.",
+        "In three months, our small team launched the app.",
+        "Our small team has launched the app in three months."
+      ]
+    },
+    {
+      "word": "result",
+      "partOfSpeech": "noun",
+      "ipa": "/rɪˈzʌlt/",
+      "uzbek": "natija",
+      "sentence": "We were happy with the result of our first project.",
+      "sentenceUzbek": "Birinchi loyihamiz natijasidan mamnun boʻldik.",
+      "formInSentence": "result",
+      "note": "Say “happy with” a result. “As a result” means “because of this”.",
+      "acceptedSentences": [
+        "We were pleased with the result of our first project.",
+        "We were satisfied with the result of our first project.",
+        "We were happy with the results of our first project.",
+        "We were pleased with the results of our first project.",
+        "We were satisfied with the results of our first project."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "airport",
+  "title": "At the airport",
+  "level": "A2",
+  "items": [
+    {
+      "word": "passport",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈpɑːspɔːt/",
+      "uzbek": "pasport",
+      "sentence": "Can I see your passport, please?",
+      "sentenceUzbek": "Pasportingizni koʻrsam boʻladimi?",
+      "formInSentence": "passport",
+      "note": "English has two “s” in the middle: pass + port.",
+      "acceptedSentences": [
+        "Can I see your passport?",
+        "May I see your passport?",
+        "May I see your passport, please?",
+        "Could I see your passport?",
+        "Could I see your passport, please?"
+      ]
+    },
+    {
+      "word": "luggage",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈlʌɡɪdʒ/",
+      "uzbek": "yuk, bagaj",
+      "sentence": "How much luggage can I take?",
+      "sentenceUzbek": "Qancha yuk olishim mumkin?",
+      "formInSentence": "luggage",
+      "note": "This word has no plural. Say “a lot of luggage”, not “luggages”.",
+      "acceptedSentences": [
+        "How much baggage can I take?",
+        "How much luggage can I bring?",
+        "How much luggage may I take?",
+        "How much luggage can I carry?",
+        "How much luggage am I allowed to take?"
+      ]
+    },
+    {
+      "word": "hand luggage",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈhænd ˌlʌɡɪdʒ/",
+      "uzbek": "qoʻl yuki",
+      "sentence": "Can I take this bag as hand luggage?",
+      "sentenceUzbek": "Bu sumkani qoʻl yuki sifatida olsam boʻladimi?",
+      "formInSentence": "hand luggage",
+      "note": "This is the small bag you take on the plane. Americans say “carry-on”.",
+      "acceptedSentences": [
+        "May I take this bag as hand luggage?",
+        "Could I take this bag as hand luggage?",
+        "Can I take this bag as hand baggage?",
+        "Can I take this bag as carry-on luggage?",
+        "Can I take this bag as a carry-on?",
+        "Can I take this bag as cabin luggage?"
+      ]
+    },
+    {
+      "word": "boarding pass",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈbɔːdɪŋ pɑːs/",
+      "uzbek": "bortga chiqish taloni",
+      "sentence": "I lost my boarding pass, so they printed a new one.",
+      "sentenceUzbek": "Men bortga chiqish talonimni yoʻqotib qoʻydim, shuning uchun menga yangisini chop etib berishdi.",
+      "formInSentence": "boarding pass",
+      "note": "You get it when you check in. “To board” means to get on a plane.",
+      "acceptedSentences": [
+        "I lost my boarding pass, so they printed me a new one.",
+        "I lost my boarding pass, so they printed a new one for me.",
+        "I lost my boarding card, so they printed a new one.",
+        "I lost my boarding card, so they printed me a new one.",
+        "I lost my boarding pass, that's why they printed a new one."
+      ]
+    },
+    {
+      "word": "passport control",
+      "partOfSpeech": "noun",
+      "ipa": "/ˌpɑːspɔːt kənˈtrəʊl/",
+      "uzbek": "pasport nazorati",
+      "sentence": "We went through passport control quickly.",
+      "sentenceUzbek": "Biz pasport nazoratidan tez oʻtdik.",
+      "formInSentence": "passport control",
+      "note": "“Go through” a check means to pass it. We do not use “the” here.",
+      "acceptedSentences": [
+        "We quickly went through passport control.",
+        "We passed through passport control quickly.",
+        "We quickly passed through passport control.",
+        "We passed passport control quickly.",
+        "We got through passport control quickly.",
+        "We quickly got through passport control."
+      ]
+    },
+    {
+      "word": "gate",
+      "partOfSpeech": "noun",
+      "ipa": "/ɡeɪt/",
+      "uzbek": "chiqish eshigi",
+      "sentence": "Please show your passport and boarding pass at the gate.",
+      "sentenceUzbek": "Iltimos, chiqish eshigi oldida pasportingiz va bortga chiqish taloningizni koʻrsating.",
+      "formInSentence": "gate",
+      "note": "This is the door that leads to your plane. Say “at the gate”.",
+      "acceptedSentences": [
+        "Please show your passport and your boarding pass at the gate.",
+        "Please show your passport and boarding card at the gate.",
+        "Show your passport and boarding pass at the gate, please.",
+        "At the gate, please show your passport and boarding pass.",
+        "Please, at the gate, show your passport and boarding pass."
+      ]
+    }
+  ]
+}

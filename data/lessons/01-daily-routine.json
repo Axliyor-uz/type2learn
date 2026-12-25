@@ -1,0 +1,108 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "daily-routine",
+  "title": "Daily routine",
+  "level": "A2",
+  "items": [
+    {
+      "word": "breakfast",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈbrekfəst/",
+      "uzbek": "nonushta",
+      "sentence": "I usually have a light breakfast.",
+      "sentenceUzbek": "Men odatda yengil nonushta qilaman.",
+      "formInSentence": "breakfast",
+      "note": "Say “have breakfast” without “a”. With an adjective, use “a”: a light breakfast.",
+      "acceptedSentences": [
+        "Usually I have a light breakfast.",
+        "I usually eat a light breakfast.",
+        "Usually I eat a light breakfast.",
+        "I normally have a light breakfast."
+      ]
+    },
+    {
+      "word": "wake up",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˌweɪk ˈʌp/",
+      "uzbek": "uygʻonmoq",
+      "sentence": "I wake up early on weekdays.",
+      "sentenceUzbek": "Ish kunlari erta uygʻonaman.",
+      "formInSentence": "wake up",
+      "note": "“Wake up” means to stop sleeping. “Get up” means to leave your bed.",
+      "acceptedSentences": [
+        "On weekdays I wake up early.",
+        "I wake up early on working days.",
+        "On working days I wake up early.",
+        "I wake up early on workdays.",
+        "On workdays I wake up early."
+      ]
+    },
+    {
+      "word": "early",
+      "partOfSpeech": "adverb",
+      "ipa": "/ˈɜːli/",
+      "uzbek": "erta",
+      "sentence": "I try to wake up early because my mornings are quiet.",
+      "sentenceUzbek": "Men erta uygʻonishga harakat qilaman, chunki tonglarim sokin oʻtadi.",
+      "formInSentence": "early",
+      "note": "The opposite is “late”. To compare, say “earlier”, not “more early”.",
+      "acceptedSentences": [
+        "I try to get up early because my mornings are quiet.",
+        "I try to wake up early because my mornings are peaceful.",
+        "I try to wake up early because my mornings are calm."
+      ]
+    },
+    {
+      "word": "weekday",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈwiːkdeɪ/",
+      "uzbek": "ish kuni",
+      "sentence": "On weekdays, I wake up early and go for a run before breakfast.",
+      "sentenceUzbek": "Ish kunlari erta uygʻonaman va nonushtadan oldin yugurishga chiqaman.",
+      "formInSentence": "weekdays",
+      "note": "Weekdays are Monday to Friday. Use “on” with days: on weekdays, on Monday.",
+      "acceptedSentences": [
+        "On weekdays, I wake up early and I go for a run before breakfast.",
+        "On weekdays, I wake up early and go running before breakfast.",
+        "On weekdays, I wake up early and go for a jog before breakfast.",
+        "On working days, I wake up early and go for a run before breakfast.",
+        "On workdays, I wake up early and go for a run before breakfast.",
+        "I wake up early on weekdays and go for a run before breakfast.",
+        "I wake up early and go for a run before breakfast on weekdays."
+      ]
+    },
+    {
+      "word": "go for a run",
+      "partOfSpeech": "expression",
+      "ipa": "/ˌɡəʊ fər ə ˈrʌn/",
+      "uzbek": "yugurishga chiqmoq",
+      "sentence": "We often go for a run in the park on Sundays.",
+      "sentenceUzbek": "Biz yakshanba kunlari koʻpincha parkka yugurishga chiqamiz.",
+      "formInSentence": "go for a run",
+      "note": "This is one short activity. We also say “go for a walk”.",
+      "acceptedSentences": [
+        "On Sundays, we often go for a run in the park.",
+        "We often go running in the park on Sundays.",
+        "On Sundays, we often go running in the park.",
+        "We often go to the park for a run on Sundays.",
+        "On Sundays, we often go to the park for a run."
+      ]
+    },
+    {
+      "word": "news",
+      "partOfSpeech": "noun",
+      "ipa": "/njuːz/",
+      "uzbek": "yangiliklar",
+      "sentence": "My sister always reads the news before breakfast.",
+      "sentenceUzbek": "Opam har doim nonushtadan oldin yangiliklarni oʻqiydi.",
+      "formInSentence": "news",
+      "note": "“News” looks plural, but it is singular: the news is good.",
+      "acceptedSentences": [
+        "My older sister always reads the news before breakfast.",
+        "My elder sister always reads the news before breakfast.",
+        "My big sister always reads the news before breakfast."
+      ]
+    }
+  ]
+}

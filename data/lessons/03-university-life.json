@@ -1,0 +1,113 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "university-life",
+  "title": "University life",
+  "level": "B1",
+  "items": [
+    {
+      "word": "lecture",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈlektʃə/",
+      "uzbek": "maʼruza",
+      "sentence": "I missed the morning lecture yesterday.",
+      "sentenceUzbek": "Kecha ertalabki maʼruzani oʻtkazib yubordim.",
+      "formInSentence": "lecture",
+      "note": "In a lecture, one teacher speaks to many students. In a seminar, everybody talks.",
+      "acceptedSentences": [
+        "Yesterday I missed the morning lecture.",
+        "I missed a morning lecture yesterday.",
+        "Yesterday I missed a morning lecture.",
+        "I missed yesterday's morning lecture."
+      ]
+    },
+    {
+      "word": "miss",
+      "partOfSpeech": "verb",
+      "ipa": "/mɪs/",
+      "uzbek": "oʻtkazib yubormoq",
+      "sentence": "If you miss a lecture, ask a friend for the notes.",
+      "sentenceUzbek": "Agar maʼruzani oʻtkazib yuborsangiz, doʻstingizdan konspektini soʻrang.",
+      "formInSentence": "miss",
+      "note": "“Miss” a lecture or a bus means that you were not there in time.",
+      "acceptedSentences": [
+        "If you miss the lecture, ask a friend for the notes.",
+        "If you miss a lecture, ask your friend for the notes.",
+        "If you miss the lecture, ask your friend for the notes.",
+        "If you miss a lecture, ask a friend for notes.",
+        "Ask a friend for the notes if you miss a lecture.",
+        "If you miss a lecture, ask a friend for their notes."
+      ]
+    },
+    {
+      "word": "deadline",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈdedlaɪn/",
+      "uzbek": "topshirish muddati",
+      "sentence": "We met the deadline because we started early.",
+      "sentenceUzbek": "Erta boshlaganimiz uchun muddatga ulgurdik.",
+      "formInSentence": "deadline",
+      "note": "This is the last day or hour when you can finish something.",
+      "acceptedSentences": [
+        "Because we started early, we met the deadline.",
+        "We made the deadline because we started early.",
+        "We met the deadline because we had started early.",
+        "We started early, so we met the deadline."
+      ]
+    },
+    {
+      "word": "meet the deadline",
+      "partOfSpeech": "expression",
+      "ipa": "/ˌmiːt ðə ˈdedlaɪn/",
+      "uzbek": "muddatga ulgurmoq",
+      "sentence": "I worked all night to meet the deadline.",
+      "sentenceUzbek": "Muddatga ulgurish uchun tun boʻyi ishladim.",
+      "formInSentence": "meet the deadline",
+      "note": "It means to finish on time. The opposite is “miss the deadline”.",
+      "acceptedSentences": [
+        "To meet the deadline, I worked all night.",
+        "I worked the whole night to meet the deadline.",
+        "I worked all night long to meet the deadline.",
+        "I worked through the night to meet the deadline.",
+        "I worked all night in order to meet the deadline."
+      ]
+    },
+    {
+      "word": "essay",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈeseɪ/",
+      "uzbek": "esse",
+      "sentence": "I handed in my essay one day before the deadline.",
+      "sentenceUzbek": "Essemni muddatidan bir kun oldin topshirdim.",
+      "formInSentence": "essay",
+      "note": "An essay is a short text about one topic. The plural is “essays”.",
+      "acceptedSentences": [
+        "I handed in my essay a day before the deadline.",
+        "I submitted my essay one day before the deadline.",
+        "I submitted my essay a day before the deadline.",
+        "I handed my essay in one day before the deadline.",
+        "I turned in my essay one day before the deadline."
+      ]
+    },
+    {
+      "word": "hand in",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˌhænd ˈɪn/",
+      "uzbek": "topshirmoq",
+      "sentence": "I have to hand in my essay before the next lecture.",
+      "sentenceUzbek": "Keyingi maʼruzadan oldin essemni topshirishim kerak.",
+      "formInSentence": "hand in",
+      "note": "It means to give finished work to a teacher. “Submit” is more formal.",
+      "acceptedSentences": [
+        "I need to hand in my essay before the next lecture.",
+        "I must hand in my essay before the next lecture.",
+        "I have to submit my essay before the next lecture.",
+        "I need to submit my essay before the next lecture.",
+        "I must submit my essay before the next lecture.",
+        "Before the next lecture, I have to hand in my essay.",
+        "Before the next lecture, I need to hand in my essay.",
+        "Before the next lecture, I have to submit my essay."
+      ]
+    }
+  ]
+}

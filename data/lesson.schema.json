@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lesson",
+  "description": "Made from lib/lesson-file.ts. Your editor uses it to help you while you write a lesson.",
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "title",
+    "level",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "number",
+      "const": 1,
+      "description": "Always 1."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A name that no other lesson has, for example university-words-01."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name on the screen."
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "description": "The CEFR level."
+    },
+    "items": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": "The word or phrase to learn."
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For example: noun, verb, phrasal verb, adjective."
+        },
+        "ipa": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pronunciation, for example /ˈdedlaɪn/."
+        },
+        "uzbek": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Translation of the word, in Latin script."
+        },
+        "sentence": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence with the word."
+        },
+        "sentenceUzbek": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Translation of the sentence."
+        },
+        "formInSentence": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The word as it is in the sentence, for example “launched” for “launch”."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One short usage or grammar tip."
+        },
+        "acceptedSentences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Another correct sentence."
+          },
+          "description": "Other correct answers in Translate mode. Capital letters, punctuation and short forms like I'm are never a problem."
+        }
+      },
+      "required": [
+        "word",
+        "partOfSpeech",
+        "ipa",
+        "uzbek",
+        "sentence",
+        "sentenceUzbek",
+        "formInSentence",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "description": "Every item gives two steps: first the word, then the sentence."
+  }
+}

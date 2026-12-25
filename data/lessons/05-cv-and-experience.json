@@ -1,0 +1,108 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "cv-and-experience",
+  "title": "CV and experience",
+  "level": "B1",
+  "items": [
+    {
+      "word": "skill",
+      "partOfSpeech": "noun",
+      "ipa": "/skɪl/",
+      "uzbek": "koʻnikma",
+      "sentence": "Working in a shop gave me good communication skills.",
+      "sentenceUzbek": "Doʻkonda ishlash menga yaxshi muloqot koʻnikmalarini berdi.",
+      "formInSentence": "skills",
+      "note": "The first noun has no “s”: communication skills, computer skills.",
+      "acceptedSentences": [
+        "Working at a shop gave me good communication skills.",
+        "Working in a store gave me good communication skills.",
+        "Working in the shop gave me good communication skills.",
+        "Working at a store gave me good communication skills."
+      ]
+    },
+    {
+      "word": "improve",
+      "partOfSpeech": "verb",
+      "ipa": "/ɪmˈpruːv/",
+      "uzbek": "yaxshilamoq",
+      "sentence": "This job improved my communication skills.",
+      "sentenceUzbek": "Bu ish muloqot koʻnikmalarimni yaxshiladi.",
+      "formInSentence": "improved",
+      "note": "It means to make something better. Do not say “improve better”.",
+      "acceptedSentences": [
+        "This work improved my communication skills.",
+        "This job has improved my communication skills.",
+        "This work has improved my communication skills."
+      ]
+    },
+    {
+      "word": "experience",
+      "partOfSpeech": "noun",
+      "ipa": "/ɪkˈspɪəriəns/",
+      "uzbek": "tajriba",
+      "sentence": "I have two years of experience in web design.",
+      "sentenceUzbek": "Veb-dizayn sohasida ikki yillik tajribam bor.",
+      "formInSentence": "experience",
+      "note": "Say “experience in” a field, and “experience with” a tool. For work, it has no plural.",
+      "acceptedSentences": [
+        "I have two years' experience in web design.",
+        "I have 2 years of experience in web design.",
+        "I have got two years of experience in web design.",
+        "I have two years of experience in the field of web design.",
+        "I have two years of web design experience."
+      ]
+    },
+    {
+      "word": "gain experience",
+      "partOfSpeech": "expression",
+      "ipa": "/ˌɡeɪn ɪkˈspɪəriəns/",
+      "uzbek": "tajriba orttirmoq",
+      "sentence": "I want to gain experience before I finish university.",
+      "sentenceUzbek": "Universitetni bitirishdan oldin tajriba orttirmoqchiman.",
+      "formInSentence": "gain experience",
+      "note": "This sounds good on a CV. When you speak, “get experience” is fine too.",
+      "acceptedSentences": [
+        "I want to gain experience before finishing university.",
+        "I want to get experience before I finish university.",
+        "I want to gain experience before I graduate from university.",
+        "I want to gain experience before graduating from university.",
+        "I want to get experience before finishing university.",
+        "Before I finish university, I want to gain experience."
+      ]
+    },
+    {
+      "word": "part-time",
+      "partOfSpeech": "adjective",
+      "ipa": "/ˌpɑːt ˈtaɪm/",
+      "uzbek": "yarim kunlik",
+      "sentence": "I gained most of my experience in a part-time job.",
+      "sentenceUzbek": "Tajribamning katta qismini yarim kunlik ishda orttirganman.",
+      "formInSentence": "part-time",
+      "note": "“Part-time” is some hours of the week. “Full-time” is the whole working week.",
+      "acceptedSentences": [
+        "I got most of my experience in a part-time job.",
+        "I gained most of my experience at a part-time job.",
+        "I got most of my experience at a part-time job.",
+        "I have gained most of my experience in a part-time job.",
+        "I gained the majority of my experience in a part-time job.",
+        "I gained most of my experience in part-time work."
+      ]
+    },
+    {
+      "word": "apply",
+      "partOfSpeech": "verb",
+      "ipa": "/əˈplaɪ/",
+      "uzbek": "ariza topshirmoq",
+      "sentence": "I applied for a part-time job near my university.",
+      "sentenceUzbek": "Universitetim yaqinidagi yarim kunlik ishga ariza topshirdim.",
+      "formInSentence": "applied",
+      "note": "You apply “for” a job, but “to” a company or a university.",
+      "acceptedSentences": [
+        "I applied for a part-time job close to my university.",
+        "I have applied for a part-time job near my university.",
+        "I applied for a part-time job near the university."
+      ]
+    }
+  ]
+}

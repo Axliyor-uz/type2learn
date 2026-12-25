@@ -1,0 +1,121 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "job-interview",
+  "title": "Job interview",
+  "level": "B2",
+  "items": [
+    {
+      "word": "strength",
+      "partOfSpeech": "noun",
+      "ipa": "/streŋθ/",
+      "uzbek": "kuchli tomon",
+      "sentence": "My greatest strength is that I learn new tools quickly.",
+      "sentenceUzbek": "Mening eng kuchli tomonim – yangi vositalarni tez oʻrganishim.",
+      "formInSentence": "strength",
+      "note": "It comes from “strong”. Interviewers often ask: “What is your greatest strength?”",
+      "acceptedSentences": [
+        "My biggest strength is that I learn new tools quickly.",
+        "My main strength is that I learn new tools quickly.",
+        "My greatest strength is learning new tools quickly.",
+        "My biggest strength is learning new tools quickly.",
+        "My greatest strength is that I learn new tools fast.",
+        "My greatest strength is that I quickly learn new tools."
+      ]
+    },
+    {
+      "word": "weakness",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈwiːknəs/",
+      "uzbek": "zaif tomon",
+      "sentence": "I know my weaknesses and work on them every day.",
+      "sentenceUzbek": "Zaif tomonlarimni bilaman va har kuni ular ustida ishlayman.",
+      "formInSentence": "weaknesses",
+      "note": "“Work on” something means to try to make it better.",
+      "acceptedSentences": [
+        "I know my weaknesses and I work on them every day.",
+        "I know my weaknesses, and every day I work on them.",
+        "I know my weak points and work on them every day.",
+        "I know my weak sides and work on them every day.",
+        "I am aware of my weaknesses and work on them every day."
+      ]
+    },
+    {
+      "word": "calm",
+      "partOfSpeech": "adjective",
+      "ipa": "/kɑːm/",
+      "uzbek": "xotirjam",
+      "sentence": "My greatest strength is staying calm under pressure.",
+      "sentenceUzbek": "Mening eng kuchli tomonim – bosim ostida xotirjam qolish.",
+      "formInSentence": "calm",
+      "note": "We say “stay calm” or “keep calm”. You do not hear the “l”.",
+      "acceptedSentences": [
+        "My biggest strength is staying calm under pressure.",
+        "My main strength is staying calm under pressure.",
+        "My greatest strength is keeping calm under pressure.",
+        "My greatest strength is remaining calm under pressure.",
+        "My greatest strength is to stay calm under pressure.",
+        "Staying calm under pressure is my greatest strength.",
+        "My strongest point is staying calm under pressure."
+      ]
+    },
+    {
+      "word": "under pressure",
+      "partOfSpeech": "expression",
+      "ipa": "/ˌʌndə ˈpreʃə/",
+      "uzbek": "bosim ostida",
+      "sentence": "I can still make good decisions under pressure.",
+      "sentenceUzbek": "Bosim ostida ham toʻgʻri qaror qabul qila olaman.",
+      "formInSentence": "under pressure",
+      "note": "We say “make a decision”, not “do a decision”.",
+      "acceptedSentences": [
+        "I can make good decisions even under pressure.",
+        "Even under pressure, I can make good decisions.",
+        "I can still make the right decisions under pressure.",
+        "I can still make the right decision under pressure.",
+        "I can make the right decisions even under pressure.",
+        "I can make the right decision even under pressure.",
+        "Even under pressure, I can make the right decision.",
+        "Even under pressure, I can make the right decisions."
+      ]
+    },
+    {
+      "word": "challenge",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈtʃælɪndʒ/",
+      "uzbek": "qiyinchilik, sinov",
+      "sentence": "Tell me about a challenge you faced at work.",
+      "sentenceUzbek": "Ishda duch kelgan qiyinchiligingiz haqida gapirib bering.",
+      "formInSentence": "challenge",
+      "note": "In an interview, “challenge” sounds more positive than “problem”.",
+      "acceptedSentences": [
+        "Tell me about a challenge that you faced at work.",
+        "Tell me about a challenge you have faced at work.",
+        "Tell me about a difficulty you faced at work.",
+        "Tell me about a difficulty that you faced at work.",
+        "Tell me about a challenge you encountered at work.",
+        "Talk about a challenge you faced at work."
+      ]
+    },
+    {
+      "word": "face",
+      "partOfSpeech": "verb",
+      "ipa": "/feɪs/",
+      "uzbek": "duch kelmoq",
+      "sentence": "When I face a challenge, I deal with it one step at a time.",
+      "sentenceUzbek": "Qiyinchilikka duch kelganimda, uni bosqichma-bosqich hal qilaman.",
+      "formInSentence": "face",
+      "note": "Here “face” is a verb. It means to meet something difficult and not run away.",
+      "acceptedSentences": [
+        "When I face a challenge, I deal with it step by step.",
+        "When I face a challenge, I solve it step by step.",
+        "When I face a challenge, I solve it one step at a time.",
+        "When I face a challenge, I handle it step by step.",
+        "When I face a difficulty, I deal with it step by step.",
+        "When I face a difficulty, I solve it step by step.",
+        "When I face a difficulty, I solve it one step at a time.",
+        "I deal with it one step at a time when I face a challenge."
+      ]
+    }
+  ]
+}

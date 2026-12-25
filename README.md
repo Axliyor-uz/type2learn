@@ -1,0 +1,278 @@
+# Quillcrest
+
+Learn English by typing and writing: **listen, type, recall, write**. The app is made for Uzbek speakers at
+about B1 level, and it works best on a computer with a keyboard.
+
+- 6 lessons with 6 items each. Every item is one word and one sentence with this word
+- 5 modes: Level 1, Level 2, Level 3, Translate and Write
+- Every word and sentence is read 3 times
+- [Practise your own new words](#import-an-exercise): an AI makes an exercise from 40 or 100 words, and you
+  import it
+- Review after 1, 3, 7, 14 and 30 days
+- Stats, a page with your own sentences, and export and import of your progress
+- No login and no server. Everything is saved in your browser
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 24, or 22.13 and newer.
+
+```bash
+npm install     # only the first time
+npm run dev     # open http://localhost:3000
+```
+
+For daily use, the finished version is faster:
+
+```bash
+npm run build
+npm start       # open http://localhost:3000
+```
+
+The build needs the internet, because it downloads the two fonts. After a change in the project, run
+`npm run build` again and restart `npm start`.
+
+## Get a voice
+
+The voice comes from your browser, not from the app. Without an English voice the app shows a notice, and you
+can still play. Level 3 then shows the Uzbek text, because there is nothing to hear.
+
+| Browser on Ubuntu | English voice                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| Firefox           | Works                                                                                 |
+| Brave             | Close Brave completely, then start it with `brave-browser --enable-speech-dispatcher` |
+| Chromium (snap)   | No voice                                                                              |
+
+On Windows and Mac, add an English voice in the speech settings of the computer.
+
+## Practise
+
+Every item gives two steps: first you type the word, then the sentence. An exercise can also have mixed
+sentences: each one comes when you know all of its words. Every step has its own points.
+
+| Mode      | You see                                          | You hear                  |
+| --------- | ------------------------------------------------ | ------------------------- |
+| Level 1   | The English text                                 | 3 times                   |
+| Level 2   | The Uzbek text and the first letter of each word | 3 times                   |
+| Level 3   | Only an empty text box                           | 3 times                   |
+| Translate | The Uzbek text                                   | Only after the answer     |
+| Write     | A word for your own sentence                     | When you press the button |
+
+In **Settings** you choose the voice, the speed (0.6x to 1.2x) and how many times the audio repeats (1 to 5).
+
+### Keys
+
+| Key              | What it does                                                        |
+| ---------------- | ------------------------------------------------------------------- |
+| Enter            | Start. Then check the answer, and go to the next step               |
+| Space            | In Levels 1 and 2: next word. On the last word it checks the answer |
+| Ctrl + '         | Play all the readings again                                         |
+| Ctrl + Shift + ; | Hint for this word. Press it again to see the whole word            |
+| Ctrl + ;         | Show the answer                                                     |
+| S                | Save the word, when the card with the answer is open                |
+| Esc              | Pause. Press it again to go on                                      |
+| 1, 2, 3          | In Write: rate your sentence                                        |
+| 1 to 7           | Open a page from the menu                                           |
+
+### Points
+
+| Answer                | Points | Combo        |
+| --------------------- | ------ | ------------ |
+| Right the first time  | 100    | Grows        |
+| Right after a mistake | 50     | Back to zero |
+| Right with a hint     | 20     | Stays        |
+| Answer shown          | 0      | Back to zero |
+
+- **Accuracy** counts the words that were right on the first check, without a hint.
+- **Words per minute** uses five letters as one word, like other typing tests. Long pauses do not count.
+- Every step that was not right the first time goes to **Review**. A right answer there moves it one step on
+  (1, 3, 7, 14, 30 days). A mistake sends it back to the first step.
+
+## Import an exercise
+
+Open **Import exercise** in the menu, or press 6.
+
+### From your new words, with an AI
+
+1. Press **Copy the prompt**, or the C key. Paste the prompt in an AI chat.
+2. Add your new words at the end, for example 40 or 100 words, and send it. You can write a translation next to a
+   word, and the AI uses this meaning.
+3. Copy the answer. On the Import page, press Ctrl + V.
+4. Look at the preview: title, level and size. Then press **Import**. The exercise is now on the Lessons page, with
+   every level and mode. It also works in Review and Stats.
+5. One answer has 20 words. Write “next” in the chat to get the next 20 words, and paste the new answer too.
+
+From 20 words, the AI makes one exercise with these steps:
+
+| Step                                                 | Example                                           |
+| ---------------------------------------------------- | ------------------------------------------------- |
+| The new word                                         | launch                                            |
+| Its own sentence                                     | Our small team launched the app in three months.  |
+| After every 5 words: 2 sentences that mix your words | We launched the app two days before the deadline. |
+| At the end: a short story in 4 sentences             | It uses as many of your words as possible         |
+
+Check the Uzbek text, because an AI can make mistakes.
+
+The prompt says that your level is B1. When your level changes, change it in the chat, or in `lib/ai-prompt.ts`. The
+number of words in one exercise is there too.
+
+### From a file
+
+Press **Open a file**, or drop a `.json` file on the text box. A text with more than one exercise is fine: the page
+shows one after the other.
+
+### The format
+
+This is a complete exercise. You can copy it and import it:
+
+```json
+{
+  "version": 1,
+  "id": "university-words-01",
+  "title": "University words 1",
+  "level": "B1",
+  "items": [
+    {
+      "word": "deadline",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈdedlaɪn/",
+      "uzbek": "topshirish muddati",
+      "sentence": "The deadline for this project is Friday.",
+      "sentenceUzbek": "Bu loyihaning topshirish muddati juma kuni.",
+      "formInSentence": "deadline",
+      "note": "Use 'the deadline for' before a task."
+    }
+  ]
+}
+```
+
+| Field            | What it is                                                         |
+| ---------------- | ------------------------------------------------------------------ |
+| `version`        | Always `1`                                                         |
+| `id`             | A name that no other exercise has. Your progress is saved under it |
+| `title`          | The name on the screen                                             |
+| `level`          | The English level: `A2`, `B1` or `B2`                              |
+| `items`          | A list of 1 to 100 items                                           |
+| `mixedSentences` | **Not required.** A list of sentences that mix the words           |
+
+Every item has these fields:
+
+| Field               | What it is                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `word`              | The word or phrase to learn                                                                   |
+| `partOfSpeech`      | For example `noun`, `verb` or `phrasal verb`                                                  |
+| `ipa`               | Pronunciation, for example `/ˈdedlaɪn/`                                                       |
+| `uzbek`             | Translation of the word                                                                       |
+| `sentence`          | One sentence with the word                                                                    |
+| `sentenceUzbek`     | Translation of the sentence                                                                   |
+| `formInSentence`    | The word as it is in the sentence, for example `launched` for `launch`                        |
+| `note`              | One short tip                                                                                 |
+| `acceptedSentences` | **Not required.** Other right answers in Translate: `["First sentence.", "Second sentence."]` |
+
+A mixed sentence has only `sentence`, `sentenceUzbek` and, if you want, `acceptedSentences`:
+
+```json
+"mixedSentences": [
+  {
+    "sentence": "We launched the app two days before the deadline.",
+    "sentenceUzbek": "Biz ilovani muddatidan ikki kun oldin ishga tushirdik."
+  }
+]
+```
+
+The app finds your words in it, also in other forms (`launched`, `children`, `easier`). Mixed sentences stay in the
+order of the file.
+
+In `acceptedSentences` you do not need other capital letters, punctuation or short forms (`I'm` = `I am`), because
+they are never a mistake.
+
+### If something is wrong
+
+The page shows where the problem is, and it imports nothing. For example:
+
+> **Item 3, “note”**
+> This field is missing.
+
+> **Item 2, “uzbek” (line 21)**
+> A comma is missing after this.
+
+Change the text in the box, and it is checked again. Or press **Copy the problems** and paste them in the AI chat, so
+the AI can correct its answer.
+
+### If you already have this id
+
+The page asks what to do:
+
+- **Replace:** the new exercise takes the place of the old one. You keep your progress for the words that stay.
+- **Keep both:** the new one gets another id and a number after its title.
+
+### Rename, export, delete
+
+Your exercises are in a list at the bottom of the Import page. **Export** saves one exercise as a `.json` file, so
+you can send it to a friend or open it in another browser. After **Delete** you can press Undo.
+
+## Add a lesson to the app
+
+An imported exercise is only in your browser. A lesson in `data/lessons` is there for everybody who opens the app.
+The format is the same.
+
+1. Put the `.json` file in `data/lessons`, for example `07-university-words.json`. The number is the place in the
+   list. Every exercise needs its own file. A file from **Export** works as it is.
+2. The `id` is part of the address of the lesson, so use only a-z, 0-9 and `-`.
+3. Reload the page. If something is wrong in the file, the app shows the file name and a list of what to fix.
+
+If you add `"$schema": "../lesson.schema.json",` after the first `{`, your code editor also shows mistakes while
+you type.
+
+After you start a lesson, do not change its `id`, or the text of `word` and `sentence`. Your old progress is saved
+under them.
+
+## Your progress
+
+Progress is saved in one browser, for one address. So Firefox and Brave have different progress, and
+`localhost` and your Vercel address too. To move it, use **Settings, Export progress**, and then **Import
+progress** in the other browser. The file also has your own exercises and settings. It is a good backup too,
+because clearing the browser data deletes everything.
+
+## Put it on the internet with Vercel
+
+You need no environment variables and no special settings.
+
+**With GitHub:** push this folder to a GitHub repository, open [vercel.com/new](https://vercel.com/new), choose
+the repository and press Deploy. After that, every push makes a new version.
+
+**Without GitHub:**
+
+```bash
+npx vercel          # the first time: log in and answer the questions
+npx vercel --prod   # put a new version online
+```
+
+## Change the code
+
+```bash
+npm run check   # types, lint, tests and build
+npm test        # only the tests
+```
+
+| Folder         | What is inside                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `app/`         | The pages. `(main)` has the menu, `practice` is full screen                                      |
+| `components/`  | The screen parts. `practice/` is the game, `pages/` are the other pages                          |
+| `data/lessons` | The lessons of the app                                                                           |
+| `lib/`         | The rules: checking answers, points, review, lesson format, stats. Almost all are pure functions |
+| `store/`       | Saved progress, settings and exercises (Zustand and localStorage)                                |
+| `hooks/`       | Voice, timer and keys                                                                            |
+| `tests/`       | Tests for `lib/` and `store/`                                                                    |
+
+The lesson format is in `lib/lesson-file.ts`. The file `data/lesson.schema.json` is made from it, so do not edit
+it by hand. After a change of the format, run `npx vitest run -u` to make it again.
+
+The name of the app and of the bird (Safar, a hoopoe) are in `lib/app.ts`. The bird is drawn in
+`components/Hoopoe.tsx`, and the icon is `app/icon.svg`.
+
+The pronunciation in the lessons is British.
+
+## Later
+
+Feedback from an AI on your own sentences, with a short explanation in Uzbek. This needs a server route, so the
+API key never reaches the browser.
