@@ -13,8 +13,8 @@ describe("the Firebase config", () => {
   });
 
   it("gives the address of one user, also when the database address has a query", () => {
-    expect(cloudAddress(config.databaseURL, "u1", "a.b+c")).toBe("https://a.firebaseio.com/users/u1.json?auth=a.b%2Bc");
-    expect(cloudAddress("http://127.0.0.1:9000?ns=demo", "u1", "t")).toBe("http://127.0.0.1:9000/users/u1.json?ns=demo&auth=t");
+    expect(cloudAddress(config.databaseURL, "u1", "a.b+c")).toBe("https://a.firebaseio.com/quillcrest/u1.json?auth=a.b%2Bc");
+    expect(cloudAddress("http://127.0.0.1:9000?ns=demo", "u1", "t")).toBe("http://127.0.0.1:9000/quillcrest/u1.json?ns=demo&auth=t");
   });
 });
 

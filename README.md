@@ -253,7 +253,8 @@ The free plan is enough. Do this once, on [console.firebase.google.com](https://
 1. Create a project. You do not need Google Analytics.
 2. Open **Authentication**, press **Get started** and turn on **Google** as a sign-in method.
 3. Open **Realtime Database** and create a database in locked mode. On its **Rules** tab, paste the text of
-   `database.rules.json` and press **Publish**. These rules let every user see only their own save.
+   `database.rules.json` and press **Publish**. These rules let every user see only their own save. Does another app
+   use this database already? Then do not replace its rules: add only the `"quillcrest"` block inside `"rules"`.
 4. In **Project settings**, add a **Web app** (the `</>` button). Firebase shows its config.
 5. Make a file with the name `.env.local` in this folder, and copy the four values into it:
 

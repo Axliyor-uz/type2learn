@@ -1,6 +1,6 @@
 /**
  * Saving to the learner's own Firebase project. The data is in Realtime Database,
- * under users/<user id>, in the same text as an exported progress file. The rules
+ * under quillcrest/<user id>, in the same text as an exported progress file. The rules
  * in database.rules.json let every user read and write only their own place.
  */
 import { STORAGE_PREFIX } from "./app";
@@ -36,7 +36,8 @@ export interface CloudSave {
 export function cloudAddress(databaseURL: string, userId: string, token: string): string {
   // The URL can have "?ns=…" already, as with the emulator.
   const url = new URL(databaseURL);
-  url.pathname = `/users/${encodeURIComponent(userId)}.json`;
+  // A place of its own, so a project that has other apps keeps their data.
+  url.pathname = `/${STORAGE_PREFIX}/${encodeURIComponent(userId)}.json`;
   url.searchParams.set("auth", token);
   return url.href;
 }
