@@ -4,21 +4,18 @@ import { useId, useState } from "react";
 import { Button } from "@/components/Button";
 import { Choice } from "@/components/Choice";
 import { FileButton } from "@/components/FileButton";
-import { UndoBar, type Removed } from "@/components/UndoBar";
 import { VoiceHelp } from "@/components/VoiceHelp";
 import { useSpeaker, useVoices } from "@/hooks/useSpeaker";
-import { useToday } from "@/hooks/useToday";
 import { APP_NAME, STORAGE_PREFIX } from "@/lib/app";
 import { dayKey } from "@/lib/day";
 import { readFile, saveFile } from "@/lib/files";
-import { longDay, plural } from "@/lib/format";
 import { MOTION, RATE, REPEATS, type Settings } from "@/lib/settings";
 import { playSuccess } from "@/lib/sounds";
-import { makeBackup, readBackup, type Backup, type SavedData } from "@/lib/transfer";
-import { saveExercises, useExercises } from "@/store/exercises";
+import { makeBackup, readBackup, type Backup } from "@/lib/transfer";
 import { useSavedDataReady } from "@/store/hydration";
-import { useProgress } from "@/store/progress";
 import { useSettings } from "@/store/settings";
+import { CloudSaving } from "./CloudSaving";
+import { Comparison, savedNow, useReplaceProgress } from "./ReplaceProgress";
 
 /** More than localStorage can hold, so it only stops wrong files. */
 const MOST_BYTES = 20_000_000;
@@ -41,6 +38,9 @@ export function SettingsView() {
       <VoiceSetting />
       <SpeedSetting />
       <OtherSettings />
+      <Row title="Firebase" about="Save a copy online, and load it on another computer. You sign in with Google.">
+        <CloudSaving />
+      </Row>
       <Data />
     </div>
   );
@@ -168,66 +168,24 @@ function OtherSettings() {
   );
 }
 
-/** For example "12 finished rounds, 4 sentences, 9 items in review, 2 exercises". */
-function contentOf({ progress, exercises }: Pick<Backup, "progress" | "exercises">): string {
-  return [
-    plural(progress.sessions.length, "finished round"),
-    plural(progress.writings.length, "sentence"),
-    `${plural(Object.keys(progress.cards).length, "item")} in review`,
-    exercises && plural(exercises.length, "exercise"),
-  ]
-    .filter(Boolean)
-    .join(", ");
-}
-
-const savedNow = (): SavedData => ({
-  progress: useProgress.getState(),
-  settings: useSettings.getState(),
-  exercises: useExercises.getState().exercises,
-});
-
-/** Replaces everything. The answer is false when the browser could not save all of it. */
-function putAll({ progress, settings, exercises }: Omit<Backup, "exportedAt">): boolean {
-  return (
-    (exercises === null || saveExercises(() => exercises)) &&
-    useProgress.setState(progress, true) !== false &&
-    useSettings.setState(settings, true) !== false
-  );
-}
-
 /** Export and import. An import replaces everything, so it asks first. */
 function Data() {
-  const today = useToday();
-  const progress = useProgress();
-  const exercises = useExercises((state) => state.exercises);
   const [backup, setBackup] = useState<Backup | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const [replaced, setReplaced] = useState<Removed | null>(null);
+  const { replace, forgetUndo, undoBar } = useReplaceProgress(setProblem, "Your progress is imported.");
 
   async function open(file: File) {
     const read = await readFile(file, MOST_BYTES);
     const result = "text" in read ? readBackup(read.text) : read;
     setBackup("backup" in result ? result.backup : null);
     setProblem("problem" in result ? result.problem : null);
-    setReplaced(null);
+    forgetUndo();
   }
 
-  function replace(next: Backup) {
-    const before = savedNow();
-    setBackup(null);
-    if (putAll(next)) {
-      setReplaced({ text: "Your progress is imported.", undo: () => putAll(before) });
-    } else {
-      putAll(before);
-      setProblem("This browser has no room for this file, so nothing changed.");
-    }
-  }
-
-  const savedOn = backup?.exportedAt ? dayKey(new Date(backup.exportedAt)) : null;
   return (
     <Row
       title="Your progress"
-      about={`${APP_NAME} saves everything in this browser only. Export a file to keep a copy, or to move to another browser. Your own exercises are in it too.`}
+      about={`${APP_NAME} saves everything in this browser. Export a file to keep a copy, or to move to another browser. Your own exercises are in it too.`}
     >
       <div className="flex flex-wrap gap-3">
         <Button onClick={() => saveFile(`${STORAGE_PREFIX}-${dayKey()}.json`, makeBackup(savedNow(), new Date()))}>
@@ -238,33 +196,20 @@ function Data() {
       <div role="status">
         {problem && <p className="mt-4 font-medium text-bad">{problem}</p>}
         {backup && (
-          <div className="mt-5 max-w-xl animate-open rounded-2xl bg-ink-raised p-5">
-            <h3 className="font-semibold">Replace your progress with this file?</h3>
-            <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-              <div>
-                <dt className="text-paper-soft">The file{savedOn && `, from ${longDay(savedOn, today)}`}</dt>
-                <dd>{contentOf(backup)}</dd>
-              </div>
-              <div>
-                <dt className="text-paper-soft">This browser now</dt>
-                <dd>{contentOf({ progress, exercises })}</dd>
-              </div>
-            </dl>
-            {backup.exercises === null && exercises.length > 0 && (
-              <p className="mt-3 text-sm text-paper-soft">This is an old file without exercises, so yours stay.</p>
-            )}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Button kind="main" onClick={() => replace(backup)}>
-                Replace
-              </Button>
-              <Button kind="onCard" onClick={() => setBackup(null)}>
-                Cancel
-              </Button>
-            </div>
-          </div>
+          <Comparison
+            question="Replace your progress with this file?"
+            source="The file"
+            backup={backup}
+            replaceLabel="Replace"
+            onReplace={() => {
+              setBackup(null);
+              replace(backup);
+            }}
+            onCancel={() => setBackup(null)}
+          />
         )}
       </div>
-      <UndoBar removed={replaced} onClose={() => setReplaced(null)} />
+      {undoBar}
     </Row>
   );
 }

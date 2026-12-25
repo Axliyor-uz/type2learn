@@ -10,7 +10,8 @@ about B1 level, and it works best on a computer with a keyboard.
   import it
 - Review after 1, 3, 7, 14 and 30 days
 - Stats, a page with your own sentences, and export and import of your progress
-- No login and no server. Everything is saved in your browser
+- Everything is saved in your browser, without a login
+- [Save it to Firebase](#save-to-firebase) too, if you want it on another computer
 
 ## Run it
 
@@ -231,11 +232,48 @@ under them.
 Progress is saved in one browser, for one address. So Firefox and Brave have different progress, and
 `localhost` and your Vercel address too. To move it, use **Settings, Export progress**, and then **Import
 progress** in the other browser. The file also has your own exercises and settings. It is a good backup too,
-because clearing the browser data deletes everything.
+because clearing the browser data deletes everything. With [Firebase](#save-to-firebase) you need no file.
+
+## Save to Firebase
+
+This is not required. Without it, the app works as before.
+
+In **Settings**, under **Firebase**, you sign in with Google and then:
+
+- **Save to Firebase:** sends your progress, settings and exercises. It is the same text as **Export progress**.
+- **Load from Firebase:** puts the save in place of what is in this browser. It asks first, and you can press Undo.
+
+Nothing is sent by itself, so press Save when you finish practising. If the save in Firebase came from another
+browser, the app asks before it writes over it.
+
+### Connect your Firebase project
+
+The free plan is enough. Do this once, on [console.firebase.google.com](https://console.firebase.google.com):
+
+1. Create a project. You do not need Google Analytics.
+2. Open **Authentication**, press **Get started** and turn on **Google** as a sign-in method.
+3. Open **Realtime Database** and create a database in locked mode. On its **Rules** tab, paste the text of
+   `database.rules.json` and press **Publish**. These rules let every user see only their own save.
+4. In **Project settings**, add a **Web app** (the `</>` button). Firebase shows its config.
+5. Make a file with the name `.env.local` in this folder, and copy the four values into it:
+
+```bash
+NEXT_PUBLIC_FIREBASE_API_KEY=...
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=...
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=...
+NEXT_PUBLIC_FIREBASE_DATABASE_URL=...   # also at the top of the Realtime Database page
+```
+
+Then stop the app and start it again. For `npm start`, run `npm run build` first.
+
+These values are not secret: every visitor of the app can see them. The rules protect your data. If you put the app
+online, other people can also sign in and use your project for their own saves. They cannot see yours.
 
 ## Put it on the internet with Vercel
 
-You need no environment variables and no special settings.
+You need no environment variables and no special settings. For Firebase, add the four values above in the Vercel
+project under **Settings, Environment Variables**, and deploy again. Then add your Vercel address in Firebase, in
+**Authentication, Settings, Authorized domains**.
 
 **With GitHub:** push this folder to a GitHub repository, open [vercel.com/new](https://vercel.com/new), choose
 the repository and press Deploy. After that, every push makes a new version.

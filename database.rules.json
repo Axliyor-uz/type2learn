@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "users": {
+      "$user": {
+        ".read": "auth != null && auth.uid === $user",
+        ".write": "auth != null && auth.uid === $user",
+        ".validate": "newData.hasChildren(['data', 'savedAt'])",
+        "data": { ".validate": "newData.isString() && newData.val().length <= 8000000" },
+        "savedAt": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
