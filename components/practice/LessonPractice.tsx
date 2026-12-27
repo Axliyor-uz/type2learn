@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ButtonLink } from "@/components/Button";
+import { LearnPage } from "@/components/learn/LearnPage";
 import { useLessons } from "@/components/LessonsProvider";
+import { MessagePage } from "@/components/MessagePage";
 import { dayKey } from "@/lib/day";
 import { practiceHref } from "@/lib/lessons";
 import { MODE_INFO } from "@/lib/modes";
@@ -15,11 +18,10 @@ import {
   type RoundKind,
 } from "@/lib/progress";
 import { isMistake, type ItemResult } from "@/lib/scoring";
-import { MODES, type Lesson, type Mode, type PracticeMode, type Step } from "@/lib/types";
+import { MODES, type Lesson, type LessonPage, type PracticeMode, type Step } from "@/lib/types";
 import { chooseWords } from "@/lib/writing";
 import { useSavedDataReady } from "@/store/hydration";
 import { useProgress } from "@/store/progress";
-import { NoLesson } from "./NoLesson";
 import { PracticeRunner } from "./PracticeRunner";
 import { Results } from "./Results";
 import { WriteResults } from "./WriteResults";
@@ -27,13 +29,23 @@ import { WriteRunner } from "./WriteRunner";
 
 const BACK = { href: "/lessons", label: "Lessons" };
 
-export function LessonPractice({ lessonId, mode }: { lessonId: string; mode: Mode }) {
+export function LessonPractice({ lessonId, mode }: { lessonId: string; mode: LessonPage }) {
   const lessons = useLessons();
   const ready = useSavedDataReady();
   if (!ready) return <div aria-busy className="min-h-dvh" />;
   const index = lessons.findIndex((lesson) => lesson.id === lessonId);
-  if (index === -1) return <NoLesson />;
+  if (index === -1) {
+    return (
+      <MessagePage title="This exercise is not here" text="It was deleted, or you imported it in another browser.">
+        <ButtonLink href="/import" kind="main">
+          Import exercise
+        </ButtonLink>
+        <ButtonLink href="/lessons">All lessons</ButtonLink>
+      </MessagePage>
+    );
+  }
   const lesson = lessons[index];
+  if (mode === "learn") return <LearnPage lesson={lesson} />;
   return mode === "write" ? (
     <WriteRound lesson={lesson} nextLesson={lessons[index + 1]} />
   ) : (

@@ -277,3 +277,42 @@ export function Arrow({ from, to, bend = 0 }: { from: readonly [number, number];
   const side = (angle: number) => `L${round(x2 - 9 * Math.cos(turn + angle))} ${round(y2 - 9 * Math.sin(turn + angle))}`;
   return <path d={`M${x1} ${y1}Q${round(mx)} ${round(my)} ${x2} ${y2}${side(0.55)}M${x2} ${y2}${side(-0.55)}`} />;
 }
+
+/** A line of time that goes to the right. Years or words are under it. `now` is the place of today. */
+export function TimeLine({ y, now, marks = [] }: { y: number; now: number; marks?: readonly { x: number; text: string }[] }) {
+  return (
+    <>
+      <path d={`M14 ${y}H346M338 ${y - 7}l8 7-8 7`} />
+      {marks.map(({ x, text: mark }) => (
+        <g key={mark}>
+          <path d={`M${x} ${y - 6}v12`} />
+          <Label x={x} y={y + 24}>
+            {mark}
+          </Label>
+        </g>
+      ))}
+      <circle cx={now} cy={y} r={5} className={FILL.dark} />
+      <Label x={now} y={y + 24}>
+        now
+      </Label>
+    </>
+  );
+}
+
+/** Something that goes on for a time. With `done` it has an end, and without it it goes on now. */
+export function Span({ from, to, y, done, fill = "who" }: { from: number; to: number; y: number; done?: boolean; fill?: Fill }) {
+  const [top, end] = [y - 11, to - 6];
+  return done ? (
+    <>
+      <rect x={from} y={top} width={to - from} height={22} rx={7} className={FILL[fill]} />
+      <path d={`M${to - 19} ${y}l4 4 8-9`} strokeWidth={3} />
+    </>
+  ) : (
+    <path d={`M${from + 7} ${top}H${end}l12 11-12 11H${from + 7}q-7 0-7-7v-8q0-7 7-7Z`} className={FILL[fill]} />
+  );
+}
+
+/** For things that are not possible. The middle is at (x, y). */
+export function Cross({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
+  return <path d={`M${x - 6 * size} ${y - 6 * size}l${12 * size} ${12 * size}m0-${12 * size}l-${12 * size} ${12 * size}`} strokeWidth={4} className="stroke-[#c0392b]" />;
+}

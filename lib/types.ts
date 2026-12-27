@@ -47,7 +47,8 @@ export const MODES = [...PRACTICE_MODES, "write"] as const;
 export type Mode = (typeof MODES)[number];
 
 /** Every page of a lesson. Learn is the first one. It is not a practice mode: it has no points and no review cards. */
-export type LessonPage = "learn" | Mode;
+export const LESSON_PAGES = ["learn", ...MODES] as const;
+export type LessonPage = (typeof LESSON_PAGES)[number];
 
 /** A local calendar day: "2026-12-25". */
 export type DayKey = string;
