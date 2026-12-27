@@ -3,6 +3,10 @@ import type { LessonFile, LessonItem } from "./lesson-file";
 /** CEFR levels of a lesson. The practice levels 1 to 3 are modes. */
 export const LEVELS = ["A2", "B1", "B2"] as const;
 
+/** What a lesson teaches. A lesson without a topic teaches words. */
+export const TOPICS = ["words", "grammar"] as const;
+export type Topic = (typeof TOPICS)[number];
+
 /**
  * One thing to type. Every item has two: first its word, then its sentence.
  * Between the items come the mixed sentences.
@@ -18,6 +22,8 @@ export interface Step {
   accepted: readonly string[];
   /** For the card with the answer: the item it comes from, or every item in a mixed sentence. */
   items: readonly LessonItem[];
+  /** In a grammar lesson, only the exact form of an item has a colour in a mixed sentence. */
+  topic?: Topic;
 }
 
 /** The content of a lesson file, ready to practise. */
@@ -37,6 +43,9 @@ export type MovieMode = (typeof MOVIE_MODES)[number];
 
 export const MODES = [...PRACTICE_MODES, "write"] as const;
 export type Mode = (typeof MODES)[number];
+
+/** Every page of a lesson. Learn is the first one. It is not a practice mode: it has no points and no review cards. */
+export type LessonPage = "learn" | Mode;
 
 /** A local calendar day: "2026-12-25". */
 export type DayKey = string;

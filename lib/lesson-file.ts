@@ -6,12 +6,14 @@ import { z } from "zod";
 import { splitWords } from "./answer";
 import { STORAGE_PREFIX } from "./app";
 import { findJsonEnd } from "./json-mistake";
-import { LEVELS } from "./types";
+import { LEVELS, TOPICS } from "./types";
 import { findForm } from "./writing";
 
 export const MOST_ITEMS = 100;
 /** Much more than 100 items need. It keeps a wrong text from blocking the page. */
 export const MOST_CHARACTERS = 1_000_000;
+/** The place of the answer in a question of “learn”. */
+export const GAP = "___";
 
 const missingOr = (problem: string) => (issue: { input?: unknown }) =>
   issue.input === undefined ? "This field is missing." : problem;
@@ -27,6 +29,15 @@ const text = (about: string) =>
 const typedText = (about: string) =>
   text(about).refine((value) => value === "" || splitWords(value).length > 0, "This needs at least one letter.");
 
+/** The name of a picture is a part of its address. */
+const pictureName = (about: string) =>
+  text(about)
+    .regex(/^[a-z0-9-]*$/, 'Use only a-z, 0-9 and "-".')
+    .optional();
+
+const notObject = missingOr("This must be an object: { … }.");
+const notList = missingOr("This must be a list: [ … ].");
+
 const acceptedSentences = z
   .array(typedText("Another correct sentence."), { error: "This must be a list of texts: [ … ]." })
   .describe(
@@ -41,13 +52,14 @@ const itemSchema = z
       partOfSpeech: text("For example: noun, verb, phrasal verb, adjective."),
       ipa: text("Pronunciation, for example /ˈdedlaɪn/."),
       uzbek: text("Translation of the word, in Latin script."),
+      picture: pictureName("The name of a picture in public/pictures, for example carrot. Leave it out if no picture is clear."),
       sentence: typedText("One sentence with the word."),
       sentenceUzbek: text("Translation of the sentence."),
       formInSentence: text("The word as it is in the sentence, for example “launched” for “launch”."),
       note: text("One short usage or grammar tip."),
       acceptedSentences,
     },
-    { error: missingOr("This must be an object: { … }.") },
+    { error: notObject },
   )
   .refine((item) => findForm(item.sentence, item.formInSentence) !== null, {
     path: ["formInSentence"],
@@ -62,29 +74,92 @@ const mixedSentenceSchema = z.object(
     sentenceUzbek: text("Translation of the sentence."),
     acceptedSentences,
   },
-  { error: missingOr("This must be an object: { … }.") },
+  { error: notObject },
 );
 
-export const lessonSchema = z.object({
-  version: z.literal(1, { error: missingOr("This must be the number 1.") }).describe("Always 1."),
-  id: text("A name that no other lesson has, for example university-words-01."),
-  title: text("The name on the screen."),
-  level: z.enum(LEVELS, { error: missingOr("Use A2, B1 or B2.") }).describe("The CEFR level."),
-  items: z
-    .array(itemSchema, { error: missingOr("This must be a list: [ … ].") })
-    .min(1, "Add at least one item.")
-    .max(MOST_ITEMS, `There are too many items. The most is ${MOST_ITEMS}.`)
-    .describe("Every item gives two steps: first the word, then the sentence."),
-  mixedSentences: z
-    .array(mixedSentenceSchema, { error: "This must be a list: [ … ]." })
-    .max(MOST_ITEMS, `There are too many mixed sentences. The most is ${MOST_ITEMS}.`)
-    .describe("Sentences that mix the words. Each one comes as soon as all of its words were practised.")
-    .optional(),
-});
+const exampleSchema = z.object(
+  {
+    english: text("One sentence. Put ** before and after the important words: I **have lived** here since May."),
+    uzbek: text("Translation of the sentence."),
+  },
+  { error: notObject },
+);
+
+const questionSchema = z
+  .object(
+    {
+      sentence: text(`One sentence with ${GAP} in the place of the answer.`).refine(
+        (value) => value === "" || value.split(GAP).length === 2,
+        `Write ${GAP} one time, in the place of the answer.`,
+      ),
+      options: z
+        .array(text("One answer."), { error: notList })
+        .min(2, "Give 2 to 4 answers.")
+        .max(4, "Give 2 to 4 answers.")
+        .refine((options) => new Set(options).size === options.length, "One answer is here two times.")
+        .describe("The answers to choose from."),
+      right: text("The right answer, written as in the options."),
+    },
+    { error: notObject },
+  )
+  .refine(({ options, right }) => options.includes(right), {
+    path: ["right"],
+    error: (issue) => `“${(issue.input as { right: string }).right}” is not in the options.`,
+    when: ({ value }) => isObject(value) && Array.isArray(value.options) && isFilled(value.right),
+  });
+
+const learnSchema = z.object(
+  {
+    question: text("The question that the grammar answers, for example: Finished, or still true?"),
+    picture: pictureName("The name of a drawing in components/pictures, for example have-lived."),
+    examples: z.array(exampleSchema, { error: notList }).min(1, "Add at least one example."),
+    table: z
+      .array(z.array(text("One part of the row. It can have ** too."), { error: "Every row must be a list: [ … ]." }), {
+        error: notList,
+      })
+      .describe("The forms, row by row: who, and then the form.")
+      .optional(),
+    choose: z
+      .array(questionSchema, { error: notList })
+      .min(1, "Add at least one question.")
+      .describe("Questions with the answers to choose from. 4 to 6 are good."),
+  },
+  { error: notObject },
+);
+
+export const lessonSchema = z
+  .object({
+    version: z.literal(1, { error: missingOr("This must be the number 1.") }).describe("Always 1."),
+    id: text("A name that no other lesson has, for example university-words-01."),
+    title: text("The name on the screen."),
+    level: z.enum(LEVELS, { error: missingOr("Use A2, B1 or B2.") }).describe("The CEFR level."),
+    topic: z
+      .enum(TOPICS, { error: "Use words or grammar." })
+      .describe("What the lesson teaches. Without it, it is words. In grammar, every word is a form, for example has lived.")
+      .optional(),
+    learn: learnSchema.describe("The first page of a grammar lesson. A lesson about words makes this page from its items.").optional(),
+    items: z
+      .array(itemSchema, { error: notList })
+      .min(1, "Add at least one item.")
+      .max(MOST_ITEMS, `There are too many items. The most is ${MOST_ITEMS}.`)
+      .describe("Every item gives two steps: first the word, then the sentence."),
+    mixedSentences: z
+      .array(mixedSentenceSchema, { error: "This must be a list: [ … ]." })
+      .max(MOST_ITEMS, `There are too many mixed sentences. The most is ${MOST_ITEMS}.`)
+      .describe("Sentences that mix the words. Each one comes as soon as all of its words were practised.")
+      .optional(),
+  })
+  .refine(({ topic, learn }) => !learn || topic === "grammar", {
+    path: ["learn"],
+    error: 'This is only for grammar. Add "topic": "grammar", or delete it.',
+    when: ({ value }) => isObject(value),
+  });
 
 export type LessonFile = z.infer<typeof lessonSchema>;
 export type LessonItem = LessonFile["items"][number];
 export type MixedSentence = NonNullable<LessonFile["mixedSentences"]>[number];
+export type Learn = NonNullable<LessonFile["learn"]>;
+export type Question = Learn["choose"][number];
 
 export interface Problem {
   /** For example "Item 3, “uzbek”". Empty when it is about the whole text. */
@@ -137,11 +212,18 @@ export function checkLesson(data: unknown): LessonCheck {
   if (!result.success) {
     return { problems: result.error.issues.map(({ path, message }) => ({ where: placeOf(path), what: message })) };
   }
-  const { items, mixedSentences = [] } = data as { items: object[]; mixedSentences?: object[] };
+  const { items, mixedSentences = [], learn } = data as {
+    items: object[];
+    mixedSentences?: object[];
+    learn?: { examples: object[]; choose: object[] };
+  };
   const notUsed = new Set([
     ...otherFields([data], { $schema: true, ...lessonSchema.shape }),
     ...otherFields(items, itemSchema.shape),
     ...otherFields(mixedSentences, mixedSentenceSchema.shape),
+    ...otherFields(learn ? [learn] : [], learnSchema.shape),
+    ...otherFields(learn?.examples ?? [], exampleSchema.shape),
+    ...otherFields(learn?.choose ?? [], questionSchema.shape),
   ]);
   return { file: result.data, notUsed: [...notUsed] };
 }
@@ -157,19 +239,26 @@ export function problemText({ where, what }: Problem): string {
 
 const failed = (what: string): LessonCheck => ({ problems: [{ where: "", what }] });
 
+/** What one part of a list is called. In every other list it is a text. */
+const ONE_OF = new Map<PropertyKey, string>([
+  ["items", "item"],
+  ["mixedSentences", "mixed sentence"],
+  ["examples", "example"],
+  ["table", "row"],
+  ["choose", "question"],
+]);
+
 /** ["items", 2, "uzbek"] gives "Item 3, “uzbek”". */
 function placeOf(path: readonly PropertyKey[]): string {
-  const [first, number, field, text] = path;
-  if (typeof first !== "string") return "";
-  const one = first === "items" ? "Item" : first === "mixedSentences" ? "Mixed sentence" : null;
-  if (one === null || number === undefined) return `“${first}”`;
-  return [
-    `${one} ${Number(number) + 1}`,
-    field !== undefined && `“${String(field)}”`,
-    text !== undefined && `text ${Number(text) + 1}`,
-  ]
-    .filter(Boolean)
+  if (typeof path[0] !== "string") return "";
+  const place = path
+    .flatMap((part, i) => {
+      if (typeof part === "number") return `${ONE_OF.get(path[i - 1]) ?? "text"} ${part + 1}`;
+      // "Item 3" already says which list it is.
+      return typeof path[i + 1] === "number" && ONE_OF.has(part) ? [] : `“${String(part)}”`;
+    })
     .join(", ");
+  return place[0].toUpperCase() + place.slice(1);
 }
 
 /** undefined when it is not valid JSON. */

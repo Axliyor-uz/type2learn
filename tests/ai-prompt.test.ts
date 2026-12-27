@@ -15,12 +15,16 @@ describe("the prompt for an AI", () => {
     expect(readLesson(prompt)).toEqual({ file: PROMPT_EXAMPLE, notUsed: [] });
   });
 
-  it("explains every field of the format", () => {
+  it("explains every field of an exercise with words", () => {
     const { items, mixedSentences } = lessonSchema.shape;
     const rules = prompt.replace(/```json\n[\s\S]*?```/, "");
     expect(rules).not.toContain('"sentence":');
     for (const { shape } of [lessonSchema, items.element, mixedSentences.unwrap().element]) {
-      for (const field of Object.keys(shape)) expect(rules).toMatch(new RegExp(`\\b${field}\\b`));
+      for (const field of Object.keys(shape)) {
+        // Grammar needs the drawings of the app, and a chat does not know which pictures there are.
+        if (["topic", "learn", "picture"].includes(field)) continue;
+        expect(rules).toMatch(new RegExp(`\\b${field}\\b`));
+      }
     }
   });
 

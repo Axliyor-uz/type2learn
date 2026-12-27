@@ -3,7 +3,7 @@ import { splitWords } from "./answer";
 import type { Exercises } from "./exercises";
 import { plural } from "./format";
 import type { LessonFile, LessonItem, MixedSentence } from "./lesson-file";
-import type { Lesson, Mode, Step } from "./types";
+import type { Lesson, LessonPage, Step } from "./types";
 import { itemsIn } from "./writing";
 
 /** Every lesson, the learner's own exercises first. They win when two have the same id. */
@@ -22,12 +22,12 @@ export function allLessons(builtIn: readonly LessonFile[], exercises: Exercises)
  */
 export function toLesson(file: LessonFile, imported: boolean): Lesson {
   const ids = new Set<string>();
-  const toStep = (step: Omit<Step, "id" | "lessonId">): Step => {
+  const toStep = (step: Omit<Step, "id" | "lessonId" | "topic">): Step => {
     const name = `${file.id}/${slug(step.english)}`;
     let id = name;
     for (let number = 2; ids.has(id); number++) id = `${name}-${number}`;
     ids.add(id);
-    return { id, lessonId: file.id, ...step };
+    return { id, lessonId: file.id, topic: file.topic, ...step };
   };
   const sentenceStep = (from: MixedSentence, items: readonly LessonItem[]) =>
     toStep({
@@ -38,14 +38,16 @@ export function toLesson(file: LessonFile, imported: boolean): Lesson {
       items,
     });
 
+  // In grammar, "apple" is not right for "an apple".
+  const accepted = file.topic === "grammar" ? () => [] : otherForms;
   /** The steps after each item. */
   const steps = file.items.map((item) => [
-    toStep({ kind: "word", english: item.word, uzbek: item.uzbek, accepted: otherForms(item), items: [item] }),
+    toStep({ kind: "word", english: item.word, uzbek: item.uzbek, accepted: accepted(item), items: [item] }),
     sentenceStep(item, [item]),
   ]);
   let place = 0;
   for (const mixed of file.mixedSentences ?? []) {
-    const items = itemsIn(mixed.sentence, file.items);
+    const items = itemsIn(mixed.sentence, file.items, file.topic);
     place = Math.max(place, ...items.map((item) => file.items.indexOf(item)));
     steps[place].push(sentenceStep(mixed, items));
   }
@@ -79,9 +81,9 @@ function otherForms({ word, partOfSpeech }: Pick<LessonItem, "word" | "partOfSpe
 }
 
 /**
- * The address of the practice screen. Every lesson in /data has its own pages, but
+ * The address of a page of a lesson. Every lesson in /data has its own pages, but
  * the pages are built before an exercise is imported, so all of those share one.
  */
-export function practiceHref({ id, imported }: Pick<Lesson, "id" | "imported">, mode: Mode): string {
-  return imported ? `/practice/imported?${new URLSearchParams({ id, mode })}` : `/practice/${id}/${mode}`;
+export function practiceHref({ id, imported }: Pick<Lesson, "id" | "imported">, page: LessonPage): string {
+  return imported ? `/practice/imported?${new URLSearchParams({ id, mode: page })}` : `/practice/${id}/${page}`;
 }

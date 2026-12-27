@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { checkLesson, lessonSchema, MOST_CHARACTERS, problemText, readLesson, type LessonFile } from "@/lib/lesson-file";
+import { checkLesson, lessonSchema, MOST_CHARACTERS, problemText, readLesson, type Learn, type LessonFile } from "@/lib/lesson-file";
 
 /** The example from the README. */
 const EXAMPLE = `{
@@ -23,6 +23,20 @@ const EXAMPLE = `{
 }`;
 const example: LessonFile = JSON.parse(EXAMPLE);
 const item = example.items[0];
+/** The page for grammar, from the README too. */
+const learn: Learn = {
+  question: "Finished, or still true?",
+  picture: "have-lived",
+  examples: [
+    { english: "I **lived** in Samarkand.", uzbek: "Samarqandda yashaganman." },
+    { english: "I **have lived** in Tashkent since 2023.", uzbek: "2023-yildan beri Toshkentda yashayman." },
+  ],
+  table: [["I, you, we, they", "**have**", "lived"], ["he, she, it", "**has**", "lived"]],
+  choose: [
+    { sentence: "She ___ here since May.", options: ["lived", "has lived"], right: "has lived" },
+    { sentence: "I ___ there last year.", options: ["lived", "have lived"], right: "lived" },
+  ],
+};
 
 const problemsOf = (check: ReturnType<typeof readLesson>) => ("problems" in check ? check.problems.map(problemText) : []);
 const withItems = (...items: unknown[]) => problemsOf(checkLesson({ ...example, items }));
@@ -80,6 +94,17 @@ describe("a good exercise", () => {
     expect(checkLesson({ ...example, mixedSentences: [] })).toHaveProperty("file.mixedSentences", []);
   });
 
+  it("may be about grammar, with a page to learn it, and may have pictures", () => {
+    const grammar = { ...example, topic: "grammar", learn, items: [{ ...item, picture: "alarm-clock" }] };
+    expect(checkLesson(grammar)).toEqual({ file: grammar, notUsed: [] });
+    // The drawing, the table and the page itself are not a must.
+    const { picture, table, ...small } = learn;
+    expect([picture, table]).toHaveLength(2);
+    expect(problemsOf(checkLesson({ ...grammar, learn: small }))).toEqual([]);
+    expect(problemsOf(checkLesson({ ...example, topic: "grammar" }))).toEqual([]);
+    expect(problemsOf(checkLesson({ ...example, topic: "words" }))).toEqual([]);
+  });
+
   it("loses the spaces around a text", () => {
     expect(checkLesson({ ...example, title: "  My words \n" })).toHaveProperty("file.title", "My words");
   });
@@ -94,6 +119,9 @@ describe("a good exercise", () => {
     expect(check).toMatchObject({ notUsed: ["author", "acceptedSentence"] });
     const mixed = { sentence: "We met the deadline.", sentenceUzbek: "Muddatga ulgurdik.", note: "x", words: ["deadline"] };
     expect(checkLesson({ $schema: "…", ...example, mixedSentences: [mixed, mixed] })).toMatchObject({ notUsed: ["note", "words"] });
+    const [first] = learn.choose;
+    const more = { ...learn, title: "x", examples: [{ ...learn.examples[0], note: "x" }], choose: [{ ...first, uzbek: "x" }] };
+    expect(checkLesson({ ...example, topic: "grammar", learn: more })).toMatchObject({ notUsed: ["title", "note", "uzbek"] });
   });
 });
 
@@ -150,6 +178,37 @@ describe("wrong fields", () => {
     expect(problemsOf(readLesson(text.replace('met the deadline.",', 'met the deadline."')))).toEqual([
       "Mixed sentence 1, “sentence” (line 20): A comma is missing after this.",
     ]);
+  });
+
+  it("are named for “learn” too", () => {
+    const withLearn = (changes: object, topic: string | undefined = "grammar") =>
+      problemsOf(checkLesson({ ...example, topic, learn: { ...learn, ...changes } }));
+    const [first, second] = learn.choose;
+    expect(withLearn({ question: undefined, examples: [learn.examples[0], { english: "Yes." }], table: [["he"], "she"] })).toEqual([
+      "“learn”, “question”: This field is missing.",
+      "“learn”, example 2, “uzbek”: This field is missing.",
+      "“learn”, row 2: Every row must be a list: [ … ].",
+    ]);
+    expect(withLearn({ choose: [first, { ...second, right: "live" }, { ...second, sentence: "She lives here." }] })).toEqual([
+      "“learn”, question 2, “right”: “live” is not in the options.",
+      "“learn”, question 3, “sentence”: Write ___ one time, in the place of the answer.",
+    ]);
+    expect(withLearn({ choose: [{ ...first, options: ["a"], right: "a" }, { ...first, options: ["a", "a"], right: "a" }] })).toEqual([
+      "“learn”, question 1, “options”: Give 2 to 4 answers.",
+      "“learn”, question 2, “options”: One answer is here two times.",
+    ]);
+    expect(withLearn({ table: [["he", ""]], choose: [] })).toEqual([
+      "“learn”, row 1, text 2: The text is empty.",
+      "“learn”, “choose”: Add at least one question.",
+    ]);
+    expect(withLearn({ picture: "Have lived" })).toEqual(["“learn”, “picture”: Use only a-z, 0-9 and \"-\"."]);
+    for (const topic of ["words", undefined]) {
+      expect(problemsOf(checkLesson({ ...example, topic, learn }))).toEqual([
+        '“learn”: This is only for grammar. Add "topic": "grammar", or delete it.',
+      ]);
+    }
+    expect(problemsOf(checkLesson({ ...example, topic: "music" }))).toEqual(["“topic”: Use words or grammar."]);
+    expect(withItems({ ...item, picture: "../carrot" })).toEqual(['Item 1, “picture”: Use only a-z, 0-9 and "-".']);
   });
 
   it("a text that is typed needs letters", () => {

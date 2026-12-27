@@ -44,7 +44,7 @@ export function AnswerCard({ step, alsoCorrect, outcome, combo, saved, onToggleS
               mixed ? "text-3xl leading-snug" : "text-lesson",
             )}
           >
-            {kind === "word" ? english : <Highlighted pieces={markItems(english, items)} />}
+            {kind === "word" ? english : <Highlighted pieces={markItems(english, items, step.topic)} />}
           </h2>
           {kind === "word" && (
             <p className="mt-1 text-2xl">

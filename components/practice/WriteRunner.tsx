@@ -99,7 +99,7 @@ export function WriteRunner({
   function check() {
     if (isSaved) return;
     const known = lesson.steps.filter((step) => step.kind === "sentence").map((step) => step.english);
-    const found = checkSentence(text, taskOf(item), known);
+    const found = checkSentence(text, taskOf(item, lesson.topic), known);
     if (!found) return save();
     if (sounds) playWrong();
     setProblem(found);
@@ -166,7 +166,7 @@ export function WriteRunner({
 
   const message =
     problem === "no-expression"
-      ? `Use “${item.word}” in your sentence. You can change its form.`
+      ? `Use “${item.word}” in your sentence. ${lesson.topic === "grammar" ? "Do not change its form." : "You can change its form."}`
       : problem
         ? MESSAGES[problem]
         : "Enter: check.";
@@ -314,7 +314,7 @@ export function WriteRunner({
           <article className="w-full max-w-3xl animate-open rounded-2xl bg-good-deep px-7 pb-7 pt-7 sm:px-10 sm:pt-9">
             <p className="text-sm font-medium text-good">Your sentence is saved</p>
             <p className="mt-1 text-pretty font-lesson text-[1.75rem] leading-snug">
-              <Highlighted pieces={markExpression(text.trim(), taskOf(item))} />
+              <Highlighted pieces={markExpression(text.trim(), taskOf(item, lesson.topic))} />
             </p>
             <p className="mt-6 text-sm font-medium text-paper-soft">Compare it with this example</p>
             <p className="mt-1 text-pretty font-lesson text-2xl leading-snug text-paper-soft">
