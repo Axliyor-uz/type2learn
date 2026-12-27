@@ -1,0 +1,210 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "am-is-are",
+  "title": "am, is, are",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Who is it: me, one, or many?",
+    "picture": "am-is-are",
+    "examples": [
+      {
+        "english": "**I am** a student.",
+        "uzbek": "Men talabaman."
+      },
+      {
+        "english": "My father is at work. **He is** a doctor.",
+        "uzbek": "Otam ishda. U shifokor."
+      },
+      {
+        "english": "My mother is at home. **She is** a teacher.",
+        "uzbek": "Onam uyda. U oʻqituvchi."
+      },
+      {
+        "english": "This is my bag. **It is** new.",
+        "uzbek": "Bu mening sumkam. U yangi."
+      }
+    ],
+    "table": [
+      ["I", "**am**", "am **not**"],
+      ["he, she, it", "**is**", "is **not**"],
+      ["we, you, they", "**are**", "are **not**"]
+    ],
+    "choose": [
+      {
+        "sentence": "My friends ___ at the park.",
+        "options": ["am", "is", "are"],
+        "right": "are"
+      },
+      {
+        "sentence": "I ___ from Bukhara.",
+        "options": ["am", "is", "are"],
+        "right": "am"
+      },
+      {
+        "sentence": "My sister is seven. ___ is at school now.",
+        "options": ["He", "She", "It"],
+        "right": "She"
+      },
+      {
+        "sentence": "This is our car. ___ is very old.",
+        "options": ["He", "She", "It"],
+        "right": "It"
+      },
+      {
+        "sentence": "The shop ___ open today.",
+        "options": ["not", "is not", "are not"],
+        "right": "is not"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "I am",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/aɪ ˈæm/",
+      "uzbek": "men …man",
+      "sentence": "I am a second-year student.",
+      "sentenceUzbek": "Men ikkinchi kurs talabasiman.",
+      "formInSentence": "I am",
+      "note": "Uzbek has only -man here. English needs the word “am”: not “I student”.",
+      "acceptedSentences": [
+        "I am a student in my second year.",
+        "I am in my second year at university."
+      ]
+    },
+    {
+      "word": "I am not",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/aɪ æm ˈnɒt/",
+      "uzbek": "men … emasman",
+      "sentence": "I am not ready for the exam yet.",
+      "sentenceUzbek": "Men hali imtihonga tayyor emasman.",
+      "formInSentence": "I am not",
+      "note": "The word “not” comes after “am”: I am not ready, not “I not ready”.",
+      "acceptedSentences": [
+        "I am not yet ready for the exam.",
+        "I am still not ready for the exam.",
+        "I am not ready for the test yet."
+      ]
+    },
+    {
+      "word": "he is",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/hiː ˈɪz/",
+      "uzbek": "u … (erkak kishi)",
+      "sentence": "My brother is at home because he is ill.",
+      "sentenceUzbek": "Akam uyda, chunki u kasal.",
+      "formInSentence": "he is",
+      "note": "Uzbek has one “u”. English has three: “he” for a man or a boy, “she”, and “it”.",
+      "acceptedSentences": [
+        "My older brother is at home because he is ill.",
+        "My brother is at home because he is sick.",
+        "My big brother is at home because he is ill."
+      ]
+    },
+    {
+      "word": "she is",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/ʃiː ˈɪz/",
+      "uzbek": "u … (ayol kishi)",
+      "sentence": "This is my mother, and she is a doctor.",
+      "sentenceUzbek": "Bu mening onam, u shifokor.",
+      "formInSentence": "she is",
+      "note": "Say “she” for a woman or a girl. Do not say “he” for your mother or your sister.",
+      "acceptedSentences": [
+        "This is my mum, and she is a doctor.",
+        "This is my mom, and she is a doctor."
+      ]
+    },
+    {
+      "word": "it is",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/ɪt ˈɪz/",
+      "uzbek": "u … (narsa)",
+      "sentence": "I like my room because it is big and light.",
+      "sentenceUzbek": "Xonam menga yoqadi, chunki u katta va yorugʻ.",
+      "formInSentence": "it is",
+      "note": "Say “it” for things, places, animals and the weather: it is cold today.",
+      "acceptedSentences": [
+        "I like my room because it is large and light.",
+        "I like my room because it is big and bright.",
+        "I like my room because it is light and big."
+      ]
+    },
+    {
+      "word": "we are",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/wiː ˈɑː/",
+      "uzbek": "biz …miz",
+      "sentence": "We are good friends, and we study together.",
+      "sentenceUzbek": "Biz yaxshi doʻstmiz va birga oʻqiymiz.",
+      "formInSentence": "we are",
+      "note": "After “we”, “you” and “they”, always use “are”.",
+      "acceptedSentences": [
+        "We are good friends and study together.",
+        "We are close friends, and we study together.",
+        "We are good friends, and we learn together."
+      ]
+    },
+    {
+      "word": "you are",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/juː ˈɑː/",
+      "uzbek": "siz …siz",
+      "sentence": "You are right, the shop is closed on Sundays.",
+      "sentenceUzbek": "Siz haqsiz, doʻkon yakshanba kunlari yopiq.",
+      "formInSentence": "you are",
+      "note": "“You” is one person or many. The verb is always “are”: you are right, not “you right”.",
+      "acceptedSentences": [
+        "You are right, the store is closed on Sundays.",
+        "You are right, the shop is closed on Sunday.",
+        "You are right, the shop is not open on Sundays."
+      ]
+    },
+    {
+      "word": "they are",
+      "partOfSpeech": "present of “be”",
+      "ipa": "/ðeɪ ˈɑː/",
+      "uzbek": "ular …",
+      "sentence": "My parents are at home, but they are busy.",
+      "sentenceUzbek": "Ota-onam uyda, lekin ular band.",
+      "formInSentence": "they are",
+      "note": "Use “they” for more than one person or thing: my parents, my friends, my books.",
+      "acceptedSentences": [
+        "My mother and father are at home, but they are busy.",
+        "My mum and dad are at home, but they are busy.",
+        "My parents are home, but they are busy."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My sister is tired on weekdays because she is a doctor.",
+      "sentenceUzbek": "Opam ish kunlari charchagan boʻladi, chunki u shifokor.",
+      "acceptedSentences": [
+        "On weekdays my sister is tired because she is a doctor.",
+        "My older sister is tired on weekdays because she is a doctor.",
+        "My sister feels tired on weekdays because she is a doctor."
+      ]
+    },
+    {
+      "sentence": "Breakfast is ready, but you are still in bed.",
+      "sentenceUzbek": "Nonushta tayyor, lekin siz hali ham toʻshakdasiz.",
+      "acceptedSentences": [
+        "You are still in bed, but breakfast is ready.",
+        "Breakfast is ready, but you are still in your bed."
+      ]
+    },
+    {
+      "sentence": "It is early, but they are ready to go for a run.",
+      "sentenceUzbek": "Hali erta, lekin ular yugurishga chiqishga tayyor.",
+      "acceptedSentences": [
+        "It is early, but they are ready to go running.",
+        "It is early, but they are ready for a run.",
+        "It is early, but they are ready to run."
+      ]
+    }
+  ]
+}

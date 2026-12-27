@@ -139,6 +139,7 @@ export function cleanProgress(raw: unknown): Progress {
   if (!isObject(raw)) return EMPTY_PROGRESS;
   return {
     modes: record(raw.modes, cleanModes),
+    learned: record(raw.learned, (day) => (isDayKey(day) ? day : null)),
     sessions: list(raw.sessions, cleanSession),
     activity: record<Activity>(raw.activity, (value, day) =>
       isDayKey(day) && isObject(value) && isCount(value.ms) && isCount(value.items)

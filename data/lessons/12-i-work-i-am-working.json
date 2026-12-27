@@ -1,0 +1,226 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-work-i-am-working",
+  "title": "I work, I am working",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Every day, or now?",
+    "picture": "every-day-now",
+    "examples": [
+      {
+        "english": "I **work** every day.",
+        "uzbek": "Men har kuni ishlayman."
+      },
+      {
+        "english": "I **am working** now.",
+        "uzbek": "Men hozir ishlayapman."
+      },
+      {
+        "english": "She **is not working** today.",
+        "uzbek": "U bugun ishlamayapti."
+      },
+      {
+        "english": "I **want** some water now.",
+        "uzbek": "Hozir suv ichgim kelyapti."
+      }
+    ],
+    "table": [
+      ["every day", "I **work**", "she **works**"],
+      ["now", "I **am working**", "she **is working**"],
+      ["now, no -ing", "I **want**", "she **wants**"]
+    ],
+    "choose": [
+      {
+        "sentence": "Be quiet, the baby ___.",
+        "options": ["sleeps", "is sleeping"],
+        "right": "is sleeping"
+      },
+      {
+        "sentence": "My father ___ to work every day.",
+        "options": ["walks", "is walking"],
+        "right": "walks"
+      },
+      {
+        "sentence": "I ___ lunch now. Can I call you later?",
+        "options": ["have", "am having"],
+        "right": "am having"
+      },
+      {
+        "sentence": "It ___ a lot here in winter.",
+        "options": ["snows", "is snowing"],
+        "right": "snows"
+      },
+      {
+        "sentence": "Where ___ now?",
+        "options": ["do you go", "are you going"],
+        "right": "are you going"
+      },
+      {
+        "sentence": "Now I ___ the answer.",
+        "options": ["know", "am knowing"],
+        "right": "know"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "am working",
+      "partOfSpeech": "present continuous",
+      "ipa": "/əm ˈwɜːkɪŋ/",
+      "uzbek": "(men) ishlayapman",
+      "sentence": "I am working from home today.",
+      "sentenceUzbek": "Bugun uydan ishlayapman.",
+      "formInSentence": "am working",
+      "note": "Uzbek -yap- is “am”, “is” or “are” with -ing: ishlayapman, I am working.",
+      "acceptedSentences": [
+        "Today I am working from home.",
+        "I am working at home today.",
+        "Today I am working at home."
+      ]
+    },
+    {
+      "word": "is talking",
+      "partOfSpeech": "present continuous",
+      "ipa": "/ɪz ˈtɔːkɪŋ/",
+      "uzbek": "(u) gaplashyapti",
+      "sentence": "My father is talking on the phone now.",
+      "sentenceUzbek": "Otam hozir telefonda gaplashyapti.",
+      "formInSentence": "is talking",
+      "note": "Do not forget “is”: my father is talking, not “my father talking”.",
+      "acceptedSentences": [
+        "My father is talking on the phone right now.",
+        "My dad is talking on the phone now.",
+        "My father is now talking on the phone.",
+        "Right now my father is talking on the phone."
+      ]
+    },
+    {
+      "word": "are waiting",
+      "partOfSpeech": "present continuous",
+      "ipa": "/ə ˈweɪtɪŋ/",
+      "uzbek": "(ular) kutishyapti",
+      "sentence": "Hurry up, they are waiting for us outside.",
+      "sentenceUzbek": "Tez boʻling, ular bizni tashqarida kutishyapti.",
+      "formInSentence": "are waiting",
+      "note": "Say “wait for” somebody: they are waiting for us, not “they are waiting us”.",
+      "acceptedSentences": [
+        "Be quick, they are waiting for us outside.",
+        "Hurry up, they are waiting outside for us.",
+        "Hurry, they are waiting for us outside."
+      ]
+    },
+    {
+      "word": "is not raining",
+      "partOfSpeech": "present continuous",
+      "ipa": "/ɪz nɒt ˈreɪnɪŋ/",
+      "uzbek": "yomgʻir yogʻmayapti",
+      "sentence": "It is not raining now, so we can go out.",
+      "sentenceUzbek": "Hozir yomgʻir yogʻmayapti, tashqariga chiqsak boʻladi.",
+      "formInSentence": "is not raining",
+      "note": "“Not” comes after “is”: it is not raining. Not “it does not raining”.",
+      "acceptedSentences": [
+        "It is not raining now, so we can go outside.",
+        "We can go out because it is not raining now.",
+        "It is not raining at the moment, so we can go out."
+      ]
+    },
+    {
+      "word": "are you doing",
+      "partOfSpeech": "present continuous",
+      "ipa": "/ə ju ˈduːɪŋ/",
+      "uzbek": "(nima) qilyapsiz?",
+      "sentence": "Hi, what are you doing now?",
+      "sentenceUzbek": "Salom, hozir nima qilyapsiz?",
+      "formInSentence": "are you doing",
+      "note": "In a question, “are” comes before “you”: what are you doing? Not “what you are doing?”",
+      "acceptedSentences": [
+        "Hello, what are you doing now?",
+        "Hi, what are you doing right now?",
+        "Hi, what are you doing at the moment?"
+      ]
+    },
+    {
+      "word": "is making",
+      "partOfSpeech": "present continuous",
+      "ipa": "/ɪz ˈmeɪkɪŋ/",
+      "uzbek": "(u) tayyorlayapti",
+      "sentence": "My mother is making soup for dinner.",
+      "sentenceUzbek": "Onam kechki ovqatga shoʻrva tayyorlayapti.",
+      "formInSentence": "is making",
+      "note": "The “e” goes away before -ing: make, making; come, coming.",
+      "acceptedSentences": [
+        "My mum is making soup for dinner.",
+        "My mom is making soup for dinner.",
+        "My mother is making some soup for dinner."
+      ]
+    },
+    {
+      "word": "drink",
+      "partOfSpeech": "present simple",
+      "ipa": "/drɪŋk/",
+      "uzbek": "(men odatda) ichaman",
+      "sentence": "I usually drink tea, but today I am drinking coffee.",
+      "sentenceUzbek": "Men odatda choy ichaman, lekin bugun qahva ichyapman.",
+      "formInSentence": "drink",
+      "note": "“Usually”, “always” and “every day” go with the simple form: I usually drink tea.",
+      "acceptedSentences": [
+        "I usually drink tea, but I am drinking coffee today.",
+        "Usually I drink tea, but today I am drinking coffee.",
+        "I normally drink tea, but today I am drinking coffee."
+      ]
+    },
+    {
+      "word": "understand",
+      "partOfSpeech": "present simple",
+      "ipa": "/ˌʌndəˈstænd/",
+      "uzbek": "(men) tushunyapman, tushunaman",
+      "sentence": "Sorry, I do not understand this word.",
+      "sentenceUzbek": "Kechirasiz, bu soʻzni tushunmayapman.",
+      "formInSentence": "understand",
+      "note": "“Understand”, “know”, “want” and “like” have no -ing form here, also when Uzbek has -yap-.",
+      "acceptedSentences": [
+        "Excuse me, I do not understand this word.",
+        "I am sorry, I do not understand this word.",
+        "Sorry, I do not understand that word."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My uncle is talking to our neighbour in the street.",
+      "sentenceUzbek": "Amakim koʻchada qoʻshnimiz bilan gaplashyapti.",
+      "acceptedSentences": [
+        "My uncle is talking with our neighbour in the street.",
+        "My uncle is talking to our neighbor in the street.",
+        "My uncle is in the street talking to our neighbour."
+      ]
+    },
+    {
+      "sentence": "They are waiting for us at the bus stop.",
+      "sentenceUzbek": "Ular bizni avtobus bekatida kutishyapti.",
+      "acceptedSentences": [
+        "They are waiting at the bus stop for us.",
+        "They are at the bus stop, and they are waiting for us."
+      ]
+    },
+    {
+      "sentence": "My grandmother is making breakfast for our guests.",
+      "sentenceUzbek": "Buvim mehmonlarimizga nonushta tayyorlayapti.",
+      "acceptedSentences": [
+        "My grandma is making breakfast for our guests.",
+        "My grandmother is making our guests breakfast.",
+        "My grandmother is making breakfast for the guests."
+      ]
+    },
+    {
+      "sentence": "On weekdays I drink a cup of tea before work.",
+      "sentenceUzbek": "Ish kunlari ishdan oldin bir piyola choy ichaman.",
+      "acceptedSentences": [
+        "I drink a cup of tea before work on weekdays.",
+        "Before work on weekdays, I drink a cup of tea."
+      ]
+    }
+  ]
+}

@@ -5,7 +5,10 @@ import {
 } from "@/lib/exercises";
 import { readLesson, type LessonFile } from "@/lib/lesson-file";
 import { allLessons, firstWords, practiceHref, sizeOf } from "@/lib/lessons";
-import { knownCards, recordAnswer, recordSession, stepsById, suggestNext, toggleSaved, EMPTY_PROGRESS } from "@/lib/progress";
+import {
+  EMPTY_PROGRESS, finishLearn, firstPage, knownCards, recordAnswer, recordSession, stepsById, suggestNext, toggleSaved,
+} from "@/lib/progress";
+import { cleanProgress } from "@/lib/transfer";
 import { saveExercises, useExercises } from "@/store/exercises";
 import { exampleItem } from "./example";
 
@@ -72,8 +75,14 @@ describe("imported exercises and lessons together", () => {
     expect(allLessons([a, b], []).map(({ imported }) => imported)).toEqual([false, false]);
   });
 
+  it("do not change the numbers of the units", () => {
+    expect(allLessons([a, b, c], [file("b", "Mine")]).map(({ id, unit }) => [id, unit])).toEqual([["b", undefined], ["a", 1], ["c", 3]]);
+  });
+
   it("have an address that works with every id", () => {
     expect(practiceHref({ id: "airport", imported: false }, "level-1")).toBe("/practice/airport/level-1");
+    expect(practiceHref({ id: "airport", imported: false }, "learn")).toBe("/practice/airport/learn");
+    expect(practiceHref({ id: "words", imported: true }, "learn")).toBe("/practice/imported?id=words&mode=learn");
     for (const id of ["university-words-01", "Unit 3 & 4/oʻqish?", "50%+", "constructor", "__proto__"]) {
       const url = new URL(practiceHref({ id, imported: true }, "level-2"), "http://localhost");
       expect([url.pathname, url.searchParams.get("id"), url.searchParams.get("mode")]).toEqual(["/practice/imported", id, "level-2"]);
@@ -104,13 +113,15 @@ describe("progress of an imported exercise", () => {
       const exercise = { ...file(id), items: [exampleItem({ word: "constructor", sentence: "The constructor is here.", formInSentence: "constructor" })] };
       const lessons = allLessons([a], [exercise]);
       const [step] = lessons[0].steps;
+      expect(firstPage(EMPTY_PROGRESS, lessons[0])).toBe("learn");
+      expect(firstPage(cleanProgress(JSON.parse(JSON.stringify(finishLearn(EMPTY_PROGRESS, id, today)))), lessons[0])).toBe("level-1");
       let progress = recordAnswer(EMPTY_PROGRESS, { result: { ...result, missed: ["constructor"], itemId: step.id }, kind: "lesson", today, ms: 1 });
       progress = toggleSaved(progress, lessons[0].steps[1].id, today);
       progress = recordSession(progress, { kind: "lesson", lessonId: id, mode: "level-1", results: [{ ...result, missed: [], itemId: step.id }], at: 1, today });
       const saved = JSON.parse(JSON.stringify({ ...progress, lastLesson: id }));
       expect(saved.missed.constructor).toMatchObject({ count: 1 });
       expect(knownCards(saved, stepsById(lessons))).toHaveLength(2);
-      expect(suggestNext(saved, lessons)).toMatchObject({ mode: "level-2", lesson: { id } });
+      expect(suggestNext(saved, lessons)).toMatchObject({ page: "level-2", lesson: { id } });
     }
   });
 

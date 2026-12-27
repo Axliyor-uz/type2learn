@@ -1,0 +1,170 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "around-the-city",
+  "title": "Around the city",
+  "level": "A2",
+  "topic": "words",
+  "items": [
+    {
+      "word": "bus stop",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈbʌs stɒp/",
+      "uzbek": "avtobus bekati",
+      "sentence": "Excuse me, where is the nearest bus stop?",
+      "sentenceUzbek": "Kechirasiz, eng yaqin avtobus bekati qayerda?",
+      "formInSentence": "bus stop",
+      "note": "Say “at the bus stop”, not “in the bus stop”. Uzbek “bekatda” is the same for both.",
+      "acceptedSentences": [
+        "Excuse me, where is the closest bus stop?",
+        "Sorry, where is the nearest bus stop?",
+        "Where is the nearest bus stop, please?"
+      ]
+    },
+    {
+      "word": "get off",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˌɡet ˈɒf/",
+      "uzbek": "tushmoq (avtobusdan, poyezddan)",
+      "sentence": "For the market, get off at the third stop.",
+      "sentenceUzbek": "Bozorga borish uchun uchinchi bekatda tushing.",
+      "formInSentence": "get off",
+      "note": "You “get off” a bus or a train, but “get out of” a car or a taxi.",
+      "acceptedSentences": [
+        "Get off at the third stop for the market.",
+        "To get to the market, get off at the third stop.",
+        "To go to the market, get off at the third stop."
+      ]
+    },
+    {
+      "word": "traffic lights",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈtræfɪk laɪts/",
+      "uzbek": "svetofor",
+      "picture": "vertical-traffic-light",
+      "sentence": "Stop here, the traffic lights are red.",
+      "sentenceUzbek": "Shu yerda toʻxtang, svetofor qizil.",
+      "formInSentence": "traffic lights",
+      "note": "“Svetofor” is not an English word. Say “traffic lights”, with an -s.",
+      "acceptedSentences": [
+        "Stop here because the traffic lights are red.",
+        "Stop here, the traffic light is red.",
+        "Stop here, the lights are red."
+      ]
+    },
+    {
+      "word": "turn right",
+      "partOfSpeech": "expression",
+      "ipa": "/ˌtɜːn ˈraɪt/",
+      "uzbek": "oʻngga burilmoq",
+      "picture": "arrow-turn-right",
+      "sentence": "Please turn right at the next traffic lights.",
+      "sentenceUzbek": "Iltimos, keyingi svetoforda oʻngga buriling.",
+      "formInSentence": "turn right",
+      "note": "Uzbek has -ga here, but English has no “to”: turn right, not “turn to right”.",
+      "acceptedSentences": [
+        "Turn right at the next traffic lights, please.",
+        "At the next traffic lights, please turn right.",
+        "Please turn right at the next lights.",
+        "Please turn right at the next traffic light."
+      ]
+    },
+    {
+      "word": "cross",
+      "partOfSpeech": "verb",
+      "ipa": "/krɒs/",
+      "uzbek": "kesib oʻtmoq",
+      "sentence": "Do not cross the road when the light is red.",
+      "sentenceUzbek": "Chiroq qizil boʻlganda yoʻlni kesib oʻtmang.",
+      "formInSentence": "cross",
+      "note": "“Cross” is the verb: cross the road. “Across” is not a verb: walk across the road.",
+      "acceptedSentences": [
+        "Do not cross the street when the light is red.",
+        "When the light is red, do not cross the road.",
+        "Never cross the road when the light is red."
+      ]
+    },
+    {
+      "word": "opposite",
+      "partOfSpeech": "preposition",
+      "ipa": "/ˈɒpəzɪt/",
+      "uzbek": "roʻparasida",
+      "sentence": "The bank is opposite the train station.",
+      "sentenceUzbek": "Bank temir yoʻl vokzalining roʻparasida.",
+      "formInSentence": "opposite",
+      "note": "No “to” or “of” after it: opposite the station, not “opposite of the station”.",
+      "acceptedSentences": [
+        "The bank is opposite the railway station.",
+        "The bank is across from the train station.",
+        "The bank is across the street from the train station."
+      ]
+    },
+    {
+      "word": "hospital",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈhɒspɪtl/",
+      "uzbek": "kasalxona, shifoxona",
+      "picture": "hospital",
+      "sentence": "There is a small park behind the hospital.",
+      "sentenceUzbek": "Kasalxona orqasida kichik park bor.",
+      "formInSentence": "hospital",
+      "note": "A patient is “in hospital”. A visitor is “at the hospital”.",
+      "acceptedSentences": [
+        "Behind the hospital there is a small park.",
+        "There is a little park behind the hospital.",
+        "There is a small park at the back of the hospital."
+      ]
+    },
+    {
+      "word": "map",
+      "partOfSpeech": "noun",
+      "ipa": "/mæp/",
+      "uzbek": "xarita",
+      "picture": "world-map",
+      "sentence": "Can you show me this street on the map?",
+      "sentenceUzbek": "Shu koʻchani menga xaritada koʻrsata olasizmi?",
+      "formInSentence": "map",
+      "note": "Say “on the map”, not “in the map”.",
+      "acceptedSentences": [
+        "Could you show me this street on the map?",
+        "Can you show me this street on a map?",
+        "Can you please show me this street on the map?"
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Turn right at the gate and show your passport.",
+      "sentenceUzbek": "Chiqish eshigi oldida oʻngga buriling va pasportingizni koʻrsating.",
+      "acceptedSentences": [
+        "At the gate, turn right and show your passport.",
+        "Turn right by the gate and show your passport."
+      ]
+    },
+    {
+      "sentence": "Every day my uncle gets off the bus near the hospital.",
+      "sentenceUzbek": "Amakim har kuni kasalxona yaqinida avtobusdan tushadi.",
+      "acceptedSentences": [
+        "My uncle gets off the bus near the hospital every day.",
+        "Every day my uncle gets off the bus close to the hospital."
+      ]
+    },
+    {
+      "sentence": "My cousin lives opposite the hospital.",
+      "sentenceUzbek": "Amakivachcham kasalxona roʻparasida yashaydi.",
+      "acceptedSentences": [
+        "My cousin lives across from the hospital.",
+        "My cousin lives across the street from the hospital."
+      ]
+    },
+    {
+      "sentence": "Our guests cannot find our street on the map.",
+      "sentenceUzbek": "Mehmonlarimiz koʻchamizni xaritadan topa olishmayapti.",
+      "acceptedSentences": [
+        "The guests cannot find our street on the map.",
+        "Our guests cannot find our street on a map.",
+        "Our guests are not able to find our street on the map."
+      ]
+    }
+  ]
+}

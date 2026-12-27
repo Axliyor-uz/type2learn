@@ -1,6 +1,12 @@
-import type { Mode, MovieMode, PracticeMode } from "./types";
+import type { Lesson, LessonPage, Mode, MovieMode, PracticeMode, Topic } from "./types";
 
-export const MODE_INFO: Record<Mode, { name: string; short: string; about: string }> = {
+interface PageInfo {
+  name: string;
+  short: string;
+  about: string;
+}
+
+export const MODE_INFO: Record<Mode, PageInfo> = {
   "level-1": {
     name: "Level 1",
     short: "Copy",
@@ -27,6 +33,16 @@ export const MODE_INFO: Record<Mode, { name: string; short: string; about: strin
     about: "Use words from the lesson in your own sentences.",
   },
 };
+
+const LEARN_INFO: Record<Topic, PageInfo> = {
+  words: { name: "Learn", short: "See the words", about: "See the new words with pictures, and listen to them." },
+  grammar: { name: "Learn", short: "See the rule", about: "See the rule in a picture, then answer a few short questions." },
+};
+
+/** Learn or a mode. The first page of a grammar lesson has another text. */
+export function pageInfo({ learn }: Pick<Lesson, "learn">, page: LessonPage): PageInfo {
+  return page === "learn" ? LEARN_INFO[learn ? "grammar" : "words"] : MODE_INFO[page];
+}
 
 /** The levels in a movie. There is no Uzbek text, and the movie waits after every line. */
 export const MOVIE_ABOUT: Record<MovieMode, string> = {

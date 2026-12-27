@@ -1,0 +1,176 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "family-and-people",
+  "title": "Family and people",
+  "level": "A2",
+  "topic": "words",
+  "items": [
+    {
+      "word": "grandmother",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈɡrænmʌðə/",
+      "uzbek": "buvi",
+      "picture": "old-woman",
+      "sentence": "My grandmother tells us stories every evening.",
+      "sentenceUzbek": "Buvim har oqshom bizga ertak aytib beradi.",
+      "formInSentence": "grandmother",
+      "note": "Use it only for your family. In English, do not call an old woman in the street “grandmother”.",
+      "acceptedSentences": [
+        "Every evening my grandmother tells us stories.",
+        "My grandma tells us stories every evening.",
+        "My grandmother tells us a story every evening.",
+        "My grandmother tells us stories each evening."
+      ]
+    },
+    {
+      "word": "uncle",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈʌŋkl/",
+      "uzbek": "amaki, togʻa",
+      "sentence": "My uncle drives a taxi in Tashkent.",
+      "sentenceUzbek": "Amakim Toshkentda taksi haydaydi.",
+      "formInSentence": "uncle",
+      "note": "Uzbek has “amaki” and “togʻa”. English has one word for both.",
+      "acceptedSentences": [
+        "My uncle is a taxi driver in Tashkent.",
+        "My uncle drives a cab in Tashkent.",
+        "My uncle works as a taxi driver in Tashkent."
+      ]
+    },
+    {
+      "word": "cousin",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈkʌzn/",
+      "uzbek": "amakivachcha, xolavachcha",
+      "sentence": "My cousin and I are the same age.",
+      "sentenceUzbek": "Amakivachcham bilan men tengdoshmiz.",
+      "formInSentence": "cousin",
+      "note": "One word for “amakivachcha”, “togʻavachcha”, “xolavachcha” and “ammavachcha”, for boys and girls.",
+      "acceptedSentences": [
+        "My cousin is the same age as me.",
+        "I am the same age as my cousin.",
+        "My cousin is the same age as I am."
+      ]
+    },
+    {
+      "word": "baby",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈbeɪbi/",
+      "uzbek": "chaqaloq",
+      "picture": "baby",
+      "sentence": "Please be quiet, the baby is asleep.",
+      "sentenceUzbek": "Iltimos, jim boʻling, chaqaloq uxlab yotibdi.",
+      "formInSentence": "baby",
+      "note": "The plural is “babies”. Parents say “he” or “she” about their baby, and not “it”.",
+      "acceptedSentences": [
+        "Please be quiet, the baby is sleeping.",
+        "Be quiet, please, the baby is asleep.",
+        "Please be quiet because the baby is asleep.",
+        "Quiet, please, the baby is asleep."
+      ]
+    },
+    {
+      "word": "neighbour",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈneɪbə/",
+      "uzbek": "qoʻshni",
+      "sentence": "Our neighbour looks after our cat when we are away.",
+      "sentenceUzbek": "Biz yoʻgʻimizda mushugimizga qoʻshnimiz qarab turadi.",
+      "formInSentence": "neighbour",
+      "note": "British English writes “neighbour”, American English “neighbor”. You do not hear “gh”.",
+      "acceptedSentences": [
+        "When we are away, our neighbour looks after our cat.",
+        "Our neighbor looks after our cat when we are away.",
+        "Our neighbour takes care of our cat when we are away.",
+        "Our neighbour looks after our cat when we are not home."
+      ]
+    },
+    {
+      "word": "guest",
+      "partOfSpeech": "noun",
+      "ipa": "/ɡest/",
+      "uzbek": "mehmon",
+      "sentence": "We often have guests on Sundays.",
+      "sentenceUzbek": "Yakshanba kunlari biznikiga koʻpincha mehmon keladi.",
+      "formInSentence": "guests",
+      "note": "“Mehmonga bormoq” is “visit somebody”, not “go to guest”.",
+      "acceptedSentences": [
+        "On Sundays we often have guests.",
+        "Guests often come to our house on Sundays.",
+        "On Sundays guests often come to our house.",
+        "We often have visitors on Sundays."
+      ]
+    },
+    {
+      "word": "married",
+      "partOfSpeech": "adjective",
+      "ipa": "/ˈmærid/",
+      "uzbek": "uylangan, turmushga chiqqan",
+      "sentence": "My brother is married and has two children.",
+      "sentenceUzbek": "Akam uylangan, uning ikkita farzandi bor.",
+      "formInSentence": "married",
+      "note": "Say “married to” a person, not “married with”. The word is the same for a man and a woman.",
+      "acceptedSentences": [
+        "My brother is married, and he has two children.",
+        "My older brother is married and has two children.",
+        "My brother is married with two children.",
+        "My brother is married and has two kids."
+      ]
+    },
+    {
+      "word": "look like",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˈlʊk laɪk/",
+      "uzbek": "oʻxshamoq",
+      "sentence": "I look like my father, but my brother does not.",
+      "sentenceUzbek": "Men otamga oʻxshayman, ukam esa oʻxshamaydi.",
+      "formInSentence": "look like",
+      "note": "It is a verb, so do not add “am” or “is”: I look like him, not “I am look like him”.",
+      "acceptedSentences": [
+        "I look like my dad, but my brother does not.",
+        "I look like my father, but my younger brother does not.",
+        "I look like my father, but my little brother does not."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My grandmother wakes up early and makes breakfast for us.",
+      "sentenceUzbek": "Buvim erta uygʻonib, bizga nonushta tayyorlaydi.",
+      "acceptedSentences": [
+        "My grandmother wakes up early and makes us breakfast.",
+        "My grandma wakes up early and makes breakfast for us.",
+        "My grandmother wakes up early and prepares breakfast for us."
+      ]
+    },
+    {
+      "sentence": "My uncle and my cousin go for a run on weekdays.",
+      "sentenceUzbek": "Amakim va amakivachcham ish kunlari yugurishga chiqadi.",
+      "acceptedSentences": [
+        "On weekdays my uncle and my cousin go for a run.",
+        "My uncle and cousin go for a run on weekdays.",
+        "On weekdays my uncle and my cousin go running."
+      ]
+    },
+    {
+      "sentence": "Our neighbours often come for a cup of tea.",
+      "sentenceUzbek": "Qoʻshnilarimiz tez-tez bir piyola choyga kirib turadi.",
+      "acceptedSentences": [
+        "Our neighbours often come over for a cup of tea.",
+        "Our neighbors often come for a cup of tea.",
+        "Our neighbours often visit us for a cup of tea.",
+        "Our neighbours often come round for a cup of tea."
+      ]
+    },
+    {
+      "sentence": "Our guests are hungry, so we need more rice.",
+      "sentenceUzbek": "Mehmonlarimizning qorni och, shuning uchun bizga koʻproq guruch kerak.",
+      "acceptedSentences": [
+        "Our guests are hungry, so we need some more rice.",
+        "We need more rice because our guests are hungry.",
+        "Because our guests are hungry, we need more rice."
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 /** Which words are in a sentence? For Write mode, and for mixed sentences. */
-import { normalizeWord, splitWords } from "./answer";
+import { normalizeWord, openShortForm, sameUnit, splitWords } from "./answer";
 import { IRREGULAR_FORMS } from "./irregular-forms";
 import type { LessonItem } from "./lesson-file";
 import type { WritingEntry } from "./progress";
-import type { Lesson } from "./types";
+import type { Lesson, Topic } from "./types";
 
 /** Small words that may change: "a light breakfast", "my light breakfast". */
 const FLEXIBLE = new Set([
@@ -32,10 +32,13 @@ export function chooseWords(lesson: Lesson, writings: readonly WritingEntry[]): 
 export interface Task {
   expression: string;
   forms?: readonly string[];
+  /** Only these words count, and not another form of them. */
+  exact?: boolean;
 }
 
-/** The word of an item, in any form. */
-export function taskOf({ word, formInSentence, partOfSpeech }: LessonItem): Task {
+/** The word of an item, in any form. In grammar the form is the word, so “go” is not right for “went”. */
+export function taskOf({ word, formInSentence, partOfSpeech }: LessonItem, topic: Topic = "words"): Task {
+  if (topic === "grammar") return { expression: word, forms: [formInSentence], exact: true };
   return { expression: word, forms: [formInSentence, ...(/\bad[jv]/i.test(partOfSpeech) ? comparisons(word) : [])] };
 }
 
@@ -49,14 +52,18 @@ function comparisons(word: string): string[] {
 }
 
 /** The items whose words are in a sentence, in the order of the sentence. */
-export function itemsIn(sentence: string, items: readonly LessonItem[]): LessonItem[] {
+export function itemsIn(sentence: string, items: readonly LessonItem[], topic?: Topic): LessonItem[] {
   const words = keys(sentence);
-  return items
-    .flatMap((item) => {
-      const found = findTask(words, taskOf(item));
-      return found ? [{ item, at: found[0] }] : [];
-    })
-    .sort((a, b) => a.at - b.at)
+  const found = items.flatMap((item) => {
+    const places = findTask(words, taskOf(item, topic));
+    return places ? [{ item, places }] : [];
+  });
+  // In grammar, "she does not know" has the form "does not", and not the form "does".
+  const isPart = (places: readonly number[]) =>
+    found.some((other) => other.places.length > places.length && places.every((place) => other.places.includes(place)));
+  return found
+    .filter(({ places }) => topic !== "grammar" || !isPart(places))
+    .sort((a, b) => a.places[0] - b.places[0])
     .map(({ item }) => item);
 }
 
@@ -89,26 +96,41 @@ export function findExpression(sentence: string, expression: string): number[] |
   return findIn(keys(sentence), expression);
 }
 
-function findTask(words: readonly string[], { expression, forms = [] }: Task): number[] | null {
+function findTask(words: readonly string[], { expression, forms = [], exact = false }: Task): number[] | null {
   for (const form of new Set([expression, ...forms])) {
-    const found = findIn(words, form);
+    const found = exact ? findExact(words, form) : findIn(words, form);
     if (found) return found;
   }
   return null;
 }
 
 function findIn(words: readonly string[], expression: string): number[] | null {
-  const wanted = mainWords(expression);
-  const search = (from: number, to: number, index: number): number[] | null => {
+  return search(words, mainWords(expression), sameWord);
+}
+
+/** For grammar. Small words count here too, and “she's working” has “is working”, because a short form is two words. */
+function findExact(words: readonly string[], expression: string): number[] | null {
+  const units = words.flatMap((word, at) => openShortForm(word).map((key) => ({ key, at })));
+  const found = search(units.map(({ key }) => key), keys(expression).flatMap(openShortForm), sameUnit);
+  return found && found.map((i) => units[i].at);
+}
+
+/** The places of the wanted words, in their order and near to each other. */
+function search(
+  words: readonly string[],
+  wanted: readonly string[],
+  isSame: (word: string, wanted: string) => boolean,
+): number[] | null {
+  const from = (start: number, end: number, index: number): number[] | null => {
     if (index === wanted.length) return [];
-    for (let i = from; i < Math.min(to, words.length); i++) {
-      if (!sameWord(words[i], wanted[index])) continue;
-      const rest = search(i + 1, i + 2 + LONGEST_GAP, index + 1);
+    for (let i = start; i < Math.min(end, words.length); i++) {
+      if (!isSame(words[i], wanted[index])) continue;
+      const rest = from(i + 1, i + 2 + LONGEST_GAP, index + 1);
       if (rest) return [i, ...rest];
     }
     return null;
   };
-  return search(0, words.length, 0);
+  return from(0, words.length, 0);
 }
 
 /** Remembers its answers: an exercise asks for the same words again and again. */
@@ -180,9 +202,9 @@ export function markForm(sentence: string, form: string): Piece[] {
 }
 
 /** A sentence from a lesson. In its own sentence, an item knows its exact form. */
-export function markItems(sentence: string, items: readonly LessonItem[]): Piece[] {
+export function markItems(sentence: string, items: readonly LessonItem[], topic?: Topic): Piece[] {
   const own = items.find((item) => item.sentence === sentence);
-  return own ? markForm(sentence, own.formInSentence) : markExpression(sentence, ...items.map(taskOf));
+  return own ? markForm(sentence, own.formInSentence) : markExpression(sentence, ...items.map((item) => taskOf(item, topic)));
 }
 
 /** "part-time" counts as two words, because many learners write "part time". */

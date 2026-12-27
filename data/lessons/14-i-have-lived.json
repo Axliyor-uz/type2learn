@@ -1,0 +1,223 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-have-lived",
+  "title": "I have lived",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Finished, or still true?",
+    "picture": "have-lived",
+    "examples": [
+      {
+        "english": "I **lived** in Samarkand.",
+        "uzbek": "Samarqandda yashaganman."
+      },
+      {
+        "english": "I **have lived** in Tashkent since 2023.",
+        "uzbek": "2023-yildan beri Toshkentda yashayman."
+      },
+      {
+        "english": "She **has never been** to Khiva.",
+        "uzbek": "U hech qachon Xivada boʻlmagan."
+      },
+      {
+        "english": "I **have lost** my phone. I cannot call you.",
+        "uzbek": "Telefonimni yoʻqotib qoʻyganman. Sizga qoʻngʻiroq qila olmayman."
+      }
+    ],
+    "table": [
+      ["I, you, we, they", "**have**", "lived"],
+      ["he, she, it", "**has**", "lived"]
+    ],
+    "choose": [
+      {
+        "sentence": "She ___ here since May.",
+        "options": ["lived", "has lived"],
+        "right": "has lived"
+      },
+      {
+        "sentence": "We ___ in Bukhara in 2010.",
+        "options": ["lived", "have lived"],
+        "right": "lived"
+      },
+      {
+        "sentence": "I ___ him for ten years.",
+        "options": ["know", "have known"],
+        "right": "have known"
+      },
+      {
+        "sentence": "My parents ___ this house last year.",
+        "options": ["bought", "have bought"],
+        "right": "bought"
+      },
+      {
+        "sentence": "Have you ever ___ a horse?",
+        "options": ["ride", "rode", "ridden"],
+        "right": "ridden"
+      },
+      {
+        "sentence": "I have worked here ___ three years.",
+        "options": ["for", "since"],
+        "right": "for"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "have lived",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həv ˈlɪvd/",
+      "uzbek": "(men … beri) yashayman",
+      "sentence": "I have lived in this city since 2019.",
+      "sentenceUzbek": "2019-yildan beri shu shaharda yashayman.",
+      "formInSentence": "have lived",
+      "note": "Uzbek says “yashayman” with “beri”. English says “have lived”, not “I live here since 2019”.",
+      "acceptedSentences": [
+        "Since 2019 I have lived in this city.",
+        "I have lived in this town since 2019.",
+        "I have lived in this city from 2019 until now."
+      ]
+    },
+    {
+      "word": "has worked",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həz ˈwɜːkt/",
+      "uzbek": "(u … beri) ishlaydi",
+      "sentence": "My father has worked at this hospital for ten years.",
+      "sentenceUzbek": "Otam shu kasalxonada oʻn yildan beri ishlaydi.",
+      "formInSentence": "has worked",
+      "note": "“For” goes with how long: for ten years. “Since” goes with the start: since 2016.",
+      "acceptedSentences": [
+        "My father has worked in this hospital for ten years.",
+        "My dad has worked at this hospital for ten years.",
+        "For ten years my father has worked at this hospital."
+      ]
+    },
+    {
+      "word": "have known",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həv ˈnəʊn/",
+      "uzbek": "(biz … beri) taniymiz, bilamiz",
+      "sentence": "We have known each other since school.",
+      "sentenceUzbek": "Biz bir-birimizni maktabdan beri taniymiz.",
+      "formInSentence": "have known",
+      "note": "After “have” comes the third form: know, knew, known. Not “we know each other since school”.",
+      "acceptedSentences": [
+        "We have known each other since our school days.",
+        "We have known each other since we were at school.",
+        "Since school we have known each other."
+      ]
+    },
+    {
+      "word": "have never been",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həv ˌnevə ˈbiːn/",
+      "uzbek": "(men) hech qachon boʻlmaganman",
+      "sentence": "I have never been to London.",
+      "sentenceUzbek": "Men hech qachon Londonda boʻlmaganman.",
+      "formInSentence": "have never been",
+      "note": "“Never” already means “not”: I have never been, not “I have not never been”.",
+      "acceptedSentences": [
+        "I have never been to London before.",
+        "I have never in my life been to London."
+      ]
+    },
+    {
+      "word": "have you ever",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həv ju ˈevə/",
+      "uzbek": "hech …ganmisiz?",
+      "sentence": "Have you ever eaten Chinese food?",
+      "sentenceUzbek": "Hech xitoy taomini yeganmisiz?",
+      "formInSentence": "have you ever",
+      "note": "“Ever” means “at any time in your life”. Use it in questions, and “never” in the answer.",
+      "acceptedSentences": [
+        "Have you ever tried Chinese food?",
+        "Have you ever had Chinese food?",
+        "Have you ever tasted Chinese food?"
+      ]
+    },
+    {
+      "word": "have lost",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həv ˈlɒst/",
+      "uzbek": "(men) yoʻqotib qoʻyganman",
+      "sentence": "I have lost my keys, and I cannot open the door.",
+      "sentenceUzbek": "Kalitimni yoʻqotib qoʻyganman, eshikni ocholmayapman.",
+      "formInSentence": "have lost",
+      "note": "You feel the result now, so say “have lost”. With “yesterday”, say “I lost”.",
+      "acceptedSentences": [
+        "I have lost my keys, so I cannot open the door.",
+        "I cannot open the door because I have lost my keys.",
+        "I have lost my key, and I cannot open the door."
+      ]
+    },
+    {
+      "word": "has just",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həz ˈdʒʌst/",
+      "uzbek": "(u) hozirgina …di",
+      "sentence": "The bus has just left.",
+      "sentenceUzbek": "Avtobus hozirgina ketdi.",
+      "formInSentence": "has just",
+      "note": "“Just” means “hozirgina”. Its place is between “has” and the verb.",
+      "acceptedSentences": [
+        "The bus has just gone.",
+        "The bus has just departed."
+      ]
+    },
+    {
+      "word": "have not finished",
+      "partOfSpeech": "present perfect",
+      "ipa": "/həv nɒt ˈfɪnɪʃt/",
+      "uzbek": "(men) hali tugatganim yoʻq",
+      "sentence": "I have not finished my essay yet.",
+      "sentenceUzbek": "Men essemni hali tugatganim yoʻq.",
+      "formInSentence": "have not finished",
+      "note": "“Hali” is “yet” here, and it goes to the end: I have not finished it yet.",
+      "acceptedSentences": [
+        "I still have not finished my essay.",
+        "I have not yet finished my essay.",
+        "I have not finished writing my essay yet."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My cousin has worked at the hospital for two years.",
+      "sentenceUzbek": "Amakivachcham ikki yildan beri kasalxonada ishlaydi.",
+      "acceptedSentences": [
+        "My cousin has worked in the hospital for two years.",
+        "For two years my cousin has worked at the hospital.",
+        "My cousin has worked at a hospital for two years."
+      ]
+    },
+    {
+      "sentence": "We have known our neighbours for many years.",
+      "sentenceUzbek": "Biz qoʻshnilarimizni koʻp yillardan beri taniymiz.",
+      "acceptedSentences": [
+        "We have known our neighbors for many years.",
+        "For many years we have known our neighbours.",
+        "We have known our neighbours for a long time."
+      ]
+    },
+    {
+      "sentence": "Have you ever missed a deadline?",
+      "sentenceUzbek": "Hech topshirish muddatini oʻtkazib yuborganmisiz?",
+      "acceptedSentences": [
+        "Have you ever missed the deadline?",
+        "Have you ever missed any deadlines?"
+      ]
+    },
+    {
+      "sentence": "I have lost the receipt, so I cannot change the coat.",
+      "sentenceUzbek": "Chekni yoʻqotib qoʻyganman, shuning uchun paltoni almashtira olmayman.",
+      "acceptedSentences": [
+        "I cannot change the coat because I have lost the receipt.",
+        "I have lost the receipt, so I cannot exchange the coat.",
+        "I have lost my receipt, so I cannot change the coat."
+      ]
+    }
+  ]
+}

@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import { LessonPractice } from "@/components/practice/LessonPractice";
 import { loadLessons } from "@/lib/load-lessons";
-import { MODE_INFO } from "@/lib/modes";
-import { MODES, type Mode } from "@/lib/types";
+import { pageInfo } from "@/lib/modes";
+import { LESSON_PAGES, type LessonPage } from "@/lib/types";
 
-/** Every lesson and mode becomes a static page. Other addresses are "not found". */
+/** Learn and every mode of every lesson become static pages. Other addresses are "not found". */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return loadLessons().flatMap((lesson) => MODES.map((mode) => ({ lesson: lesson.id, mode })));
+  return loadLessons().flatMap((lesson) => LESSON_PAGES.map((mode) => ({ lesson: lesson.id, mode })));
 }
 
-type Params = { params: Promise<{ lesson: string; mode: Mode }> };
+type Params = { params: Promise<{ lesson: string; mode: LessonPage }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lesson, mode } = await params;
-  const title = loadLessons().find((file) => file.id === lesson)?.title;
-  return { title: `${title}, ${MODE_INFO[mode].name}` };
+  const file = loadLessons().find(({ id }) => id === lesson);
+  return { title: file && `${file.title}, ${pageInfo(file, mode).name}` };
 }
 
 export default async function PracticePage({ params }: Params) {

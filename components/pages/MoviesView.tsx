@@ -18,6 +18,7 @@ import { useKeys } from "@/hooks/useKeys";
 import { useTouch } from "@/hooks/useTouch";
 import { readBytes } from "@/lib/files";
 import { clock, plural } from "@/lib/format";
+import { MODE_INFO } from "@/lib/modes";
 import { levelStatus, nextRound, removeMovieProgress } from "@/lib/movie-progress";
 import {
   addMovie,
@@ -143,7 +144,7 @@ function LevelLink({ movie, mode }: { movie: Movie; mode: MovieMode }) {
   const progress = useMovieProgress((state) => state.progress);
   const { done, share } = levelStatus(progress, movie, mode);
   const status = done === 0 ? "" : share === 1 ? "Finished" : `${done} of ${plural(movie.lines.length, "line")}`;
-  return <ModeLink href={movieHref(movie.id, mode, nextRound(progress, movie, mode))} mode={mode} status={status} share={share} />;
+  return <ModeLink {...MODE_INFO[mode]} href={movieHref(movie.id, mode, nextRound(progress, movie, mode))} status={status} share={share} />;
 }
 
 /** Subtitles that were opened, with what the app found in them. */

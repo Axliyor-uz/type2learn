@@ -48,21 +48,12 @@ export function PracticeFrame({
   children,
   footer,
 }: PracticeFrameProps) {
-  const sounds = useSettings((settings) => settings.sounds);
   return (
     <div className={cx("flex min-h-dvh flex-col", compact && "sm:h-dvh")}>
       <header className={cx("mx-auto w-full max-w-6xl px-5 sm:px-8", compact ? "pt-3" : "pt-5")}>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
-            <Link
-              href={back.href}
-              className="inline-flex h-10 shrink-0 items-center rounded-lg bg-ink-raised px-3.5 text-sm font-medium text-paper-soft transition-colors hover:bg-ink-high hover:text-paper"
-            >
-              <span aria-hidden className="mr-2">
-                ←
-              </span>
-              {back.label}
-            </Link>
+            <BackLink {...back} />
             <h1 className="flex min-w-0 gap-2.5 font-semibold">
               {/* Names of imported exercises can be long. */}
               <span className="truncate">{title}</span>{" "}
@@ -83,9 +74,7 @@ export function PracticeFrame({
                   Pause <Keys keys={["Esc"]} />
                 </HeaderButton>
               )}
-              <HeaderButton pressed={sounds} onPress={() => useSettings.setState({ sounds: !sounds })}>
-                Sounds {sounds ? "on" : "off"}
-              </HeaderButton>
+              <SoundsButton />
             </div>
           </div>
         </div>
@@ -113,6 +102,28 @@ export function PracticeFrame({
         {footer}
       </footer>
     </div>
+  );
+}
+
+/** `short`: a phone shows only the arrow. */
+export function BackLink({ href, label, short = false }: { href: string; label: string; short?: boolean }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-ink-raised px-3.5 text-sm font-medium text-paper-soft transition-colors hover:bg-ink-high hover:text-paper pointer-coarse:h-11"
+    >
+      <span aria-hidden>←</span>
+      <span className={short ? "phone:sr-only" : undefined}>{label}</span>
+    </Link>
+  );
+}
+
+export function SoundsButton({ className }: { className?: string }) {
+  const sounds = useSettings((settings) => settings.sounds);
+  return (
+    <HeaderButton pressed={sounds} onPress={() => useSettings.setState({ sounds: !sounds })} className={className}>
+      Sounds {sounds ? "on" : "off"}
+    </HeaderButton>
   );
 }
 

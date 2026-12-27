@@ -1,0 +1,172 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "at-the-doctor",
+  "title": "At the doctor",
+  "level": "B1",
+  "topic": "words",
+  "items": [
+    {
+      "word": "headache",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈhedeɪk/",
+      "uzbek": "bosh ogʻrigʻi",
+      "picture": "headache",
+      "sentence": "I have had a headache since this morning.",
+      "sentenceUzbek": "Bugun ertalabdan beri boshim ogʻriyapti.",
+      "formInSentence": "headache",
+      "note": "Say “I have a headache”. In the same way: a toothache, a stomach ache.",
+      "acceptedSentences": [
+        "I have had a headache since the morning.",
+        "My head has hurt since this morning.",
+        "My head has been hurting since this morning."
+      ]
+    },
+    {
+      "word": "temperature",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈtemprətʃə/",
+      "uzbek": "harorat, isitma",
+      "picture": "face-with-thermometer",
+      "sentence": "The baby has a temperature, so we called the doctor.",
+      "sentenceUzbek": "Chaqaloqning isitmasi bor, shuning uchun shifokorga qoʻngʻiroq qildik.",
+      "formInSentence": "temperature",
+      "note": "“Have a temperature” means that you are ill: isitmasi bor. “Have a fever” is the same.",
+      "acceptedSentences": [
+        "The baby has a fever, so we called the doctor.",
+        "The baby has a temperature, so we called a doctor.",
+        "The baby has a high temperature, so we called the doctor.",
+        "We called the doctor because the baby has a temperature."
+      ]
+    },
+    {
+      "word": "cough",
+      "partOfSpeech": "noun",
+      "ipa": "/kɒf/",
+      "uzbek": "yoʻtal",
+      "sentence": "This medicine is good for a cough.",
+      "sentenceUzbek": "Bu dori yoʻtalga yaxshi.",
+      "formInSentence": "cough",
+      "note": "Here “-ough” has the sound /ɒf/. The verb is the same word: she is coughing.",
+      "acceptedSentences": [
+        "This medicine is good for coughs.",
+        "This is a good medicine for a cough.",
+        "This medicine helps with a cough."
+      ]
+    },
+    {
+      "word": "sore throat",
+      "partOfSpeech": "noun",
+      "ipa": "/ˌsɔː ˈθrəʊt/",
+      "uzbek": "tomoq ogʻrigʻi",
+      "sentence": "I cannot sing today because I have a sore throat.",
+      "sentenceUzbek": "Bugun qoʻshiq ayta olmayman, chunki tomogʻim ogʻriyapti.",
+      "formInSentence": "sore throat",
+      "note": "“Throat” starts with /θ/, so put your tongue between your teeth. Not “troat”.",
+      "acceptedSentences": [
+        "I have a sore throat, so I cannot sing today.",
+        "Today I cannot sing because I have a sore throat.",
+        "I cannot sing today because my throat hurts."
+      ]
+    },
+    {
+      "word": "hurt",
+      "partOfSpeech": "verb",
+      "ipa": "/hɜːt/",
+      "uzbek": "ogʻrimoq",
+      "sentence": "My back hurts when I sit for a long time.",
+      "sentenceUzbek": "Uzoq oʻtirsam, belim ogʻriydi.",
+      "formInSentence": "hurts",
+      "note": "“My back hurts” is about pain. “I hurt my back” means that something happened to it.",
+      "acceptedSentences": [
+        "When I sit for a long time, my back hurts.",
+        "My back hurts if I sit for a long time.",
+        "My back hurts when I sit for too long."
+      ]
+    },
+    {
+      "word": "pill",
+      "partOfSpeech": "noun",
+      "ipa": "/pɪl/",
+      "uzbek": "tabletka",
+      "picture": "pill",
+      "sentence": "Take one pill after breakfast and one in the evening.",
+      "sentenceUzbek": "Bitta tabletkani nonushtadan keyin, bittasini kechqurun iching.",
+      "formInSentence": "pill",
+      "note": "You “take” a pill or a medicine. In English you do not “drink” it.",
+      "acceptedSentences": [
+        "Take one pill after breakfast and one pill in the evening.",
+        "Take one tablet after breakfast and one in the evening.",
+        "Take one pill after breakfast and another in the evening."
+      ]
+    },
+    {
+      "word": "prescription",
+      "partOfSpeech": "noun",
+      "ipa": "/prɪˈskrɪpʃn/",
+      "uzbek": "retsept (dori uchun)",
+      "sentence": "You cannot buy this medicine without a prescription.",
+      "sentenceUzbek": "Bu dorini retseptsiz sotib ololmaysiz.",
+      "formInSentence": "prescription",
+      "note": "Uzbek “retsept” is two words in English: “prescription” for medicine and “recipe” for food.",
+      "acceptedSentences": [
+        "You cannot get this medicine without a prescription.",
+        "Without a prescription, you cannot buy this medicine.",
+        "You need a prescription to buy this medicine."
+      ]
+    },
+    {
+      "word": "appointment",
+      "partOfSpeech": "noun",
+      "ipa": "/əˈpɔɪntmənt/",
+      "uzbek": "qabul, kelishilgan uchrashuv",
+      "sentence": "I have an appointment with the doctor at three.",
+      "sentenceUzbek": "Soat uchga shifokor qabuliga yozilganman.",
+      "formInSentence": "appointment",
+      "note": "With a doctor it is an “appointment”, not a “meeting”. You “make” an appointment.",
+      "acceptedSentences": [
+        "I have a doctor’s appointment at three.",
+        "I have an appointment with the doctor at three o’clock.",
+        "At three I have an appointment with the doctor.",
+        "I have an appointment with a doctor at three."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I missed the lecture because I had a temperature.",
+      "sentenceUzbek": "Isitmam chiqqani uchun maʼruzani oʻtkazib yubordim.",
+      "acceptedSentences": [
+        "I had a temperature, so I missed the lecture.",
+        "I missed the lecture because I had a fever.",
+        "Because I had a temperature, I missed the lecture."
+      ]
+    },
+    {
+      "sentence": "A cup of tea with lemon is good for a sore throat.",
+      "sentenceUzbek": "Tomoq ogʻriganda bir piyola limonli choy yaxshi.",
+      "acceptedSentences": [
+        "A cup of lemon tea is good for a sore throat.",
+        "For a sore throat, a cup of tea with lemon is good."
+      ]
+    },
+    {
+      "sentence": "My grandmother took a pill because she had a headache.",
+      "sentenceUzbek": "Buvim boshi ogʻrigani uchun tabletka ichdi.",
+      "acceptedSentences": [
+        "My grandmother had a headache, so she took a pill.",
+        "My grandma took a pill because she had a headache.",
+        "Because she had a headache, my grandmother took a pill."
+      ]
+    },
+    {
+      "sentence": "My cousin has an appointment at the hospital at seven.",
+      "sentenceUzbek": "Amakivachcham kasalxonada soat yettiga qabulga yozilgan.",
+      "acceptedSentences": [
+        "My cousin has an appointment at the hospital at seven o’clock.",
+        "My cousin has a hospital appointment at seven.",
+        "At seven my cousin has an appointment at the hospital."
+      ]
+    }
+  ]
+}

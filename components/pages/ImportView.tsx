@@ -29,8 +29,10 @@ import {
 import { readFile, saveFile } from "@/lib/files";
 import { MOST_CHARACTERS, readLesson, type LessonFile, type Problem } from "@/lib/lesson-file";
 import { firstWords, practiceHref, sizeOf } from "@/lib/lessons";
+import { firstPage } from "@/lib/progress";
 import { saveExercises, useExercises } from "@/store/exercises";
 import { useSavedDataReady } from "@/store/hydration";
+import { useProgress } from "@/store/progress";
 
 const MOST_PROBLEMS = 10;
 
@@ -338,7 +340,7 @@ function Preview({
 function Imported({ files, showKeys }: { files: readonly LessonFile[]; showKeys: boolean }) {
   const router = useRouter();
   const [first, ...others] = files;
-  const href = practiceHref({ id: first.id, imported: true }, "level-1");
+  const href = practiceHref({ id: first.id, imported: true }, "learn");
   useKeys({ Enter: () => router.push(href) }, 500);
   return (
     <Card padding={6} className="animate-open">
@@ -350,7 +352,7 @@ function Imported({ files, showKeys }: { files: readonly LessonFile[]; showKeys:
         next exercise here.
       </p>
       <ButtonLink href={href} kind="main" shortcut={showKeys ? "Enter" : undefined} className="mt-6">
-        Open Level 1
+        Start with Learn
       </ButtonLink>
     </Card>
   );
@@ -358,8 +360,16 @@ function Imported({ files, showKeys }: { files: readonly LessonFile[]; showKeys:
 
 function YourExercises({ onRemove }: { onRemove: (removed: Removed) => void }) {
   const exercises = useExercises((state) => state.exercises);
+  const lessons = useLessons();
+  const progress = useProgress();
   const [renaming, setRenaming] = useState<string | null>(null);
   if (exercises.length === 0) return null;
+
+  /** Where "Practise" goes: a new exercise starts with Learn. */
+  function pageOf(id: string) {
+    const lesson = lessons.find((one) => one.id === id);
+    return lesson ? firstPage(progress, lesson) : "learn";
+  }
 
   function remove(file: LessonFile) {
     const place = exercises.indexOf(file);
@@ -391,7 +401,10 @@ function YourExercises({ onRemove }: { onRemove: (removed: Removed) => void }) {
                   </p>
                 </div>
                 <div className="-mx-3 flex flex-wrap text-sm text-paper-soft pointer-coarse:gap-2">
-                  <SmallLink label={`Practise “${file.title}”`} href={practiceHref({ id: file.id, imported: true }, "level-1")}>
+                  <SmallLink
+                    label={`Practise “${file.title}”`}
+                    href={practiceHref({ id: file.id, imported: true }, pageOf(file.id))}
+                  >
                     Practise
                   </SmallLink>
                   <SmallButton label={`Rename “${file.title}”`} onClick={() => setRenaming(file.id)}>

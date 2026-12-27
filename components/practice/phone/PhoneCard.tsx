@@ -24,7 +24,7 @@ export function PhoneCard({ step, alsoCorrect, outcome, combo, saved, onToggleSa
               {combo > 1 && <span className="ml-2 text-crest">Combo {combo}</span>}
             </p>
             <h2 className={cx("break-words font-lesson leading-snug text-paper", kind === "word" ? "text-3xl" : "text-xl")}>
-              {kind === "word" ? english : <Highlighted pieces={markItems(english, items)} />}
+              {kind === "word" ? english : <Highlighted pieces={markItems(english, items, step.topic)} />}
             </h2>
           </div>
           <button

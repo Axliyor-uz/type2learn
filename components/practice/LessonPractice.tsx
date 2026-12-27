@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/Button";
+import { LearnPage } from "@/components/learn/LearnPage";
 import { useLessons } from "@/components/LessonsProvider";
 import { MessagePage } from "@/components/MessagePage";
 import { dayKey } from "@/lib/day";
@@ -9,6 +10,7 @@ import { practiceHref } from "@/lib/lessons";
 import { MODE_INFO } from "@/lib/modes";
 import {
   clearUnfinished,
+  firstPage,
   openRound,
   recordAnswer,
   recordSession,
@@ -16,7 +18,7 @@ import {
   type RoundKind,
 } from "@/lib/progress";
 import { isMistake, type ItemResult } from "@/lib/scoring";
-import { MODES, type Lesson, type Mode, type PracticeMode, type Step } from "@/lib/types";
+import { MODES, type Lesson, type LessonPage, type PracticeMode, type Step } from "@/lib/types";
 import { chooseWords } from "@/lib/writing";
 import { useSavedDataReady } from "@/store/hydration";
 import { useProgress } from "@/store/progress";
@@ -27,7 +29,7 @@ import { WriteRunner } from "./WriteRunner";
 
 const BACK = { href: "/lessons", label: "Lessons" };
 
-export function LessonPractice({ lessonId, mode }: { lessonId: string; mode: Mode }) {
+export function LessonPractice({ lessonId, mode }: { lessonId: string; mode: LessonPage }) {
   const lessons = useLessons();
   const ready = useSavedDataReady();
   if (!ready) return <div aria-busy className="min-h-dvh" />;
@@ -43,6 +45,7 @@ export function LessonPractice({ lessonId, mode }: { lessonId: string; mode: Mod
     );
   }
   const lesson = lessons[index];
+  if (mode === "learn") return <LearnPage lesson={lesson} />;
   return mode === "write" ? (
     <WriteRound lesson={lesson} nextLesson={lessons[index + 1]} />
   ) : (
@@ -67,7 +70,7 @@ function WriteRound({ lesson, nextLesson }: { lesson: Lesson; nextLesson: Lesson
         count={words.length}
         next={
           nextLesson
-            ? { href: practiceHref(nextLesson, "level-1"), label: `Next lesson: ${nextLesson.title}` }
+            ? { href: practiceHref(nextLesson, firstPage(useProgress.getState(), nextLesson)), label: `Next lesson: ${nextLesson.title}` }
             : { href: "/", label: "Home" }
         }
       />

@@ -114,6 +114,26 @@ describe("the items in a mixed sentence", () => {
     expect(markItems(own.sentence, [own]).filter(({ used }) => used)).toEqual([{ text: "a part-time job", used: true }]);
   });
 
+  it("are exact forms in grammar", () => {
+    const forms = ["am", "she works", "an apple", "went", "is working"].map((word) => exampleItem({ word, formInSentence: word }));
+    const exact = (sentence: string) => itemsIn(sentence, forms, "grammar").map((item) => item.word).join();
+    expect(exact("I am at home, and she works.")).toBe("am,she works");
+    expect(exact("He is at home, and they work here.")).toBe("");
+    expect(exact("I went home with an apple.")).toBe("went,an apple");
+    expect(exact("We go home with the apple.")).toBe("");
+    // A short form has the same words.
+    expect(exact("I'm tired, but she's still working.")).toBe("am,is working");
+    expect(exact("She was working.")).toBe("");
+    // The longer form is the one that the sentence shows.
+    const longer = ["does", "does not"].map((word) => exampleItem({ word, formInSentence: word }));
+    const longest = (sentence: string) => itemsIn(sentence, longer, "grammar").map((item) => item.word).join();
+    expect(["She does not know.", "She doesn't know.", "Does she know?"].map(longest)).toEqual(["does not", "does not", "does"]);
+    const colours = (sentence: string) =>
+      markItems(sentence, itemsIn(sentence, forms, "grammar"), "grammar").map(({ text, used }) => (used ? `[${text}]` : text)).join("");
+    expect(colours("Is he here? No, but she's working, and I am at home.")).toBe("Is he here? No, but [she's] [working], and I [am] at home.");
+    expect(colours("I saw a dog and ate an apple.")).toBe("I saw a dog and ate [an] [apple].");
+  });
+
   it("compare adjectives with the right spelling", () => {
     const forms = (word: string) => taskOf(exampleItem({ word, partOfSpeech: "adjective", formInSentence: word })).forms;
     expect(["cheap", "large", "easy", "big", "new", "thin"].map(forms)).toEqual([
@@ -163,6 +183,12 @@ describe("checkSentence", () => {
 
   it("accepts a new sentence with the expression", () => {
     expect(checkSentence("I woke up early on Sunday.", task)).toBeNull();
+  });
+
+  it("wants the exact form in grammar", () => {
+    const went = taskOf(exampleItem({ word: "went", formInSentence: "went" }), "grammar");
+    expect(checkSentence("We went to the park on Sunday.", went)).toBeNull();
+    expect(checkSentence("We go to the park on Sunday.", went)).toBe("no-expression");
   });
 
   it("says what to fix", () => {

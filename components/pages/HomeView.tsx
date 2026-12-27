@@ -12,7 +12,7 @@ import { useToday } from "@/hooks/useToday";
 import { streak } from "@/lib/day";
 import { plural, whenDue, wholeMinutes } from "@/lib/format";
 import { practiceHref } from "@/lib/lessons";
-import { MODE_INFO } from "@/lib/modes";
+import { pageInfo } from "@/lib/modes";
 import { knownCards, stepsById, suggestNext, type Suggestion } from "@/lib/progress";
 import { dueCards, upcoming } from "@/lib/review";
 import type { DayKey } from "@/lib/types";
@@ -48,9 +48,10 @@ function Home({ today }: { today: DayKey }) {
   const steps = useMemo(() => stepsById(lessons), [lessons]);
 
   const next = suggestNext(progress, lessons);
-  const { lesson, mode, done, reason } = next;
-  const href = practiceHref(lesson, mode);
-  const goOn = `${reason === "continue" ? "Continue" : "Open"} ${MODE_INFO[mode].name}`;
+  const { lesson, page, done, reason } = next;
+  const href = practiceHref(lesson, page);
+  const { name, about } = pageInfo(lesson, page);
+  const goOn = `${page === "learn" ? "Start with" : reason === "continue" ? "Continue" : "Open"} ${name}`;
 
   const practised = new Set(Object.keys(progress.activity));
   const daysInRow = streak(practised, today);
@@ -75,7 +76,7 @@ function Home({ today }: { today: DayKey }) {
             {lesson.title}
           </h1>
           <p className="mt-5 max-w-[46ch] text-pretty text-lg text-paper-soft">
-            <b className="font-semibold text-paper">{MODE_INFO[mode].name}.</b> {MODE_INFO[mode].about}
+            <b className="font-semibold text-paper">{name}.</b> {about}
           </p>
           {reason === "continue" && (
             <div aria-hidden className="mt-6 max-w-md">

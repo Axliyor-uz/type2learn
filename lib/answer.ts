@@ -193,7 +193,7 @@ function toUnits(words: readonly string[], options: TextOptions, splitHyphens = 
     return parts
       .map(normalizeWord)
       .filter((key) => key !== "")
-      .flatMap((key) => (options.contractions ? expandContraction(key) : [key]))
+      .flatMap((key) => (options.contractions ? openShortForm(key) : [key]))
       .map((key) => ({ key, word: index }));
   });
 }
@@ -208,7 +208,8 @@ const IRREGULAR_CONTRACTIONS = new Map([
 ]);
 const ENDINGS: Record<string, string> = { m: "am", re: "are", ve: "have", ll: "will" };
 
-function expandContraction(key: string): string[] {
+/** "i'm" gives "i" and "am". The two parts are compared with `sameUnit`. */
+export function openShortForm(key: string): string[] {
   const irregular = IRREGULAR_CONTRACTIONS.get(key);
   if (irregular) return irregular;
   const negative = /^(.+)n't$/.exec(key);
@@ -226,7 +227,7 @@ const OPEN_ENDINGS = new Map([
   ["'d", ["would", "had", "did"]],
 ]);
 
-function sameUnit(a: string, b: string): boolean {
+export function sameUnit(a: string, b: string): boolean {
   return a === b || !!OPEN_ENDINGS.get(a)?.includes(b) || !!OPEN_ENDINGS.get(b)?.includes(a);
 }
 

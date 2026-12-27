@@ -1,0 +1,176 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "shopping",
+  "title": "Shopping",
+  "level": "A2",
+  "topic": "words",
+  "items": [
+    {
+      "word": "trainers",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈtreɪnəz/",
+      "uzbek": "krossovka",
+      "picture": "sneaker",
+      "sentence": "I need new trainers for running.",
+      "sentenceUzbek": "Menga yugurish uchun yangi krossovka kerak.",
+      "formInSentence": "trainers",
+      "note": "“Krossovka” is not an English word. Say “trainers”. In American English it is “sneakers”.",
+      "acceptedSentences": [
+        "I need some new trainers for running.",
+        "I need a new pair of trainers for running.",
+        "I need new sneakers for running.",
+        "I need new running shoes."
+      ]
+    },
+    {
+      "word": "coat",
+      "partOfSpeech": "noun",
+      "ipa": "/kəʊt/",
+      "uzbek": "palto",
+      "picture": "coat",
+      "sentence": "This coat is warm, but it is too big for me.",
+      "sentenceUzbek": "Bu palto issiq, lekin menga katta.",
+      "formInSentence": "coat",
+      "note": "“Too big” is more than “very big”. It means “menga katta”: I cannot wear it.",
+      "acceptedSentences": [
+        "This coat is warm, but it is too large for me.",
+        "This coat is warm, but it is big for me.",
+        "The coat is warm, but it is too big for me."
+      ]
+    },
+    {
+      "word": "price",
+      "partOfSpeech": "noun",
+      "ipa": "/praɪs/",
+      "uzbek": "narx",
+      "sentence": "What is the price of this coat?",
+      "sentenceUzbek": "Bu paltoning narxi qancha?",
+      "formInSentence": "price",
+      "note": "“How much is it?” is easier. Do not mix the two: not “how much is the price?”",
+      "acceptedSentences": [
+        "How much is this coat?",
+        "How much does this coat cost?",
+        "What does this coat cost?"
+      ]
+    },
+    {
+      "word": "discount",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈdɪskaʊnt/",
+      "uzbek": "chegirma",
+      "sentence": "Is there a discount for students?",
+      "sentenceUzbek": "Talabalar uchun chegirma bormi?",
+      "formInSentence": "discount",
+      "note": "A discount is “on” a thing and “for” a person: a discount on shoes, a discount for students.",
+      "acceptedSentences": [
+        "Do you have a discount for students?",
+        "Is there a student discount?",
+        "Do you have a student discount?",
+        "Do students get a discount?"
+      ]
+    },
+    {
+      "word": "try on",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˌtraɪ ˈɒn/",
+      "uzbek": "kiyib koʻrmoq",
+      "sentence": "Can I try on these trainers, please?",
+      "sentenceUzbek": "Shu krossovkani kiyib koʻrsam boʻladimi?",
+      "formInSentence": "try on",
+      "note": "With “it” or “them”, “on” goes to the end: try it on, not “try on it”.",
+      "acceptedSentences": [
+        "Can I try these trainers on, please?",
+        "May I try on these trainers?",
+        "Could I try on these trainers?",
+        "Can I try on these trainers?"
+      ]
+    },
+    {
+      "word": "pay for",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˈpeɪ fɔː/",
+      "uzbek": "(biror narsa uchun) pul toʻlamoq",
+      "sentence": "My brother paid for the tickets.",
+      "sentenceUzbek": "Chiptalarning pulini akam toʻladi.",
+      "formInSentence": "paid for",
+      "note": "You pay a person, but you pay “for” a thing: I paid for the tickets, not “I paid the tickets”.",
+      "acceptedSentences": [
+        "My older brother paid for the tickets.",
+        "My big brother paid for the tickets.",
+        "It was my brother who paid for the tickets."
+      ]
+    },
+    {
+      "word": "cash",
+      "partOfSpeech": "noun",
+      "ipa": "/kæʃ/",
+      "uzbek": "naqd pul",
+      "picture": "dollar-banknote",
+      "sentence": "Can I pay in cash?",
+      "sentenceUzbek": "Naqd pul bilan toʻlasam boʻladimi?",
+      "formInSentence": "cash",
+      "note": "Say “in cash”, but “by card”.",
+      "acceptedSentences": [
+        "May I pay in cash?",
+        "Could I pay in cash?",
+        "Can I pay with cash?",
+        "Can I pay cash?"
+      ]
+    },
+    {
+      "word": "receipt",
+      "partOfSpeech": "noun",
+      "ipa": "/rɪˈsiːt/",
+      "uzbek": "chek",
+      "picture": "receipt",
+      "sentence": "Keep the receipt if you want to change the coat.",
+      "sentenceUzbek": "Paltoni almashtirmoqchi boʻlsangiz, chekni saqlab qoʻying.",
+      "formInSentence": "receipt",
+      "note": "The paper from a shop is a “receipt”, not a “check”. You do not hear the “p”.",
+      "acceptedSentences": [
+        "If you want to change the coat, keep the receipt.",
+        "Keep the receipt if you want to exchange the coat.",
+        "Keep your receipt if you want to change the coat."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My cousin bought new trainers with a big discount.",
+      "sentenceUzbek": "Amakivachcham yangi krossovkani katta chegirma bilan sotib oldi.",
+      "acceptedSentences": [
+        "My cousin bought new sneakers with a big discount.",
+        "My cousin bought some new trainers with a big discount.",
+        "My cousin got a big discount on new trainers."
+      ]
+    },
+    {
+      "sentence": "My grandmother tried on the coat, but the price was too high.",
+      "sentenceUzbek": "Buvim paltoni kiyib koʻrdi, lekin narxi juda baland edi.",
+      "acceptedSentences": [
+        "My grandmother tried the coat on, but the price was too high.",
+        "My grandma tried on the coat, but the price was too high.",
+        "My grandmother tried on the coat, but it was too expensive."
+      ]
+    },
+    {
+      "sentence": "The guests paid for their breakfast in cash.",
+      "sentenceUzbek": "Mehmonlar nonushtaning pulini naqd toʻlashdi.",
+      "acceptedSentences": [
+        "The guests paid for breakfast in cash.",
+        "The guests paid for their breakfast with cash.",
+        "The guests paid cash for their breakfast."
+      ]
+    },
+    {
+      "sentence": "The receipt is in my hand luggage.",
+      "sentenceUzbek": "Chek qoʻl yukimda.",
+      "acceptedSentences": [
+        "The receipt is in my hand baggage.",
+        "I have the receipt in my hand luggage.",
+        "The receipt is in my carry-on bag."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-worked-i-went",
+  "title": "I worked, I went",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Is this time finished?",
+    "picture": "finished-time",
+    "examples": [
+      {
+        "english": "I work**ed** yesterday.",
+        "uzbek": "Men kecha ishladim."
+      },
+      {
+        "english": "We **went** to Khiva last year.",
+        "uzbek": "Oʻtgan yili Xivaga bordik."
+      },
+      {
+        "english": "She **did not** work yesterday.",
+        "uzbek": "U kecha ishlamadi."
+      },
+      {
+        "english": "**Did** you see the film?",
+        "uzbek": "Filmni koʻrdingizmi?"
+      }
+    ],
+    "table": [
+      ["work", "work**ed**", "**did not** work"],
+      ["go", "**went**", "**did not** go"],
+      ["buy", "**bought**", "**did not** buy"]
+    ],
+    "choose": [
+      {
+        "sentence": "I ___ my grandfather last week.",
+        "options": ["visit", "visited"],
+        "right": "visited"
+      },
+      {
+        "sentence": "They ___ home at six yesterday.",
+        "options": ["go", "goed", "went"],
+        "right": "went"
+      },
+      {
+        "sentence": "We did not ___ the bus yesterday.",
+        "options": ["take", "took"],
+        "right": "take"
+      },
+      {
+        "sentence": "___ you call your mother yesterday?",
+        "options": ["Do", "Did", "Was"],
+        "right": "Did"
+      },
+      {
+        "sentence": "My father ___ tired last night.",
+        "options": ["is", "was", "did"],
+        "right": "was"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "worked",
+      "partOfSpeech": "past simple",
+      "ipa": "/wɜːkt/",
+      "uzbek": "(men) ishladim",
+      "sentence": "I worked in a hotel last summer.",
+      "sentenceUzbek": "Oʻtgan yozda mehmonxonada ishladim.",
+      "formInSentence": "worked",
+      "note": "The -ed shows the past, so do not add “was”: I worked, not “I was work”.",
+      "acceptedSentences": [
+        "Last summer I worked in a hotel.",
+        "I worked at a hotel last summer.",
+        "Last summer I worked at a hotel."
+      ]
+    },
+    {
+      "word": "went",
+      "partOfSpeech": "past simple",
+      "ipa": "/went/",
+      "uzbek": "(biz) bordik",
+      "sentence": "We went to the mountains last weekend.",
+      "sentenceUzbek": "Oʻtgan dam olish kunlari toqqa bordik.",
+      "formInSentence": "went",
+      "note": "“Go” has its own past form: went. There is no “goed”.",
+      "acceptedSentences": [
+        "Last weekend we went to the mountains.",
+        "We went up to the mountains last weekend.",
+        "Last weekend we went up to the mountains."
+      ]
+    },
+    {
+      "word": "bought",
+      "partOfSpeech": "past simple",
+      "ipa": "/bɔːt/",
+      "uzbek": "(ular) sotib oldi",
+      "sentence": "My parents bought a new car last month.",
+      "sentenceUzbek": "Ota-onam oʻtgan oy yangi mashina sotib olishdi.",
+      "formInSentence": "bought",
+      "note": "You do not hear “gh”: /bɔːt/. The past of “buy” is “bought”, and of “bring” it is “brought”.",
+      "acceptedSentences": [
+        "Last month my parents bought a new car.",
+        "My mother and father bought a new car last month.",
+        "My mum and dad bought a new car last month."
+      ]
+    },
+    {
+      "word": "saw",
+      "partOfSpeech": "past simple",
+      "ipa": "/sɔː/",
+      "uzbek": "(men) koʻrdim",
+      "sentence": "I saw your brother at the bus stop this morning.",
+      "sentenceUzbek": "Bugun ertalab akangizni avtobus bekatida koʻrdim.",
+      "formInSentence": "saw",
+      "note": "“Koʻrdim” with a finished time is “I saw”, not “I have seen”: I saw him yesterday.",
+      "acceptedSentences": [
+        "This morning I saw your brother at the bus stop.",
+        "I saw your older brother at the bus stop this morning.",
+        "I saw your big brother at the bus stop this morning."
+      ]
+    },
+    {
+      "word": "had",
+      "partOfSpeech": "past simple",
+      "ipa": "/hæd/",
+      "uzbek": "(bizda) boʻldi; bor edi",
+      "sentence": "We had a great time at the party.",
+      "sentenceUzbek": "Bazmda vaqtimiz juda yaxshi oʻtdi.",
+      "formInSentence": "had",
+      "note": "Say “have a good time”, not “spend a good time”.",
+      "acceptedSentences": [
+        "We had a very good time at the party.",
+        "We had a wonderful time at the party.",
+        "We had a lot of fun at the party."
+      ]
+    },
+    {
+      "word": "did not",
+      "partOfSpeech": "past simple",
+      "ipa": "/dɪd ˈnɒt/",
+      "uzbek": "…madi",
+      "sentence": "My friend did not come to the lesson yesterday.",
+      "sentenceUzbek": "Doʻstim kecha darsga kelmadi.",
+      "formInSentence": "did not",
+      "note": "After “did not”, use the first form: did not come, not “did not came”.",
+      "acceptedSentences": [
+        "Yesterday my friend did not come to the lesson.",
+        "My friend did not come to class yesterday.",
+        "Yesterday my friend did not come to class."
+      ]
+    },
+    {
+      "word": "did",
+      "partOfSpeech": "past simple",
+      "ipa": "/dɪd/",
+      "uzbek": "(siz) …dingiz?",
+      "sentence": "Where did you buy this bag?",
+      "sentenceUzbek": "Bu sumkani qayerdan sotib oldingiz?",
+      "formInSentence": "did",
+      "note": "“Qayerdan” is only “where” here: where did you buy it? Not “from where did you bought it?”",
+      "acceptedSentences": [
+        "Where did you get this bag?",
+        "Where did you buy your bag?",
+        "Where did you buy that bag?"
+      ]
+    },
+    {
+      "word": "was",
+      "partOfSpeech": "past simple",
+      "ipa": "/wɒz/",
+      "uzbek": "edi",
+      "sentence": "The weather was cold, so we stayed at home.",
+      "sentenceUzbek": "Havo sovuq edi, shuning uchun uyda qoldik.",
+      "formInSentence": "was",
+      "note": "“Was” and “were” are the past of “be”. Do not put them before another past verb: I went, not “I was went”.",
+      "acceptedSentences": [
+        "It was cold, so we stayed at home.",
+        "We stayed at home because the weather was cold.",
+        "We stayed at home because it was cold.",
+        "It was cold outside, so we stayed at home."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My cousin went to the hospital with my grandmother yesterday.",
+      "sentenceUzbek": "Kecha amakivachcham buvim bilan kasalxonaga bordi.",
+      "acceptedSentences": [
+        "Yesterday my cousin went to the hospital with my grandmother.",
+        "My cousin went to the hospital with my grandma yesterday."
+      ]
+    },
+    {
+      "sentence": "We had soup and bread for lunch yesterday.",
+      "sentenceUzbek": "Kecha tushlikda non bilan shoʻrva ichdik.",
+      "acceptedSentences": [
+        "Yesterday we had soup and bread for lunch.",
+        "We had soup with bread for lunch yesterday.",
+        "Yesterday we had soup with bread for lunch."
+      ]
+    },
+    {
+      "sentence": "Our guests did not have breakfast this morning.",
+      "sentenceUzbek": "Mehmonlarimiz bugun ertalab nonushta qilishmadi.",
+      "acceptedSentences": [
+        "This morning our guests did not have breakfast.",
+        "Our guests did not eat breakfast this morning.",
+        "This morning our guests did not eat breakfast."
+      ]
+    },
+    {
+      "sentence": "My uncle was hungry, so he ordered rice and salad.",
+      "sentenceUzbek": "Amakimning qorni och edi, shuning uchun guruch va salat buyurtma qildi.",
+      "acceptedSentences": [
+        "My uncle ordered rice and salad because he was hungry.",
+        "My uncle was hungry, so he ordered some rice and salad."
+      ]
+    }
+  ]
+}

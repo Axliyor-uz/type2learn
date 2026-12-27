@@ -1,0 +1,175 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "food-and-drink",
+  "title": "Food and drink",
+  "level": "A2",
+  "topic": "words",
+  "items": [
+    {
+      "word": "bread",
+      "partOfSpeech": "noun",
+      "ipa": "/bred/",
+      "uzbek": "non",
+      "picture": "bread",
+      "sentence": "We buy fresh bread every morning.",
+      "sentenceUzbek": "Biz har kuni ertalab yangi non sotib olamiz.",
+      "formInSentence": "bread",
+      "note": "This word has no plural. Say “some bread”, not “two breads”.",
+      "acceptedSentences": [
+        "Every morning we buy fresh bread.",
+        "We buy fresh bread each morning.",
+        "Each morning we buy fresh bread."
+      ]
+    },
+    {
+      "word": "rice",
+      "partOfSpeech": "noun",
+      "ipa": "/raɪs/",
+      "uzbek": "guruch",
+      "picture": "cooked-rice",
+      "sentence": "How much rice do we need for ten people?",
+      "sentenceUzbek": "Oʻn kishiga qancha guruch kerak?",
+      "formInSentence": "rice",
+      "note": "“Rice” has no plural, so ask “how much rice”, not “how many rices”.",
+      "acceptedSentences": [
+        "How much rice do you need for ten people?",
+        "How much rice do I need for ten people?",
+        "How much rice is needed for ten people?"
+      ]
+    },
+    {
+      "word": "carrot",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈkærət/",
+      "uzbek": "sabzi",
+      "picture": "carrot",
+      "sentence": "Please cut two carrots for the soup.",
+      "sentenceUzbek": "Iltimos, shoʻrva uchun ikkita sabzi toʻgʻrang.",
+      "formInSentence": "carrots",
+      "note": "After a number, English needs -s: two carrots. Uzbek does not: ikkita sabzi.",
+      "acceptedSentences": [
+        "Please chop two carrots for the soup.",
+        "Cut two carrots for the soup, please.",
+        "Please slice two carrots for the soup."
+      ]
+    },
+    {
+      "word": "soup",
+      "partOfSpeech": "noun",
+      "ipa": "/suːp/",
+      "uzbek": "shoʻrva",
+      "picture": "pot-of-food",
+      "sentence": "I always eat hot soup when it is cold outside.",
+      "sentenceUzbek": "Tashqarida sovuq boʻlganda doim issiq shoʻrva ichaman.",
+      "formInSentence": "soup",
+      "note": "We “eat” soup or “have” soup. In English we do not “drink” it.",
+      "acceptedSentences": [
+        "When it is cold outside, I always eat hot soup.",
+        "I always have hot soup when it is cold outside.",
+        "When it is cold outside, I always have hot soup."
+      ]
+    },
+    {
+      "word": "salt",
+      "partOfSpeech": "noun",
+      "ipa": "/sɔːlt/",
+      "uzbek": "tuz",
+      "picture": "salt",
+      "sentence": "Can you pass me the salt, please?",
+      "sentenceUzbek": "Iltimos, tuzni uzatib yubora olasizmi?",
+      "formInSentence": "salt",
+      "note": "Say “the salt” or “some salt”, not “a salt”. The adjective is “salty”.",
+      "acceptedSentences": [
+        "Could you pass me the salt, please?",
+        "Can you pass the salt, please?",
+        "Could you pass the salt, please?",
+        "Please can you pass me the salt?"
+      ]
+    },
+    {
+      "word": "a cup of tea",
+      "partOfSpeech": "expression",
+      "ipa": "/ə ˌkʌp əv ˈtiː/",
+      "uzbek": "bir piyola choy",
+      "picture": "teacup-without-handle",
+      "sentence": "Would you like a cup of tea?",
+      "sentenceUzbek": "Bir piyola choy ichasizmi?",
+      "formInSentence": "a cup of tea",
+      "note": "Do not forget “of”: a cup of tea, not “a cup tea”.",
+      "acceptedSentences": [
+        "Do you want a cup of tea?",
+        "Would you like to have a cup of tea?",
+        "Would you like to drink a cup of tea?",
+        "Will you have a cup of tea?"
+      ]
+    },
+    {
+      "word": "hungry",
+      "partOfSpeech": "adjective",
+      "ipa": "/ˈhʌŋɡri/",
+      "uzbek": "och, qorni och",
+      "sentence": "I am hungry because I did not have breakfast.",
+      "sentenceUzbek": "Qornim och, chunki nonushta qilmadim.",
+      "formInSentence": "hungry",
+      "note": "Say “I am hungry”, not “I have hungry”. “Thirsty” works the same way: I am thirsty.",
+      "acceptedSentences": [
+        "I am hungry because I did not eat breakfast.",
+        "I did not have breakfast, so I am hungry.",
+        "I am hungry because I had no breakfast."
+      ]
+    },
+    {
+      "word": "order",
+      "partOfSpeech": "verb",
+      "ipa": "/ˈɔːdə/",
+      "uzbek": "buyurtma qilmoq",
+      "sentence": "I would like to order a salad and some bread.",
+      "sentenceUzbek": "Men salat va non buyurtma qilmoqchiman.",
+      "formInSentence": "order",
+      "note": "Say “order a salad”. “Make an order” is not natural in a café.",
+      "acceptedSentences": [
+        "I want to order a salad and some bread.",
+        "I would like to order a salad and bread.",
+        "I want to order a salad and bread."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "After I go for a run, I always eat soup with bread.",
+      "sentenceUzbek": "Yugurishga chiqqanimdan keyin har doim non bilan shoʻrva ichaman.",
+      "acceptedSentences": [
+        "I always eat soup with bread after I go for a run.",
+        "After going for a run, I always eat soup with bread.",
+        "After I go for a run, I always have soup with bread."
+      ]
+    },
+    {
+      "sentence": "On weekdays I have bread and a cup of tea for breakfast.",
+      "sentenceUzbek": "Ish kunlari nonushtaga non yeb, bir piyola choy ichaman.",
+      "acceptedSentences": [
+        "I have bread and a cup of tea for breakfast on weekdays.",
+        "For breakfast on weekdays, I have bread and a cup of tea."
+      ]
+    },
+    {
+      "sentence": "I am always hungry when I wake up early.",
+      "sentenceUzbek": "Erta uygʻonsam, doim qornim och boʻladi.",
+      "acceptedSentences": [
+        "When I wake up early, I am always hungry.",
+        "I am always hungry if I wake up early.",
+        "When I wake up early, I always feel hungry."
+      ]
+    },
+    {
+      "sentence": "On weekdays we order rice with carrots for lunch.",
+      "sentenceUzbek": "Ish kunlari tushlikka sabzili guruch buyurtma qilamiz.",
+      "acceptedSentences": [
+        "We order rice with carrots for lunch on weekdays.",
+        "On weekdays we order rice and carrots for lunch.",
+        "For lunch on weekdays, we order rice with carrots."
+      ]
+    }
+  ]
+}
