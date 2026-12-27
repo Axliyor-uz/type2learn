@@ -82,6 +82,8 @@ export interface MovieStartProps {
   choice: RoundChoice;
   /** Opens the file, or starts the round. */
   onBegin: () => void;
+  /** Plays the movie without stopping. */
+  onWatch: () => void;
   /** Does an open round again from its first line. */
   onAgain: () => void;
   onOpenFile: () => void;
@@ -90,7 +92,7 @@ export interface MovieStartProps {
 }
 
 /** The screen before a round: the movie file, and which lines to practise. */
-export function MovieStart({ movie, mode, file, choice, onBegin, onAgain, onOpenFile, onShow }: MovieStartProps) {
+export function MovieStart({ movie, mode, file, choice, onBegin, onWatch, onAgain, onOpenFile, onShow }: MovieStartProps) {
   const { round, open, own, part, ending } = choice;
   const count = round ? round.to - round.from : 0;
   const goesOn = open !== null && open.results.length > 0;
@@ -137,15 +139,16 @@ export function MovieStart({ movie, mode, file, choice, onBegin, onAgain, onOpen
           )}
         </p>
       )}
-      {file && !isSameFile(movie.file, file) && (
-        <p role="alert" className="mt-1 text-pretty text-crest">
-          This is not the file from the last time ({movie.file!.name}). Is it the right movie?
-        </p>
-      )}
+      {file && <OtherFile movie={movie} file={file} />}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <Button kind="main" size="lg" shortcut="Enter" disabled={file !== null && !round} onClick={onBegin}>
-          {!file ? "Open the movie file" : goesOn ? "Continue" : "Start"}
+          {!file ? "Open the movie file" : goesOn ? "Continue" : "Practise"}
         </Button>
+        {file && (
+          <Button size="lg" shortcut="Ctrl+Enter" onClick={onWatch}>
+            Watch
+          </Button>
+        )}
         {file && goesOn && (
           <Button size="lg" onClick={onAgain}>
             Start this round again
@@ -161,6 +164,16 @@ export function MovieStart({ movie, mode, file, choice, onBegin, onAgain, onOpen
         </div>
       )}
     </section>
+  );
+}
+
+/** A warning, when it is not the file from the last time. */
+export function OtherFile({ movie, file }: { movie: Movie; file: File }) {
+  if (isSameFile(movie.file, file)) return null;
+  return (
+    <p role="alert" className="mt-1 text-pretty text-crest">
+      This is not the file from the last time ({movie.file!.name}). Is it the right movie?
+    </p>
   );
 }
 

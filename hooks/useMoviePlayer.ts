@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useRef } from "react";
+import type { Volume } from "@/lib/volume";
 
 /** broken: it does not play at all. silent: no sound. blind: no picture. */
 export type MovieProblem = "broken" | "silent" | "blind";
@@ -11,8 +12,9 @@ export interface MoviePlayerOptions {
   startAt: number;
   /** May the movie play now? */
   going: boolean;
-  /** It never plays past this moment. */
+  /** It never plays past this moment. Infinity: it plays to the end of the movie. */
   until: number;
+  volume: Volume;
   /** Many times in a second. `stopped`: the movie is at `until`, or at its own end. */
   onFrame: (now: number, stopped: boolean) => void;
   /** The browser wants a click or a key before it plays sound. */
@@ -27,7 +29,7 @@ export interface MoviePlayerOptions {
  * movie is, and starts or stops it. So nothing else has to remember if the movie plays,
  * and the play key of a keyboard cannot break the rule.
  */
-export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked, onProblem, onLength }: MoviePlayerOptions) {
+export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, onBlocked, onProblem, onLength }: MoviePlayerOptions) {
   const video = useRef<HTMLVideoElement>(null);
   /** The file is opening, or the movie is on its way to another place. */
   const busy = useRef(true);
@@ -38,6 +40,11 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
 
   const blocked = useEffectEvent(onBlocked);
   const report = useEffectEvent(onProblem);
+  useEffect(() => {
+    if (!video.current) return;
+    video.current.volume = volume.volume / 100;
+    video.current.muted = volume.muted;
+  }, [volume]);
   const measured = useEffectEvent((movie: HTMLVideoElement) => {
     if (Number.isFinite(movie.duration)) onLength(Math.floor(movie.duration * 1000));
   });

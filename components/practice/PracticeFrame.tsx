@@ -25,6 +25,8 @@ export interface PracticeFrameProps {
   onPause?: (() => void) | null;
   /** For a movie: everything is lower, and the page is exactly as high as the window. */
   compact?: boolean;
+  /** While the learner only watches a movie, nothing counts: no time and no progress. */
+  onlyTitle?: boolean;
   children: React.ReactNode;
   footer: React.ReactNode;
 }
@@ -42,6 +44,7 @@ export function PracticeFrame({
   outcomes,
   onPause,
   compact = false,
+  onlyTitle = false,
   children,
   footer,
 }: PracticeFrameProps) {
@@ -67,7 +70,7 @@ export function PracticeFrame({
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <Fact label="Time" value={clock(seconds)} />
+            {!onlyTitle && <Fact label="Time" value={clock(seconds)} />}
             {score !== undefined && <Fact label="Score" value={String(score)} />}
             {combo !== undefined && <Fact label="Combo" value={String(combo)} strong={combo > 1} />}
             <div className="flex gap-2">
@@ -86,9 +89,11 @@ export function PracticeFrame({
             </div>
           </div>
         </div>
-        <div className={compact ? undefined : "mt-3"}>
-          <Perch count={count} index={index} outcomes={outcomes} combo={combo ?? outcomes.length} compact={compact} />
-        </div>
+        {!onlyTitle && (
+          <div className={compact ? undefined : "mt-3"}>
+            <Perch count={count} index={index} outcomes={outcomes} combo={combo ?? outcomes.length} compact={compact} />
+          </div>
+        )}
       </header>
       <main
         className={cx(
