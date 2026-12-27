@@ -1,0 +1,146 @@
+"use client";
+
+import { useCallback, useEffect, useEffectEvent, useRef } from "react";
+
+/** broken: it does not play at all. silent: no sound. blind: no picture. */
+export type MovieProblem = "broken" | "silent" | "blind";
+
+export interface MoviePlayerOptions {
+  file: File | null;
+  /** Where the movie starts when a file is opened. All times are milliseconds. */
+  startAt: number;
+  /** May the movie play now? */
+  going: boolean;
+  /** It never plays past this moment. */
+  until: number;
+  /** Many times in a second. `stopped`: the movie is at `until`, or at its own end. */
+  onFrame: (now: number, stopped: boolean) => void;
+  /** The browser wants a click or a key before it plays sound. */
+  onBlocked: () => void;
+  onProblem: (problem: MovieProblem) => void;
+}
+
+/**
+ * Plays a movie file up to a moment, and not further. In every frame it looks where the
+ * movie is, and starts or stops it. So nothing else has to remember if the movie plays,
+ * and the play key of a keyboard cannot break the rule.
+ */
+export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked, onProblem }: MoviePlayerOptions) {
+  const video = useRef<HTMLVideoElement>(null);
+  /** The file is opening, or the movie is on its way to another place. */
+  const busy = useRef(true);
+  const starting = useRef(false);
+  const soundChecked = useRef(false);
+
+  const blocked = useEffectEvent(onBlocked);
+  const report = useEffectEvent(onProblem);
+
+  const start = useCallback((onRefused?: (name: string) => void) => {
+    const movie = video.current;
+    if (!movie || starting.current || busy.current || movie.ended) return;
+    starting.current = true;
+    movie
+      .play()
+      // AbortError: a pause came before the movie really played. That is normal here.
+      .catch((error: unknown) => onRefused?.(error instanceof Error || error instanceof DOMException ? error.name : ""))
+      .finally(() => {
+        starting.current = false;
+      });
+  }, []);
+
+  /** The movie waits there, and the next frame decides if it plays. */
+  const goTo = useCallback((ms: number) => {
+    const movie = video.current;
+    if (!movie || movie.readyState === 0) return;
+    busy.current = true;
+    movie.pause();
+    movie.addEventListener("seeked", () => (busy.current = movie.seeking), { once: true });
+    movie.currentTime = ms / 1000;
+  }, []);
+
+  const pause = useCallback(() => video.current?.pause(), []);
+  const isPaused = useCallback(() => video.current?.paused ?? true, []);
+  const now = useCallback(() => (video.current?.currentTime ?? 0) * 1000, []);
+
+  const look = useEffectEvent(() => {
+    const movie = video.current;
+    if (!movie || busy.current) return;
+    const at = movie.currentTime * 1000;
+    const stopped = at >= until || movie.ended;
+    if (!going || stopped) {
+      if (!movie.paused) movie.pause();
+    } else if (movie.paused) {
+      start((name) => {
+        if (name === "NotAllowedError") blocked();
+        else if (name !== "AbortError") report("broken");
+      });
+    }
+    if (!soundChecked.current && playedSeconds(movie) > 1) {
+      soundChecked.current = true;
+      if (!hasSound(movie)) report("silent");
+    }
+    onFrame(at, stopped);
+  });
+
+  // Not the "timeupdate" event, because it can be 250 ms late.
+  useEffect(() => {
+    let frame = requestAnimationFrame(function loop() {
+      look();
+      frame = requestAnimationFrame(loop);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const opened = useEffectEvent((movie: HTMLVideoElement) => {
+    hideSubtitles(movie);
+    if (movie.videoWidth === 0) report("blind");
+    goTo(startAt);
+  });
+
+  useEffect(() => {
+    const movie = video.current;
+    if (!movie || !file) return;
+    busy.current = true;
+    soundChecked.current = false;
+    const url = URL.createObjectURL(file);
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    movie.addEventListener("loadedmetadata", () => opened(movie), { signal });
+    movie.addEventListener("error", () => report("broken"), { signal });
+    // The play key of the keyboard also works while the tab is hidden, and no frame comes then.
+    movie.addEventListener("play", () => look(), { signal });
+    movie.textTracks.addEventListener("addtrack", () => hideSubtitles(movie), { signal });
+    movie.src = url;
+    return () => {
+      listeners.abort();
+      movie.removeAttribute("src");
+      movie.load();
+      URL.revokeObjectURL(url);
+    };
+  }, [file]);
+
+  return { video, start, goTo, pause, isPaused, now };
+}
+
+/** Subtitles inside the file would show the answer. */
+function hideSubtitles(movie: HTMLVideoElement) {
+  for (const track of movie.textTracks) track.mode = "disabled";
+}
+
+function playedSeconds({ played }: HTMLVideoElement): number {
+  let seconds = 0;
+  for (let i = 0; i < played.length; i++) seconds += played.end(i) - played.start(i);
+  return seconds;
+}
+
+/** Every browser says it in its own way. When it says nothing, the learner will hear it. */
+function hasSound(movie: HTMLVideoElement): boolean {
+  const { mozHasAudio, webkitAudioDecodedByteCount, audioTracks } = movie as HTMLVideoElement & {
+    mozHasAudio?: boolean;
+    webkitAudioDecodedByteCount?: number;
+    audioTracks?: { length: number };
+  };
+  if (mozHasAudio !== undefined) return mozHasAudio;
+  if (webkitAudioDecodedByteCount !== undefined) return webkitAudioDecodedByteCount > 0;
+  return audioTracks === undefined || audioTracks.length > 0;
+}

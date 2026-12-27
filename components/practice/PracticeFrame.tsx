@@ -23,6 +23,8 @@ export interface PracticeFrameProps {
   outcomes: readonly Outcome[];
   /** null while there is nothing to pause. Write mode has no pause. */
   onPause?: (() => void) | null;
+  /** For a movie: everything is lower, and the page is exactly as high as the window. */
+  compact?: boolean;
   children: React.ReactNode;
   footer: React.ReactNode;
 }
@@ -39,13 +41,14 @@ export function PracticeFrame({
   index,
   outcomes,
   onPause,
+  compact = false,
   children,
   footer,
 }: PracticeFrameProps) {
   const sounds = useSettings((settings) => settings.sounds);
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto w-full max-w-6xl px-5 pt-5 sm:px-8">
+    <div className={cx("flex min-h-dvh flex-col", compact && "sm:h-dvh")}>
+      <header className={cx("mx-auto w-full max-w-6xl px-5 sm:px-8", compact ? "pt-3" : "pt-5")}>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
             <Link
@@ -83,13 +86,27 @@ export function PracticeFrame({
             </div>
           </div>
         </div>
-        <div className="mt-3">
-          <Perch count={count} index={index} outcomes={outcomes} combo={combo ?? outcomes.length} />
+        <div className={compact ? undefined : "mt-3"}>
+          <Perch count={count} index={index} outcomes={outcomes} combo={combo ?? outcomes.length} compact={compact} />
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-4 pt-6 sm:px-8">{children}</main>
+      <main
+        className={cx(
+          "mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-8",
+          compact ? "min-h-0 pb-1 pt-3 sm:overflow-y-auto" : "pb-4 pt-6",
+        )}
+      >
+        {children}
+      </main>
       {/* Always visible on a computer. On a phone it would leave too little room. */}
-      <footer className="mx-auto w-full max-w-6xl bg-ink px-3 pb-5 pt-2 sm:sticky sm:bottom-0 sm:px-6">{footer}</footer>
+      <footer
+        className={cx(
+          "mx-auto w-full max-w-6xl bg-ink px-3 sm:sticky sm:bottom-0 sm:px-6",
+          compact ? "pb-2 pt-1" : "pb-5 pt-2",
+        )}
+      >
+        {footer}
+      </footer>
     </div>
   );
 }
@@ -137,11 +154,20 @@ function Fact({ label, value, strong }: { label: string; value: string; strong?:
 }
 
 /** The line under the words: how to play, or what to fix. */
-export function Note({ problem, children }: { problem: boolean; children: React.ReactNode }) {
+export function Note({
+  problem,
+  compact = false,
+  children,
+}: {
+  problem: boolean;
+  compact?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <div
       className={cx(
-        "mt-14 min-h-6 text-center text-sm",
+        "min-h-6 text-center text-sm",
+        compact ? "mt-6" : "mt-14",
         problem ? "animate-shake font-medium text-bad" : "text-paper-faint",
       )}
     >

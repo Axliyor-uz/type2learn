@@ -14,13 +14,15 @@ export interface PerchProps {
   index: number;
   outcomes: readonly Outcome[];
   combo: number;
+  /** A smaller bird, for a screen with a movie. */
+  compact?: boolean;
 }
 
 /** With more steps than this, the bar has only thin lines between them. */
 const MANY = 40;
 
 /** The progress bar. Safar sits on it and hops to the next step. */
-export function Perch({ count, index, outcomes, combo }: PerchProps) {
+export function Perch({ count, index, outcomes, combo, compact = false }: PerchProps) {
   return (
     <div className="flex items-end gap-4">
       <div
@@ -30,7 +32,7 @@ export function Perch({ count, index, outcomes, combo }: PerchProps) {
         aria-valuemax={count}
         aria-valuenow={outcomes.length}
         aria-valuetext={`Step ${index + 1} of ${count}`}
-        className="relative h-[4.75rem] flex-1"
+        className={cx("relative flex-1", compact ? "h-10" : "h-[4.75rem]")}
       >
         <div className={cx("absolute inset-x-0 bottom-1.5 flex", count > MANY ? "gap-px" : "gap-1")}>
           {Array.from({ length: count }, (_, i) => (
@@ -48,8 +50,8 @@ export function Perch({ count, index, outcomes, combo }: PerchProps) {
           className="absolute bottom-2 transition-[left] duration-500 ease-in-out"
           style={{ left: `${((index + 0.5) / count) * 100}%` }}
         >
-          <div key={index} className="-ml-8 animate-hop">
-            <Hoopoe crest={combo / FEATHERS} ink={combo} className="h-16 w-auto" />
+          <div key={index} className={cx("animate-hop", compact ? "-ml-4" : "-ml-8")}>
+            <Hoopoe crest={combo / FEATHERS} ink={combo} className={cx("w-auto", compact ? "h-8" : "h-16")} />
           </div>
         </div>
       </div>
