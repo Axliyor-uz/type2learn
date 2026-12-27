@@ -6,7 +6,7 @@ const COMMANDS = [
     command: "ffmpeg -i movie.mkv -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -ac 2 movie.mp4",
   },
   {
-    about: "Still no picture? This one is slow, but it always works:",
+    about: "No picture in the new file? This one is slow, but it changes the picture too:",
     command: "ffmpeg -i movie.mkv -map 0:v:0 -map 0:a:0 -c:v libx264 -pix_fmt yuv420p -c:a aac -ac 2 movie.mp4",
   },
   {

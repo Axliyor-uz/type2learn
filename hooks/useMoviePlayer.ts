@@ -30,19 +30,22 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
   /** The file is opening, or the movie is on its way to another place. */
   const busy = useRef(true);
   const starting = useRef(false);
+  /** Why the browser did not play, until the next frame looks at it. */
+  const refused = useRef<string | null>(null);
   const soundChecked = useRef(false);
 
   const blocked = useEffectEvent(onBlocked);
   const report = useEffectEvent(onProblem);
 
-  const start = useCallback((onRefused?: (name: string) => void) => {
+  const start = useCallback(() => {
     const movie = video.current;
     if (!movie || starting.current || busy.current || movie.ended) return;
     starting.current = true;
     movie
       .play()
-      // AbortError: a pause came before the movie really played. That is normal here.
-      .catch((error: unknown) => onRefused?.(error instanceof Error || error instanceof DOMException ? error.name : ""))
+      .catch((error: unknown) => {
+        refused.current = error instanceof Error ? error.name : "";
+      })
       .finally(() => {
         starting.current = false;
       });
@@ -65,15 +68,18 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
   const look = useEffectEvent(() => {
     const movie = video.current;
     if (!movie || busy.current) return;
+    const why = refused.current;
+    refused.current = null;
+    if (why === "NotAllowedError") return blocked();
+    // AbortError: a pause came before the movie really played. That is normal here.
+    if (why !== null && why !== "AbortError") return report("broken");
+
     const at = movie.currentTime * 1000;
     const stopped = at >= until || movie.ended;
     if (!going || stopped) {
       if (!movie.paused) movie.pause();
     } else if (movie.paused) {
-      start((name) => {
-        if (name === "NotAllowedError") blocked();
-        else if (name !== "AbortError") report("broken");
-      });
+      start();
     }
     if (!soundChecked.current && playedSeconds(movie) > 1) {
       soundChecked.current = true;
@@ -101,6 +107,7 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
     const movie = video.current;
     if (!movie || !file) return;
     busy.current = true;
+    refused.current = null;
     soundChecked.current = false;
     const url = URL.createObjectURL(file);
     const listeners = new AbortController();

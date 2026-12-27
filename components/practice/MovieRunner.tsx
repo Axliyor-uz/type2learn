@@ -120,6 +120,9 @@ export function MovieRunner({
   const shown = outcome === "shown";
   const right = done && !shown;
 
+  /** Not while a finished line is on the screen: there, Enter has another job. */
+  const canSkip = running && skip !== null && (!done || leaving);
+
   const times = timesOf(movie, place);
   const line = times[state.index];
 
@@ -184,7 +187,7 @@ export function MovieRunner({
     const { phase, words, text, results } = latest.current;
     if (phase === "done" && !leaving && results.at(-1)!.outcome === "shown") return goOn();
     const empty = text.trim() === "" && words.every((word) => word.trim() === "");
-    if (skip !== null && (leaving || (phase !== "done" && empty))) return player.goTo(skip);
+    if (canSkip && (leaving || (phase !== "done" && empty))) return player.goTo(skip);
     send({ type: "check", now: performance.now() });
   }
 
@@ -438,7 +441,7 @@ export function MovieRunner({
           aria-label={movie.title}
           className="absolute inset-0 h-full w-full object-contain"
         />
-        {running && skip !== null && (
+        {canSkip && (
           <div className="absolute bottom-2 right-0 animate-open">
             <Button shortcut="Enter" onMouseDown={(event) => event.preventDefault()} onClick={() => player.goTo(skip)}>
               Skip to the next line
@@ -558,6 +561,7 @@ function Paused({
         </Button>
       </div>
       <div role="group" aria-label="Time of the subtitles" className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        <span className="mr-1 text-sm text-paper-soft">Subtitles</span>
         {buttons(MOVES.filter((ms) => ms < 0))}
         <output className="w-16 text-sm font-semibold tabular-nums">{shiftText(shift)}</output>
         {buttons(MOVES.filter((ms) => ms > 0))}
