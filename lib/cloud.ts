@@ -54,7 +54,8 @@ export function cloudAddress(databaseURL: string, userId: string, token: string)
 /** A problem with a message for the learner. */
 export class CloudError extends Error {}
 
-const WAIT_MS = 15_000;
+/** A save with many movies has a few megabytes, and that takes time on a slow connection. */
+const WAIT_MS = 45_000;
 
 async function ask(address: string, options: RequestInit, request: typeof fetch): Promise<unknown> {
   let answer: Response;

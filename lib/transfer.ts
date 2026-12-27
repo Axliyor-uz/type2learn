@@ -20,7 +20,7 @@ import {
   type WritingEntry,
 } from "./progress";
 import type { LevelProgress, MovieProgress, OpenPart } from "./movie-progress";
-import type { Movie, VideoFile } from "./movies";
+import type { Movie, Movies, VideoFile } from "./movies";
 import { INTERVALS, type ReviewCard } from "./review";
 import { mostPoints, POINTS, type ItemResult, type Outcome } from "./scoring";
 import { DEFAULT_SETTINGS, MOTION, RATE, REPEATS, type Settings } from "./settings";
@@ -225,27 +225,34 @@ export function cleanMovieProgress(raw: unknown): MovieProgress {
   return record(raw, cleanLevels);
 }
 
-const BACKUP_VERSION = 2;
+/** 1 had no exercises, and 2 had no movies. */
+const BACKUP_VERSION = 3;
 
 /** Everything that is saved in the browser. */
 export interface SavedData {
   progress: Progress;
   settings: Settings;
   exercises: Exercises;
+  movies: Movies;
+  movieProgress: MovieProgress;
 }
 
-export interface Backup extends Omit<SavedData, "exercises"> {
+export interface Backup extends Pick<SavedData, "progress" | "settings"> {
   exportedAt: string;
   /** null in files of the first version, which had no exercises. */
   exercises: Exercises | null;
+  /** null in files from before the movies. Both are there, or both are null. */
+  movies: Movies | null;
+  movieProgress: MovieProgress | null;
 }
 
-export function makeBackup({ progress, settings, exercises }: SavedData, now: Date): string {
-  return JSON.stringify(
-    { app: STORAGE_PREFIX, version: BACKUP_VERSION, exportedAt: now.toISOString(), settings, progress, exercises },
-    null,
-    2,
-  );
+export function makeBackup(data: SavedData, now: Date): string {
+  const { progress, settings, exercises, movies, movieProgress } = data;
+  // In one row: with spaces, the lines of the movies could be too large for the online save.
+  return JSON.stringify({
+    app: STORAGE_PREFIX, version: BACKUP_VERSION, exportedAt: now.toISOString(),
+    settings, progress, exercises, movies, movieProgress,
+  });
 }
 
 export function readBackup(text: string): { backup: Backup } | { problem: string } {
@@ -263,15 +270,18 @@ export function readBackup(text: string): { backup: Backup } | { problem: string
           : `This is not a ${APP_NAME} progress file.`,
     };
   }
-  if (raw.version !== 1 && raw.version !== BACKUP_VERSION) {
+  if (!isOneOf([1, 2, BACKUP_VERSION], raw.version)) {
     return { problem: `This file comes from a newer version of ${APP_NAME}.` };
   }
+  const hasMovies = Array.isArray(raw.movies);
   return {
     backup: {
       exportedAt: isText(raw.exportedAt) ? raw.exportedAt : "",
       progress: cleanProgress(raw.progress),
       settings: cleanSettings(raw.version === 1 ? upgradeSettings(raw.settings) : raw.settings),
       exercises: raw.version === 1 ? null : cleanExercises(raw.exercises),
+      movies: hasMovies ? cleanMovies(raw.movies) : null,
+      movieProgress: hasMovies ? cleanMovieProgress(raw.movieProgress) : null,
     },
   };
 }

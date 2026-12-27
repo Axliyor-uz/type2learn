@@ -180,7 +180,7 @@ function Data() {
   return (
     <Row
       title="Your progress"
-      about={`${APP_NAME} saves everything in this browser. Export a file to keep a copy, or to move to another browser. Your own exercises are in it too. You can also save online on the Account page.`}
+      about={`${APP_NAME} saves everything in this browser. Export a file to keep a copy, or to move to another browser. Your own exercises and the lines of your movies are in it too. You can also save online on the Account page.`}
     >
       <div className="flex flex-wrap gap-3">
         <Button onClick={() => saveFile(`${STORAGE_PREFIX}-${dayKey()}.json`, makeBackup(savedNow(), new Date()))}>
