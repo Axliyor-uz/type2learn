@@ -312,11 +312,6 @@ export function Span({ from, to, y, done, fill = "who" }: { from: number; to: nu
   );
 }
 
-/** For things that are not possible. The middle is at (x, y). */
-export function Cross({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
-  return <path d={`M${x - 6 * size} ${y - 6 * size}l${12 * size} ${12 * size}m0-${12 * size}l-${12 * size} ${12 * size}`} strokeWidth={4} className="stroke-[#c0392b]" />;
-}
-
 /** The middle of its bottom is at (x, y). */
 export function House({ x, y, size = 1, fill = "who" }: { x: number; y: number; size?: number; fill?: Fill }) {
   return (

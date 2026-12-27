@@ -1,0 +1,172 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "feelings",
+  "title": "Feelings",
+  "level": "B1",
+  "topic": "words",
+  "items": [
+    {
+      "word": "angry",
+      "partOfSpeech": "adjective",
+      "ipa": "/ˈæŋɡri/",
+      "uzbek": "jahli chiqqan",
+      "picture": "angry-face",
+      "sentence": "My boss is angry with me because I was late.",
+      "sentenceUzbek": "Kech qolganim uchun boshligʻimning mendan jahli chiqqan.",
+      "formInSentence": "angry",
+      "note": "You are “angry with” a person, not “angry from” them. Uzbek -dan is “with” here.",
+      "acceptedSentences": [
+        "My boss is angry with me because I came late.",
+        "My boss is angry with me for being late.",
+        "My boss is angry at me because I was late.",
+        "Because I was late, my boss is angry with me."
+      ]
+    },
+    {
+      "word": "afraid",
+      "partOfSpeech": "adjective",
+      "ipa": "/əˈfreɪd/",
+      "uzbek": "qoʻrqadigan, qoʻrqqan",
+      "picture": "face-screaming-in-fear",
+      "sentence": "My daughter is afraid of dogs.",
+      "sentenceUzbek": "Qizim itlardan qoʻrqadi.",
+      "formInSentence": "afraid",
+      "note": "“Afraid” is not a verb, so say “she is afraid”, not “she afraids”. Uzbek -dan is “of” here.",
+      "acceptedSentences": [
+        "My daughter is scared of dogs.",
+        "My daughter is frightened of dogs."
+      ]
+    },
+    {
+      "word": "surprised",
+      "partOfSpeech": "adjective",
+      "ipa": "/səˈpraɪzd/",
+      "uzbek": "hayron, hayron boʻlgan",
+      "picture": "hushed-face",
+      "sentence": "We were surprised by the low price.",
+      "sentenceUzbek": "Narxi pastligidan hayron boʻldik.",
+      "formInSentence": "surprised",
+      "note": "The price is “surprising”, and you are “surprised”. Say “we were surprised”, not “we surprised”.",
+      "acceptedSentences": [
+        "We were surprised at the low price.",
+        "The low price surprised us.",
+        "We were surprised that the price was low.",
+        "We were surprised that the price was so low."
+      ]
+    },
+    {
+      "word": "worried",
+      "partOfSpeech": "adjective",
+      "ipa": "/ˈwʌrid/",
+      "uzbek": "xavotirda",
+      "picture": "worried-face",
+      "sentence": "My parents are worried because I have not called.",
+      "sentenceUzbek": "Qoʻngʻiroq qilmaganim uchun ota-onam xavotirda.",
+      "formInSentence": "worried",
+      "note": "You are “worried about” something: worried about the exam, not “worried from the exam”.",
+      "acceptedSentences": [
+        "My parents are worried because I did not call.",
+        "My parents are worried because I have not called them.",
+        "Because I have not called, my parents are worried.",
+        "I have not called, so my parents are worried."
+      ]
+    },
+    {
+      "word": "bored",
+      "partOfSpeech": "adjective",
+      "ipa": "/bɔːd/",
+      "uzbek": "zerikkan",
+      "sentence": "I was bored, so I went for a walk.",
+      "sentenceUzbek": "Zerikib ketdim, shuning uchun sayr qilgani chiqdim.",
+      "formInSentence": "bored",
+      "note": "“I am bored” is “zerikyapman”. “I am boring” means that other people are bored with you!",
+      "acceptedSentences": [
+        "I got bored, so I went for a walk.",
+        "I went for a walk because I was bored.",
+        "I was bored, so I went out for a walk."
+      ]
+    },
+    {
+      "word": "proud",
+      "partOfSpeech": "adjective",
+      "ipa": "/praʊd/",
+      "uzbek": "faxrlangan, gʻururlangan",
+      "sentence": "I am very proud of my little brother.",
+      "sentenceUzbek": "Ukam bilan juda faxrlanaman.",
+      "formInSentence": "proud",
+      "note": "Uzbek “bilan” is “of” here: proud of my brother, not “proud with my brother”.",
+      "acceptedSentences": [
+        "I am very proud of my younger brother.",
+        "I am so proud of my little brother.",
+        "I am really proud of my little brother."
+      ]
+    },
+    {
+      "word": "excited",
+      "partOfSpeech": "adjective",
+      "ipa": "/ɪkˈsaɪtɪd/",
+      "uzbek": "hayajonda, intiq",
+      "sentence": "The children are excited because we are flying to London tomorrow.",
+      "sentenceUzbek": "Bolalar hayajonda, chunki ertaga Londonga uchamiz.",
+      "formInSentence": "excited",
+      "note": "“Excited” is about something good that will happen soon. Before an exam you are “nervous”.",
+      "acceptedSentences": [
+        "We are flying to London tomorrow, so the children are excited.",
+        "The kids are excited because we are flying to London tomorrow.",
+        "The children are excited because tomorrow we are flying to London.",
+        "The children are excited because we fly to London tomorrow."
+      ]
+    },
+    {
+      "word": "in a good mood",
+      "partOfSpeech": "expression",
+      "ipa": "/ɪn ə ɡʊd ˈmuːd/",
+      "uzbek": "kayfiyati yaxshi",
+      "sentence": "My father is in a good mood today.",
+      "sentenceUzbek": "Bugun otamning kayfiyati yaxshi.",
+      "formInSentence": "in a good mood",
+      "note": "Uzbek says “his mood is good”. English says “he is in a good mood”.",
+      "acceptedSentences": [
+        "Today my father is in a good mood.",
+        "My dad is in a good mood today."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My uncle is angry because the airport lost his luggage.",
+      "sentenceUzbek": "Amakimning jahli chiqqan, chunki aeroportda yukini yoʻqotib qoʻyishgan.",
+      "acceptedSentences": [
+        "My uncle is angry because the airport has lost his luggage.",
+        "The airport lost his luggage, so my uncle is angry.",
+        "My uncle is angry because they lost his luggage at the airport."
+      ]
+    },
+    {
+      "sentence": "My cousin is afraid of hospitals.",
+      "sentenceUzbek": "Amakivachcham kasalxonalardan qoʻrqadi.",
+      "acceptedSentences": [
+        "My cousin is scared of hospitals.",
+        "My cousin is frightened of hospitals."
+      ]
+    },
+    {
+      "sentence": "The whole team is worried about the deadline.",
+      "sentenceUzbek": "Butun jamoa topshirish muddatidan xavotirda.",
+      "acceptedSentences": [
+        "Everybody in the team is worried about the deadline.",
+        "Everyone on the team is worried about the deadline.",
+        "All the team is worried about the deadline."
+      ]
+    },
+    {
+      "sentence": "My grandmother is always in a good mood at breakfast.",
+      "sentenceUzbek": "Nonushtada buvimning kayfiyati doim yaxshi boʻladi.",
+      "acceptedSentences": [
+        "At breakfast my grandmother is always in a good mood.",
+        "My grandma is always in a good mood at breakfast."
+      ]
+    }
+  ]
+}

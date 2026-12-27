@@ -1,8 +1,10 @@
 import { complete, type Question } from "@/lib/lesson-file";
 import { AM_IS_ARE } from "./AmIsAre";
+import { CAN_MUST_SHOULD } from "./CanMustShould";
 import { EVERY_DAY_NOW } from "./EveryDayNow";
 import { FINISHED_TIME } from "./FinishedTime";
 import { HAVE_LIVED } from "./HaveLived";
+import { IF_THEN } from "./IfThen";
 import { IN_ON_AT } from "./InOnAt";
 import { NOW_OR_PLANNED } from "./NowOrPlanned";
 import { ONE_OF_MANY } from "./OneOfMany";
@@ -21,6 +23,8 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["have-lived", HAVE_LIVED],
   ["three-houses", THREE_HOUSES],
   ["now-or-planned", NOW_OR_PLANNED],
+  ["can-must-should", CAN_MUST_SHOULD],
+  ["if-then", IF_THEN],
 ]);
 
 /** Draws nothing when it does not know the name. With a question, it marks the parts that explain the answer. */

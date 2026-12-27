@@ -28,7 +28,11 @@ const UNITS = [
   "16-bigger-the-biggest",
   "17-talking-about-projects",
   "18-will-going-to",
+  "19-technology",
+  "20-can-must-should",
+  "21-feelings",
   "22-cv-and-experience",
+  "23-if-it-rains",
   "25-job-interview",
 ];
 /** The first six lessons are older than the rules for new units. */

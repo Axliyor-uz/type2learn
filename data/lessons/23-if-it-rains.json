@@ -1,0 +1,220 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "if-it-rains",
+  "title": "If it rains, I will stay",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Where is “will”, and where not?",
+    "picture": "if-then",
+    "examples": [
+      {
+        "english": "**If** it **is** cold, I **will wear** a coat.",
+        "uzbek": "Sovuq boʻlsa, palto kiyaman."
+      },
+      {
+        "english": "We **will be** happy **if** you **come**.",
+        "uzbek": "Kelsangiz, xursand boʻlamiz."
+      },
+      {
+        "english": "**If** you **do not eat**, you **will be** hungry.",
+        "uzbek": "Ovqat yemasangiz, och qolasiz."
+      }
+    ],
+    "table": [
+      ["rain", "**if** it **rains**", "I **will stay**"],
+      ["no rain", "**if** it **does not rain**", "I **will go**"]
+    ],
+    "choose": [
+      {
+        "sentence": "If it ___ tomorrow, we will not play football.",
+        "options": ["snows", "will snow"],
+        "right": "snows"
+      },
+      {
+        "sentence": "If she gets the job, she ___ very happy.",
+        "options": ["will", "will be"],
+        "right": "will be"
+      },
+      {
+        "sentence": "I will wait here if you ___ late.",
+        "options": ["are", "will be"],
+        "right": "are"
+      },
+      {
+        "sentence": "If he ___ not come, I will call him.",
+        "options": ["do", "does", "will"],
+        "right": "does"
+      },
+      {
+        "sentence": "If the bus does not come tonight, we ___ a taxi.",
+        "options": ["take", "will take"],
+        "right": "will take"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "if it rains",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf ɪt ˈreɪnz/",
+      "uzbek": "yomgʻir yogʻsa",
+      "sentence": "If it rains, I will stay at home.",
+      "sentenceUzbek": "Yomgʻir yogʻsa, uyda qolaman.",
+      "formInSentence": "if it rains",
+      "note": "There is no “will” after “if”: if it rains, not “if it will rain”.",
+      "acceptedSentences": [
+        "I will stay at home if it rains.",
+        "If it rains, I will stay home.",
+        "I will stay home if it rains."
+      ]
+    },
+    {
+      "word": "if I have",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf aɪ ˈhæv/",
+      "uzbek": "(menda) boʻlsa",
+      "sentence": "If I have time, I will call you tonight.",
+      "sentenceUzbek": "Vaqtim boʻlsa, bugun kechqurun sizga qoʻngʻiroq qilaman.",
+      "formInSentence": "if I have",
+      "note": "“Vaqtim boʻlsa” is “if I have time”, not “if my time will be”.",
+      "acceptedSentences": [
+        "I will call you tonight if I have time.",
+        "If I have time, I will phone you tonight.",
+        "If I have time, I will call you this evening.",
+        "If I have time tonight, I will call you."
+      ]
+    },
+    {
+      "word": "if you do not",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf ju du ˈnɒt/",
+      "uzbek": "(siz) …masangiz",
+      "sentence": "If you do not hurry, you will miss the train.",
+      "sentenceUzbek": "Shoshilmasangiz, poyezdga kech qolasiz.",
+      "formInSentence": "if you do not",
+      "note": "“Shoshilmasangiz” is “if you do not hurry”, not “if you not hurry” or “if you will not hurry”.",
+      "acceptedSentences": [
+        "You will miss the train if you do not hurry.",
+        "If you do not hurry, you will be late for the train.",
+        "You will be late for the train if you do not hurry.",
+        "Unless you hurry, you will miss the train."
+      ]
+    },
+    {
+      "word": "if we leave",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf wi ˈliːv/",
+      "uzbek": "(biz) yoʻlga chiqsak",
+      "sentence": "If we leave now, we will arrive before dark.",
+      "sentenceUzbek": "Hozir yoʻlga chiqsak, qorongʻi tushmasdan yetib boramiz.",
+      "formInSentence": "if we leave",
+      "note": "Leaving is in the future too, but “will” is only in the other part of the sentence.",
+      "acceptedSentences": [
+        "We will arrive before dark if we leave now.",
+        "If we leave now, we will get there before dark.",
+        "If we leave now, we will be there before dark."
+      ]
+    },
+    {
+      "word": "if there is",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf ðeər ˈɪz/",
+      "uzbek": "(biror narsa) boʻlsa",
+      "sentence": "If there is a problem, call me at once.",
+      "sentenceUzbek": "Muammo boʻlsa, menga darrov qoʻngʻiroq qiling.",
+      "formInSentence": "if there is",
+      "note": "“Muammo boʻlsa” needs “there is”: if there is a problem, not “if is a problem”.",
+      "acceptedSentences": [
+        "Call me at once if there is a problem.",
+        "If there is a problem, call me immediately.",
+        "If there is any problem, call me at once.",
+        "If there is a problem, call me right away."
+      ]
+    },
+    {
+      "word": "if they come",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf ðeɪ ˈkʌm/",
+      "uzbek": "(ular) kelishsa",
+      "sentence": "If they come late, we will start without them.",
+      "sentenceUzbek": "Ular kech kelishsa, ularsiz boshlaymiz.",
+      "formInSentence": "if they come",
+      "note": "Uzbek “boshlaymiz” is “we will start” here. Do not forget “will” in this part.",
+      "acceptedSentences": [
+        "We will start without them if they come late.",
+        "If they come late, we will begin without them.",
+        "We will begin without them if they come late."
+      ]
+    },
+    {
+      "word": "if you fail",
+      "partOfSpeech": "first conditional",
+      "ipa": "/ɪf ju ˈfeɪl/",
+      "uzbek": "(siz) yiqilsangiz (imtihondan)",
+      "sentence": "What will you do if you fail the exam?",
+      "sentenceUzbek": "Imtihondan yiqilsangiz, nima qilasiz?",
+      "formInSentence": "if you fail",
+      "note": "When “if” is in the middle, there is no comma before it. You “fail an exam”, not “fall from” it.",
+      "acceptedSentences": [
+        "If you fail the exam, what will you do?",
+        "What will you do if you do not pass the exam?",
+        "What are you going to do if you fail the exam?"
+      ]
+    },
+    {
+      "word": "unless",
+      "partOfSpeech": "conjunction",
+      "ipa": "/ənˈles/",
+      "uzbek": "…masa, …masangiz",
+      "sentence": "I will not go unless you come with me.",
+      "sentenceUzbek": "Siz men bilan bormasangiz, bormayman.",
+      "formInSentence": "unless",
+      "note": "“Unless” means “if … not”, so there is no second “not”: not “unless you do not come”.",
+      "acceptedSentences": [
+        "Unless you come with me, I will not go.",
+        "I will not go if you do not come with me.",
+        "If you do not come with me, I will not go.",
+        "If you do not go with me, I will not go."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "If I have a headache, I will not go to the lecture.",
+      "sentenceUzbek": "Boshim ogʻrisa, maʼruzaga bormayman.",
+      "acceptedSentences": [
+        "I will not go to the lecture if I have a headache.",
+        "If I have a headache, I will miss the lecture.",
+        "I will miss the lecture if I have a headache."
+      ]
+    },
+    {
+      "sentence": "If there is no bread at home, I will buy some.",
+      "sentenceUzbek": "Uyda non boʻlmasa, sotib olaman.",
+      "acceptedSentences": [
+        "I will buy some bread if there is none at home.",
+        "If there is no bread at home, I will get some.",
+        "If there is not any bread at home, I will buy some."
+      ]
+    },
+    {
+      "sentence": "If they come hungry, I will order some food.",
+      "sentenceUzbek": "Ular och kelishsa, ovqat buyurtma qilaman.",
+      "acceptedSentences": [
+        "I will order some food if they come hungry.",
+        "If they come hungry, I will order food."
+      ]
+    },
+    {
+      "sentence": "You will not get a discount unless you ask.",
+      "sentenceUzbek": "Soʻramasangiz, chegirma olmaysiz.",
+      "acceptedSentences": [
+        "You will not get a discount if you do not ask.",
+        "If you do not ask, you will not get a discount.",
+        "Unless you ask, you will not get a discount."
+      ]
+    }
+  ]
+}

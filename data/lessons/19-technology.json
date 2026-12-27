@@ -1,0 +1,177 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "technology",
+  "title": "Technology",
+  "level": "B1",
+  "topic": "words",
+  "items": [
+    {
+      "word": "laptop",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈlæptɒp/",
+      "uzbek": "noutbuk",
+      "picture": "laptop",
+      "sentence": "I bought a light laptop for my studies.",
+      "sentenceUzbek": "Oʻqishim uchun yengil noutbuk sotib oldim.",
+      "formInSentence": "laptop",
+      "note": "Uzbek “noutbuk” is “laptop”. An English “notebook” is usually made of paper.",
+      "acceptedSentences": [
+        "For my studies I bought a light laptop.",
+        "I have bought a light laptop for my studies.",
+        "I bought a lightweight laptop for my studies."
+      ]
+    },
+    {
+      "word": "keyboard",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈkiːbɔːd/",
+      "uzbek": "klaviatura",
+      "picture": "computer-keyboard",
+      "sentence": "I can type without looking at the keyboard.",
+      "sentenceUzbek": "Klaviaturaga qaramasdan yoza olaman.",
+      "formInSentence": "keyboard",
+      "note": "“Klaviatura” is “keyboard”. One button on it is a “key”, like the key for a door.",
+      "acceptedSentences": [
+        "I can type without looking at my keyboard.",
+        "I can write without looking at the keyboard.",
+        "I am able to type without looking at the keyboard."
+      ]
+    },
+    {
+      "word": "battery",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈbætəri/",
+      "uzbek": "batareya",
+      "picture": "battery",
+      "sentence": "My phone battery is dead, so I cannot call you.",
+      "sentenceUzbek": "Telefonimning batareyasi tugab qoldi, sizga qoʻngʻiroq qila olmayman.",
+      "formInSentence": "battery",
+      "note": "“Telefonim oʻtirib qoldi” is “my phone is dead”. In English a phone cannot “sit down”.",
+      "acceptedSentences": [
+        "The battery of my phone is dead, so I cannot call you.",
+        "My phone battery has died, so I cannot call you.",
+        "My phone battery is flat, so I cannot call you.",
+        "I cannot call you because my phone battery is dead."
+      ]
+    },
+    {
+      "word": "charge",
+      "partOfSpeech": "verb",
+      "ipa": "/tʃɑːdʒ/",
+      "uzbek": "zaryadlamoq, quvvatlantirmoq",
+      "picture": "charge-plug",
+      "sentence": "Where can I charge my phone?",
+      "sentenceUzbek": "Telefonimni qayerda zaryadlasam boʻladi?",
+      "formInSentence": "charge",
+      "note": "“Zaryadka” is a “charger”: Where is my charger? “Charge” is the verb.",
+      "acceptedSentences": [
+        "Where could I charge my phone?",
+        "Where can I charge my mobile phone?",
+        "Where can I charge my phone, please?"
+      ]
+    },
+    {
+      "word": "download",
+      "partOfSpeech": "verb",
+      "ipa": "/ˌdaʊnˈləʊd/",
+      "uzbek": "yuklab olmoq",
+      "picture": "download",
+      "sentence": "You can download this app for free.",
+      "sentenceUzbek": "Bu ilovani bepul yuklab olishingiz mumkin.",
+      "formInSentence": "download",
+      "note": "Put “for free” at the end: download it for free, not “free download it”. The opposite is “upload”.",
+      "acceptedSentences": [
+        "This app can be downloaded for free.",
+        "You can download this application for free.",
+        "It is possible to download this app for free.",
+        "This app is free to download."
+      ]
+    },
+    {
+      "word": "password",
+      "partOfSpeech": "noun",
+      "ipa": "/ˈpɑːswɜːd/",
+      "uzbek": "parol",
+      "sentence": "Do not use the same password on every site.",
+      "sentenceUzbek": "Hamma saytda bir xil paroldan foydalanmang.",
+      "formInSentence": "password",
+      "note": "Uzbek “parol” is “password”. English “parole” means that somebody leaves prison early.",
+      "acceptedSentences": [
+        "Do not use one password on every site.",
+        "Do not use the same password on all sites.",
+        "Do not use the same password for every site.",
+        "Do not use the same password on every website."
+      ]
+    },
+    {
+      "word": "log in",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˌlɒɡ ˈɪn/",
+      "uzbek": "kirmoq (akkauntga, saytga)",
+      "sentence": "I cannot log in because I forgot my password.",
+      "sentenceUzbek": "Akkauntimga kira olmayapman, chunki parolimni unutib qoʻydim.",
+      "formInSentence": "log in",
+      "note": "You “log in to” an account, not “enter to” it. The opposite is “log out”.",
+      "acceptedSentences": [
+        "I forgot my password, so I cannot log in.",
+        "I cannot log in because I have forgotten my password.",
+        "I have forgotten my password, so I cannot log in.",
+        "I cannot log in to my account because I forgot my password."
+      ]
+    },
+    {
+      "word": "turn off",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ˌtɜːn ˈɒf/",
+      "uzbek": "oʻchirmoq (telefonni, chiroqni)",
+      "sentence": "Please turn off your phones before the film starts.",
+      "sentenceUzbek": "Iltimos, film boshlanishidan oldin telefonlaringizni oʻchirib qoʻying.",
+      "formInSentence": "turn off",
+      "note": "Uzbek “oʻchirmoq” is two verbs: you “turn off” a phone or a light, but you “delete” a photo.",
+      "acceptedSentences": [
+        "Please turn your phones off before the film starts.",
+        "Before the film starts, please turn off your phones.",
+        "Please switch off your phones before the film starts.",
+        "Please turn off your phones before the film begins."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My uncle bought a laptop at a good price.",
+      "sentenceUzbek": "Amakim yaxshi narxda noutbuk sotib oldi.",
+      "acceptedSentences": [
+        "My uncle has bought a laptop at a good price.",
+        "My uncle bought a laptop for a good price."
+      ]
+    },
+    {
+      "sentence": "I could not show my boarding pass because my battery was dead.",
+      "sentenceUzbek": "Batareyam tugab qolgani uchun bortga chiqish talonimni koʻrsata olmadim.",
+      "acceptedSentences": [
+        "My battery was dead, so I could not show my boarding pass.",
+        "I could not show my boarding pass because my battery died."
+      ]
+    },
+    {
+      "sentence": "Download the map before you leave home.",
+      "sentenceUzbek": "Uydan chiqishdan oldin xaritani yuklab oling.",
+      "acceptedSentences": [
+        "Before you leave home, download the map.",
+        "Download the map before leaving home.",
+        "Download the map before you leave the house."
+      ]
+    },
+    {
+      "sentence": "I always turn off my phone before a lecture.",
+      "sentenceUzbek": "Maʼruzadan oldin telefonimni doim oʻchirib qoʻyaman.",
+      "acceptedSentences": [
+        "I always turn my phone off before a lecture.",
+        "Before a lecture I always turn off my phone.",
+        "I always switch off my phone before a lecture.",
+        "I always turn off my phone before lectures."
+      ]
+    }
+  ]
+}

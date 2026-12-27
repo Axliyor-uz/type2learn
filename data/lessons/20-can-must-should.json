@@ -1,0 +1,228 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "can-must-should",
+  "title": "can, must, should",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Possible, a rule, or a good idea?",
+    "picture": "can-must-should",
+    "examples": [
+      {
+        "english": "She **can drive** a car.",
+        "uzbek": "U mashina hayday oladi."
+      },
+      {
+        "english": "You **must stop** at a red light.",
+        "uzbek": "Qizil chiroqda toʻxtash shart."
+      },
+      {
+        "english": "You look ill. You **should see** a doctor.",
+        "uzbek": "Kasal koʻrinasiz. Shifokorga borsangiz yaxshi boʻladi."
+      },
+      {
+        "english": "It is free. You **do not have to pay**.",
+        "uzbek": "Bu bepul. Pul toʻlash shart emas."
+      }
+    ],
+    "table": [
+      ["possible", "**can** go", "**cannot** go"],
+      ["a rule", "**must** go", "**must not** go"],
+      ["a good idea", "**should** go", "**should not** go"]
+    ],
+    "choose": [
+      {
+        "sentence": "He can ___ three languages.",
+        "options": ["speak", "to speak", "speaks"],
+        "right": "speak"
+      },
+      {
+        "sentence": "The light is red. You ___ stop.",
+        "options": ["can", "must"],
+        "right": "must"
+      },
+      {
+        "sentence": "This film is great. You ___ it.",
+        "options": ["should to see", "should see"],
+        "right": "should see"
+      },
+      {
+        "sentence": "My son is four, and he ___ read.",
+        "options": ["can", "cans"],
+        "right": "can"
+      },
+      {
+        "sentence": "You must ___ your hands before dinner.",
+        "options": ["to wash", "wash"],
+        "right": "wash"
+      },
+      {
+        "sentence": "___ I sit here, please?",
+        "options": ["Must", "Can"],
+        "right": "Can"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "can",
+      "partOfSpeech": "modal verb",
+      "ipa": "/kæn/",
+      "uzbek": "…a oladi (suza oladi)",
+      "sentence": "My sister can swim very well.",
+      "sentenceUzbek": "Opam juda yaxshi suza oladi.",
+      "formInSentence": "can",
+      "note": "“Can” is the same for everybody: she can swim, not “she cans” and not “she can to swim”.",
+      "acceptedSentences": [
+        "My sister can swim really well.",
+        "My older sister can swim very well.",
+        "My big sister can swim very well."
+      ]
+    },
+    {
+      "word": "cannot",
+      "partOfSpeech": "modal verb",
+      "ipa": "/ˈkænɒt/",
+      "uzbek": "…a olmayman (eshita olmayman)",
+      "sentence": "I cannot hear you because the music is too loud.",
+      "sentenceUzbek": "Sizni eshita olmayapman, chunki musiqa juda baland.",
+      "formInSentence": "cannot",
+      "note": "Write “cannot” as one word. “Eshitolmayapman” is “I cannot hear”, not “I am not hearing”.",
+      "acceptedSentences": [
+        "The music is too loud, so I cannot hear you.",
+        "I cannot hear you because the music is very loud.",
+        "The music is so loud that I cannot hear you."
+      ]
+    },
+    {
+      "word": "can I",
+      "partOfSpeech": "question with “can”",
+      "ipa": "/kæn aɪ/",
+      "uzbek": "…sam boʻladimi?",
+      "sentence": "Can I ask you a question?",
+      "sentenceUzbek": "Sizga bitta savol bersam boʻladimi?",
+      "formInSentence": "can I",
+      "note": "“Savol bermoq” is “ask a question”, not “give a question”.",
+      "acceptedSentences": [
+        "Can I ask a question?",
+        "Can I ask you one question?",
+        "Can I please ask you a question?"
+      ]
+    },
+    {
+      "word": "must",
+      "partOfSpeech": "modal verb",
+      "ipa": "/mʌst/",
+      "uzbek": "shart (taqish shart)",
+      "sentence": "You must wear a seat belt in the car.",
+      "sentenceUzbek": "Mashinada xavfsizlik kamarini taqish shart.",
+      "formInSentence": "must",
+      "note": "There is no “to” after “must”: you must wear, not “you must to wear”.",
+      "acceptedSentences": [
+        "You must wear your seat belt in the car.",
+        "You must wear a seat belt in a car.",
+        "In the car you must wear a seat belt.",
+        "We must wear a seat belt in the car."
+      ]
+    },
+    {
+      "word": "must not",
+      "partOfSpeech": "modal verb",
+      "ipa": "/mʌst ˈnɒt/",
+      "uzbek": "mumkin emas",
+      "sentence": "You must not use your phone during the exam.",
+      "sentenceUzbek": "Imtihon paytida telefondan foydalanish mumkin emas.",
+      "formInSentence": "must not",
+      "note": "“Must not” means that a rule says no: mumkin emas. “Shart emas” is “do not have to”.",
+      "acceptedSentences": [
+        "You must not use your phone in the exam.",
+        "You must not use a phone during the exam.",
+        "During the exam you must not use your phone.",
+        "You cannot use your phone during the exam."
+      ]
+    },
+    {
+      "word": "should",
+      "partOfSpeech": "modal verb",
+      "ipa": "/ʃʊd/",
+      "uzbek": "…sangiz yaxshi boʻladi (maslahat)",
+      "sentence": "You look tired. You should go to bed early.",
+      "sentenceUzbek": "Charchagan koʻrinasiz. Ertaroq yotsangiz yaxshi boʻladi.",
+      "formInSentence": "should",
+      "note": "“Should” is good advice, and “must” is a rule. There is no “to” here: you should go.",
+      "acceptedSentences": [
+        "You look tired, so you should go to bed early.",
+        "You should go to bed early because you look tired.",
+        "You look tired. You should go to bed earlier."
+      ]
+    },
+    {
+      "word": "should not",
+      "partOfSpeech": "modal verb",
+      "ipa": "/ʃʊd ˈnɒt/",
+      "uzbek": "…masligi kerak (maslahat)",
+      "sentence": "Children should not watch TV all day.",
+      "sentenceUzbek": "Bolalar kun boʻyi televizor koʻrmasligi kerak.",
+      "formInSentence": "should not",
+      "note": "Say “should not watch”, not “do not should watch” and not “should not to watch”.",
+      "acceptedSentences": [
+        "Children should not watch television all day.",
+        "Children should not watch TV the whole day.",
+        "Kids should not watch TV all day.",
+        "Children should not watch TV all day long."
+      ]
+    },
+    {
+      "word": "do not have to",
+      "partOfSpeech": "modal verb",
+      "ipa": "/du nɒt ˈhæf tə/",
+      "uzbek": "shart emas",
+      "sentence": "We do not have to get up early tomorrow.",
+      "sentenceUzbek": "Ertaga erta turishimiz shart emas.",
+      "formInSentence": "do not have to",
+      "note": "“Shart emas” is “do not have to”: you can do it, but you need not. Only here “to” is right.",
+      "acceptedSentences": [
+        "Tomorrow we do not have to get up early.",
+        "We do not have to wake up early tomorrow.",
+        "We do not have to be up early tomorrow."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Can I order a cup of tea, please?",
+      "sentenceUzbek": "Bir piyola choy buyurtma qilsam boʻladimi?",
+      "acceptedSentences": [
+        "Can I please order a cup of tea?",
+        "Can I have a cup of tea, please?"
+      ]
+    },
+    {
+      "sentence": "You must show your boarding pass at the gate.",
+      "sentenceUzbek": "Chiqish eshigida bortga chiqish talonini koʻrsatish shart.",
+      "acceptedSentences": [
+        "At the gate you must show your boarding pass.",
+        "You must show the boarding pass at the gate."
+      ]
+    },
+    {
+      "sentence": "You have a temperature. You should take a pill.",
+      "sentenceUzbek": "Isitmangiz bor. Tabletka ichsangiz yaxshi boʻladi.",
+      "acceptedSentences": [
+        "You have a fever. You should take a pill.",
+        "You have a temperature, so you should take a pill.",
+        "You should take a pill because you have a temperature."
+      ]
+    },
+    {
+      "sentence": "We do not have to hand in the essay today.",
+      "sentenceUzbek": "Esseni bugun topshirishimiz shart emas.",
+      "acceptedSentences": [
+        "We do not have to hand in our essay today.",
+        "Today we do not have to hand in the essay.",
+        "We do not have to submit the essay today."
+      ]
+    }
+  ]
+}
