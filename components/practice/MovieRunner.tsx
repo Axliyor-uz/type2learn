@@ -4,24 +4,24 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { FileInput } from "@/components/FileButton";
 import { MovieCommands } from "@/components/MovieCommands";
-import { SmallButton } from "@/components/SmallButton";
 import { useActiveTime } from "@/hooks/useActiveTime";
 import { useMoviePlayer, type MovieProblem } from "@/hooks/useMoviePlayer";
 import { firstLetters, hintText, splitWords, type TextMarks } from "@/lib/answer";
 import { cx } from "@/lib/cx";
-import { plural } from "@/lib/format";
-import { MODE_INFO, MOVIE_ABOUT, rulesFor } from "@/lib/modes";
+import { rulesFor } from "@/lib/modes";
 import {
   changeMovie,
   isSameFile,
+  movieEnd,
   movieSteps,
-  partStart,
+  placeOf,
   playUntil,
+  roundName,
   shiftText,
   skipTo,
   timesOf,
   type Movie,
-  type Part,
+  type Round,
 } from "@/lib/movies";
 import {
   currentCombo,
@@ -39,6 +39,7 @@ import type { MovieMode } from "@/lib/types";
 import { saveMovies } from "@/store/movies";
 import { useSettings } from "@/store/settings";
 import { openVideo, useVideos } from "@/store/videos";
+import { MovieStart, useRoundChoice } from "./MovieStart";
 import { noteFor } from "./note-text";
 import { Note, PracticeFrame } from "./PracticeFrame";
 import { ShortcutBar } from "./ShortcutBar";
@@ -52,44 +53,51 @@ type Stage = "ready" | "running" | "paused";
 /** How long the right line stays green. */
 const GREEN_MS = 500;
 
+/** After a line. `ms` is the time since the line before. */
+export interface LineAnswer {
+  result: ItemResult;
+  ms: number;
+  results: ItemResult[];
+  totalMs: number;
+}
+
+/** With fewer results than lines, the learner ended the round early. */
+export interface FinishedRound {
+  round: Round;
+  results: ItemResult[];
+  totalMs: number;
+  /** Where the movie ends. */
+  end: number;
+}
+
 export interface MovieRunnerProps {
-  title: string;
   movie: Movie;
-  /** The lines of this round. */
-  place: Part;
   mode: MovieMode;
-  /** Results and time from before, when a part goes on. */
-  startResults: readonly ItemResult[];
-  startMs: number;
-  /** After "Next part", so the movie goes on by itself. */
+  /** The round of the address. On the start screen, the learner can choose another one. */
+  first: Round;
+  /** A button on the results page started this round, so there is no start screen. */
   autoStart: boolean;
-  onRestart: () => void;
-  /** After every line. `ms` is the time since the last call. The answer is false when it was not saved. */
-  onAnswer: (answer: { result: ItemResult; ms: number; results: ItemResult[]; totalMs: number }) => boolean;
-  onFinish: (round: { results: ItemResult[]; totalMs: number }) => void;
+  /** These two answer false when the browser could not save it. */
+  onStart: (round: Round) => boolean;
+  onAnswer: (round: Round, answer: LineAnswer) => boolean;
+  onFinish: (finished: FinishedRound) => void;
 }
 
 /**
  * The practice screen for a movie. The rules for the answers are the same as in a lesson.
  * The movie plays to the end of the first line that is not finished, and waits there.
  */
-export function MovieRunner({
-  title,
-  movie,
-  place,
-  mode,
-  startResults,
-  startMs,
-  autoStart,
-  onRestart,
-  onAnswer,
-  onFinish,
-}: MovieRunnerProps) {
+export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, onFinish }: MovieRunnerProps) {
   const file = useVideos(({ files }) => files[movie.id] ?? null);
   const sounds = useSettings((settings) => settings.sounds);
   const [stage, setStage] = useState<Stage>(autoStart && file ? "running" : "ready");
-  const [steps] = useState(() => movieSteps(movie, place));
-  const [state, setState] = useState(() => startPractice(mode, steps, startResults));
+  /** False on the start screen. A problem with the file does not start the round again. */
+  const [started, setStarted] = useState(autoStart);
+  const [round, setRound] = useState(first);
+  /** The length of the movie file, when it is open. */
+  const [fileMs, setFileMs] = useState<number | null>(null);
+  const choice = useRoundChoice(movie, mode, first, fileMs);
+  const [state, setState] = useState(() => startPractice(mode, movieSteps(movie, first)));
   /** The newest state, for keys that arrive before the next render. */
   const latest = useRef(state);
   const [focusedWord, setFocusedWord] = useState(0);
@@ -111,8 +119,9 @@ export function MovieRunner({
   const [reached, setReached] = useState(false);
 
   const running = stage === "running";
-  const time = useActiveTime(startMs, running && !state.finished);
-  const countedMs = useRef(startMs);
+  const time = useActiveTime(0, running && !state.finished);
+  /** What is saved already: the time, and the number of lines. */
+  const saved = useRef({ ms: 0, lines: 0 });
   const step = currentStep(state);
   const rules = rulesFor(mode, true);
   const done = state.phase === "done";
@@ -123,12 +132,15 @@ export function MovieRunner({
   /** Not while a finished line is on the screen: there, Enter has another job. */
   const canSkip = running && skip !== null && (!done || leaving);
 
-  const times = timesOf(movie, place);
+  const times = timesOf(movie, round);
   const line = times[state.index];
+  /** On the start screen: the round that starts next, and its finished lines. */
+  const next = choice.round;
+  const nextResults = choice.open?.results ?? [];
 
   const { video, ...player } = useMoviePlayer({
     file,
-    startAt: state.index === 0 ? partStart(movie, place) : times[state.index - 1].end,
+    startAt: started || !next ? placeOf(movie, round, state.index) : placeOf(movie, next, nextResults.length),
     going: testing || (running && !held),
     until: testing ? line.end : playUntil(times, { index: state.index, finished: right || leaving }),
     onFrame(now, stopped) {
@@ -138,6 +150,7 @@ export function MovieRunner({
       setTesting(false);
       if (leaving && running) send({ type: "next" });
     },
+    onLength: setFileMs,
     onBlocked: () => setStage("ready"),
     onProblem(found) {
       setProblem(found);
@@ -157,28 +170,44 @@ export function MovieRunner({
   /** Sounds and saving. They belong to a change, not to a render. */
   function react(before: PracticeState, after: PracticeState) {
     if (after.finished) {
-      if (sounds) playFinish();
-      onFinish({ results: after.results, totalMs: time.read() });
+      finish(after.results);
       return;
     }
     if (after.results.length > before.results.length) {
-      const result = after.results.at(-1)!;
-      if (result.outcome !== "shown") {
-        if (sounds) playSuccess(combo(after.results));
-        setHeld(player.isPaused());
-      }
-      const totalMs = time.read();
-      setUnsaved(!onAnswer({ result, ms: totalMs - countedMs.current, results: after.results, totalMs }));
-      countedMs.current = totalMs;
+      // An answer that was only shown is saved when the learner goes on.
+      if (after.results.at(-1)!.outcome === "shown") return;
+      if (sounds) playSuccess(combo(after.results));
+      setHeld(player.isPaused());
+      saveLast(after.results);
     } else if (after.mistakes > before.mistakes) {
       if (sounds) playWrong();
     }
   }
 
-  /** To the next line. The part ends only when the movie is at the end of its last line. */
+  function saveLast(results: ItemResult[]) {
+    if (results.length === saved.current.lines) return;
+    const totalMs = time.read();
+    setUnsaved(!onAnswer(round, { result: results.at(-1)!, ms: totalMs - saved.current.ms, results, totalMs }));
+    saved.current = { ms: totalMs, lines: results.length };
+  }
+
+  function finish(results: ItemResult[]) {
+    if (sounds) playFinish();
+    onFinish({ round, results, totalMs: time.read(), end: movieEnd(movie, fileMs) });
+  }
+
+  /** In a pause: the results of the lines that are done. */
+  function finishHere() {
+    const { results } = latest.current;
+    saveLast(results);
+    finish(results);
+  }
+
+  /** To the next line. The round ends only when the movie is at the end of its last line. */
   function goOn() {
     setHeld(false);
-    if (latest.current.index === steps.length - 1) setLeaving(true);
+    saveLast(latest.current.results);
+    if (latest.current.index === latest.current.steps.length - 1) setLeaving(true);
     else send({ type: "next" });
   }
 
@@ -201,12 +230,36 @@ export function MovieRunner({
     if (canReplay) player.goTo(line.start);
   };
 
-  function begin() {
+  /** A new round, or an open one with its results. */
+  function enter(chosen: Round, results: readonly ItemResult[], ms: number) {
+    const fresh = startPractice(mode, movieSteps(movie, chosen), results);
+    latest.current = fresh;
+    setState(fresh);
+    setRound(chosen);
+    setStarted(true);
+    time.reset(ms);
+    saved.current = { ms, lines: results.length };
+    const place = placeOf(movie, chosen, results.length);
+    // Without a jump, the movie can start in the same moment as the key. Some browsers want that.
+    if (Math.abs(player.now() - place) > 20) player.goTo(place);
+  }
+
+  function begin(again = false) {
     if (!file || problem === "broken") return picker.current?.click();
+    let isSaved = true;
+    if (!started) {
+      // The learner saw the problem with the file, and now comes the start screen.
+      if (problem) return setProblem(null);
+      if (!next) return;
+      const goesOn = choice.open !== null && !again;
+      enter(next, goesOn ? nextResults : [], goesOn ? choice.open!.ms : 0);
+      if (!goesOn) isSaved = onStart(next);
+    }
     if (movie.file === null || !isSameFile(movie.file, file)) {
       const { name, size } = file;
-      setUnsaved(!saveMovies((now) => changeMovie(now, movie.id, { file: { name, size } })));
+      isSaved = saveMovies((now) => changeMovie(now, movie.id, { file: { name, size } })) && isSaved;
     }
+    setUnsaved(!isSaved);
     setProblem(null);
     setStage("running");
     // Some browsers allow it only here, and not a moment later.
@@ -266,8 +319,8 @@ export function MovieRunner({
     const withModifier = event.ctrlKey || event.altKey || event.metaKey;
     const target = event.target as HTMLElement;
     const inText = target.closest("input, textarea") !== null;
-    // Enter on a button or link already does something.
-    const onControl = inText || target.closest("a, button, summary") !== null;
+    // Enter on a button or link already does something. On a chosen radio button it does nothing.
+    const onControl = inText || target.closest("a, button:not([role=radio]), summary") !== null;
     if (event.key === "Escape" && !withModifier && stage !== "ready") {
       event.preventDefault();
       if (!event.repeat) (running ? pause : goBackToWork)();
@@ -276,7 +329,8 @@ export function MovieRunner({
     if (!running) {
       if (event.key === "Enter" && !withModifier && !event.repeat && !onControl) {
         event.preventDefault();
-        (stage === "ready" ? begin : goBackToWork)();
+        if (stage === "ready") begin();
+        else goBackToWork();
       }
       return;
     }
@@ -314,18 +368,22 @@ export function MovieRunner({
         ? "Right."
         : noteFor(state, rules.input);
 
+  const starting = stage === "ready" && !started && !problem;
+  const shownRound = (starting && next) || round;
+  const name = roundName(movie, starting && !next ? { ...choice, part: null } : shownRound);
+  const results = starting ? nextResults : state.results;
   return (
     <PracticeFrame
       compact
-      title={title}
+      title={`${movie.title}, ${name}`}
       mode={mode}
       back={{ href: "/movies", label: "Movies" }}
       seconds={time.seconds}
-      score={totalScore(state.results)}
-      combo={done ? combo(state.results) : currentCombo(state)}
-      count={steps.length}
-      index={state.index}
-      outcomes={state.results.map((result) => result.outcome)}
+      score={totalScore(results)}
+      combo={starting || done ? combo(results) : currentCombo(state)}
+      count={shownRound.to - shownRound.from}
+      index={starting ? results.length : state.index}
+      outcomes={results.map((result) => result.outcome)}
       onPause={running ? pause : null}
       footer={
         // In a pause it keeps its place, so the movie does not change its size.
@@ -364,70 +422,25 @@ export function MovieRunner({
         }}
       />
 
-      {stage === "ready" && (
+      {stage === "ready" && !starting && (
         <div className="grid flex-1 place-items-center py-4">
-          {!file || problem === "broken" ? (
-            <StagePanel
-              title={problem ? PROBLEMS.broken.title : MODE_INFO[mode].name}
-              main={{ label: problem ? "Open another file" : "Open the movie file", onPress: begin }}
-            >
-              {problem ? (
-                <MovieHelp problem={problem} />
-              ) : movie.file ? (
-                <p>
-                  Open <b className="break-words font-semibold text-paper">{movie.file.name}</b> again. A browser forgets the
-                  file when the page is closed or loaded again.
-                </p>
-              ) : (
-                <p>Open the movie file on your computer. It stays there: nothing is sent.</p>
-              )}
-            </StagePanel>
-          ) : (
-            <StagePanel
-              title={problem ? PROBLEMS[problem].title : MODE_INFO[mode].name}
-              main={{
-                label: problem ? "Play it like this" : startResults.length > 0 ? "Continue" : "Start",
-                onPress: begin,
-              }}
-              other={
-                problem
-                  ? { label: "Open another file", onPress: () => picker.current?.click() }
-                  : startResults.length > 0
-                    ? { label: "Start this part again", onPress: onRestart }
-                    : undefined
-              }
-            >
-              {problem ? (
-                <MovieHelp problem={problem} />
-              ) : (
-                <>
-                  <p>{MOVIE_ABOUT[mode]}</p>
-                  <p>
-                    {state.results.length > 0
-                      ? `You did ${state.results.length} of ${plural(steps.length, "line")} in this part.`
-                      : `This part has ${plural(steps.length, "line")}. The movie stops after each one.`}
-                  </p>
-                  {!isSameFile(movie.file, file) && (
-                    <p role="alert" className="text-crest">
-                      This is not the file from the last time ({movie.file!.name}). Is it the right movie?
-                    </p>
-                  )}
-                  <div className="flex flex-wrap items-center justify-center gap-x-2 pt-2 text-sm">
-                    <span className="min-w-0 break-all">{file.name}</span>
-                    <SmallButton label="Open another file" onClick={() => picker.current?.click()}>
-                      Open another file
-                    </SmallButton>
-                  </div>
-                </>
-              )}
-            </StagePanel>
-          )}
+          <StagePanel
+            title={problem ? PROBLEMS[problem].title : "The movie waits"}
+            main={{ label: problem === "broken" ? "Open another file" : problem ? "Play it like this" : "Start", onPress: () => begin() }}
+            other={
+              problem && problem !== "broken"
+                ? { label: "Open another file", onPress: () => picker.current?.click() }
+                : undefined
+            }
+          >
+            {problem ? <MovieHelp problem={problem} /> : <p>Your browser wants a key or a click before it plays sound.</p>}
+          </StagePanel>
         </div>
       )}
 
       {/* The video is always here, because the file loads before the start. */}
       <div
-        hidden={stage === "ready"}
+        hidden={stage === "ready" && !(starting && file)}
         className="relative min-h-40 flex-1"
         // A click on the movie must not take the cursor out of the text.
         onMouseDown={(event) => event.preventDefault()}
@@ -450,10 +463,31 @@ export function MovieRunner({
         )}
       </div>
 
+      {starting && (
+        <div className={cx("flex shrink-0 flex-col justify-center", !file && "flex-1")}>
+          <MovieStart
+            movie={movie}
+            mode={mode}
+            file={file}
+            choice={choice}
+            onBegin={() => begin()}
+            onAgain={() => begin(true)}
+            onOpenFile={() => picker.current?.click()}
+            onShow={(ms) => player.goTo(ms)}
+          />
+        </div>
+      )}
+
       {stage !== "ready" && (
         <div className="flex min-h-36 shrink-0 flex-col justify-center pt-3 [--text-lesson:clamp(1.25rem,3.4dvh,2rem)]">
           {stage === "paused" && (
-            <Paused shift={movie.shift} onMove={move} onTest={test} onContinue={goBackToWork} />
+            <Paused
+              shift={movie.shift}
+              onMove={move}
+              onTest={test}
+              onContinue={goBackToWork}
+              onFinish={state.results.length > 0 ? finishHere : null}
+            />
           )}
           {/* In a pause the line is only hidden, so the typed words stay. */}
           <div key={step.id} hidden={!running} className="animate-open">
@@ -540,11 +574,14 @@ function Paused({
   onMove,
   onTest,
   onContinue,
+  onFinish,
 }: {
   shift: number;
   onMove: (ms: number) => void;
   onTest: () => void;
   onContinue: () => void;
+  /** null while no line is finished. */
+  onFinish: (() => void) | null;
 }) {
   const buttons = (moves: number[]) =>
     moves.map((ms) => (
@@ -559,6 +596,7 @@ function Paused({
         <Button kind="main" shortcut="Enter" onClick={onContinue}>
           Continue
         </Button>
+        {onFinish && <Button onClick={onFinish}>Finish here</Button>}
       </div>
       <div role="group" aria-label="Time of the subtitles" className="mt-3 flex flex-wrap items-center justify-center gap-2">
         <span className="mr-1 text-sm text-paper-soft">Subtitles</span>

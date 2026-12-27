@@ -7,6 +7,20 @@ export function clock(seconds: number): string {
   return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+/** 2100 gives "0:35:00", for times in a movie. */
+export function movieClock(seconds: number): string {
+  const two = (value: number) => String(value).padStart(2, "0");
+  return `${Math.floor(seconds / 3600)}:${two(Math.floor(seconds / 60) % 60)}:${two(seconds % 60)}`;
+}
+
+/** Reads "0:35:00", "35:00" and "1:02:33" as seconds. null: this is not a time. */
+export function readClock(text: string): number | null {
+  const match = /^(?:(\d{1,2}):)?(\d{1,3}):([0-5]\d)$/.exec(text.trim());
+  if (!match || (match[1] !== undefined && !/^[0-5]\d$/.test(match[2]))) return null;
+  const [hours, minutes, seconds] = [match[1] ?? 0, match[2], match[3]].map(Number);
+  return hours * 3600 + minutes * 60 + seconds;
+}
+
 /** plural(1, "word") gives "1 word", plural(2, "word") gives "2 words". */
 export function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;

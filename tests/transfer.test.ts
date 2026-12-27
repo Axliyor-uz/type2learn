@@ -36,7 +36,14 @@ const movie: Movie = {
   lines: [{ start: 1000, end: 2500, text: "Good morning." }, { start: 3000, end: 4000, text: "Is it?" }],
 };
 const movieProgress: MovieProgress = {
-  "movie-1": { "level-1": { finished: [0], open: {} }, "level-3": { finished: [], open: { 0: { results: [{ ...result, itemId: "movie-1/1" }], ms: 9, at: 6 } } } },
+  "movie-1": {
+    "level-1": { lines: [{ from: 0, to: 2 }], open: null, ended: 2 },
+    "level-3": {
+      lines: [{ from: 0, to: 1 }],
+      open: { from: 0, to: 2, start: 0, stop: 3700, length: 3700, part: 0, results: [{ ...result, itemId: "movie-1/1" }], ms: 9, at: 6 },
+      ended: 0,
+    },
+  },
 };
 const noMovies = { movies: [], movieProgress: {} };
 
@@ -68,12 +75,19 @@ describe("export and import", () => {
     expect(readBackup(empty)).toMatchObject({ backup: noMovies });
   });
 
+  it("reads movies from version 3, which had finished parts", () => {
+    const parts = { "movie-1": { "level-1": { finished: [0], open: {} }, "level-3": { finished: [], open: { 0: { results: [{ ...result, itemId: "movie-1/1" }], ms: 9, at: 6 } } } } };
+    const old = JSON.stringify({ app: "quillcrest", version: 3, progress: fullProgress(), settings: DEFAULT_SETTINGS, exercises: [], movies: [movie], movieProgress: parts });
+    const now = { "movie-1": { ...movieProgress["movie-1"], "level-1": { ...movieProgress["movie-1"]["level-1"], ended: 0 } } };
+    expect(readBackup(old)).toMatchObject({ backup: { movies: [movie], movieProgress: now, progress: fullProgress() } });
+  });
+
   it("explains why a file cannot be used", () => {
     const problem = (text: string) => (readBackup(text) as { problem: string }).problem;
     expect(problem("hello")).toContain("not valid JSON");
     expect(problem("[]")).toContain("not a Quillcrest progress file");
     expect(problem('{"app":"other","version":1,"progress":{}}')).toContain("not a Quillcrest");
-    expect(problem('{"app":"quillcrest","version":4,"progress":{}}')).toContain("newer version");
+    expect(problem('{"app":"quillcrest","version":5,"progress":{}}')).toContain("newer version");
     expect(problem(exerciseText(PROMPT_EXAMPLE))).toContain("Import exercise page");
   });
 });

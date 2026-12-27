@@ -18,6 +18,8 @@ export interface MoviePlayerOptions {
   /** The browser wants a click or a key before it plays sound. */
   onBlocked: () => void;
   onProblem: (problem: MovieProblem) => void;
+  /** The length of the movie, when the browser knows it. */
+  onLength: (ms: number) => void;
 }
 
 /**
@@ -25,7 +27,7 @@ export interface MoviePlayerOptions {
  * movie is, and starts or stops it. So nothing else has to remember if the movie plays,
  * and the play key of a keyboard cannot break the rule.
  */
-export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked, onProblem }: MoviePlayerOptions) {
+export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked, onProblem, onLength }: MoviePlayerOptions) {
   const video = useRef<HTMLVideoElement>(null);
   /** The file is opening, or the movie is on its way to another place. */
   const busy = useRef(true);
@@ -36,6 +38,9 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
 
   const blocked = useEffectEvent(onBlocked);
   const report = useEffectEvent(onProblem);
+  const measured = useEffectEvent((movie: HTMLVideoElement) => {
+    if (Number.isFinite(movie.duration)) onLength(Math.floor(movie.duration * 1000));
+  });
 
   const start = useCallback(() => {
     const movie = video.current;
@@ -57,7 +62,6 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
     if (!movie || movie.readyState === 0) return;
     busy.current = true;
     movie.pause();
-    movie.addEventListener("seeked", () => (busy.current = movie.seeking), { once: true });
     movie.currentTime = ms / 1000;
   }, []);
 
@@ -113,7 +117,10 @@ export function useMoviePlayer({ file, startAt, going, until, onFrame, onBlocked
     const listeners = new AbortController();
     const { signal } = listeners;
     movie.addEventListener("loadedmetadata", () => opened(movie), { signal });
+    movie.addEventListener("durationchange", () => measured(movie), { signal });
     movie.addEventListener("error", () => report("broken"), { signal });
+    // Of two quick jumps, the first one can say "seeked" while the second is still on its way.
+    movie.addEventListener("seeked", () => (busy.current = movie.seeking), { signal });
     // The play key of the keyboard also works while the tab is hidden, and no frame comes then.
     movie.addEventListener("play", () => look(), { signal });
     movie.textTracks.addEventListener("addtrack", () => hideSubtitles(movie), { signal });

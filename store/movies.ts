@@ -32,10 +32,15 @@ export const useMovies = create<MovieState>()(
 export const useMovieProgress = create<MovieProgressState>()(
   persist((): MovieProgressState => ({ progress: {} }), {
     name: `${STORAGE_PREFIX}:movie-progress`,
-    version: 1,
+    version: 2,
+    // cleanMovieProgress() knows the first version. Without this, the store would drop it.
+    migrate: (saved) => saved as MovieProgressState,
     storage: browserStorage<MovieProgressState>(),
     skipHydration: true,
-    merge: (saved) => ({ progress: cleanMovieProgress((saved as MovieProgressState | undefined)?.progress) }),
+    // store/hydration.ts loads the movies before their progress, because old progress needs them.
+    merge: (saved) => ({
+      progress: cleanMovieProgress((saved as MovieProgressState | undefined)?.progress, useMovies.getState().movies),
+    }),
   }),
 );
 

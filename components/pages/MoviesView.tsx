@@ -15,12 +15,13 @@ import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
 import { readBytes } from "@/lib/files";
 import { clock, plural } from "@/lib/format";
-import { levelStatus, removeMovieProgress } from "@/lib/movie-progress";
+import { levelStatus, nextRound, removeMovieProgress } from "@/lib/movie-progress";
 import {
   addMovie,
   changeMovie,
   movieHref,
   newMovieId,
+  partRound,
   partsOf,
   removeMovie,
   restoreMovie,
@@ -115,12 +116,12 @@ function sizeOf(lines: readonly MovieLine[]): string {
   return `${plural(lines.length, "line")} in ${plural(partsOf(lines.length).length, "part")}`;
 }
 
-/** Opens the part to go on with. */
+/** Opens the round to go on with. */
 function LevelLink({ movie, mode }: { movie: Movie; mode: MovieMode }) {
   const progress = useMovieProgress((state) => state.progress);
-  const { parts, finished, next, share } = levelStatus(progress, movie, mode);
-  const status = share === 0 ? "" : finished === parts ? "Finished" : `Part ${next + 1} of ${parts}`;
-  return <ModeLink href={movieHref(movie.id, next, mode)} mode={mode} status={status} share={share} />;
+  const { done, share } = levelStatus(progress, movie, mode);
+  const status = done === 0 ? "" : share === 1 ? "Finished" : `${done} of ${plural(movie.lines.length, "line")}`;
+  return <ModeLink href={movieHref(movie.id, mode, nextRound(progress, movie, mode))} mode={mode} status={status} share={share} />;
 }
 
 /** Subtitles that were opened, with what the app found in them. */
@@ -279,7 +280,7 @@ function Preview({
 
 function Added({ movie }: { movie: Movie }) {
   const router = useRouter();
-  const href = movieHref(movie.id, 0, "level-1");
+  const href = movieHref(movie.id, "level-1", partRound(movie, 0));
   useKeys({ Enter: () => router.push(href) }, 500);
   return (
     <Card padding={6} className="mt-6 max-w-2xl animate-open">

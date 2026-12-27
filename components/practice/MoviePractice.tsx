@@ -1,32 +1,28 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/Button";
 import { MessagePage } from "@/components/MessagePage";
 import { dayKey } from "@/lib/day";
 import { MODE_INFO } from "@/lib/modes";
-import { clearPart, openPart, recordLine, type PartRound } from "@/lib/movie-progress";
-import { movieHref, movieSteps, partsOf, type Movie } from "@/lib/movies";
+import { afterRound, endRound, openRound, recordLine, roundFor, startRound } from "@/lib/movie-progress";
+import { movieHref, movieSteps, roundName, type Movie, type Round } from "@/lib/movies";
 import { recordAnswer, recordSession } from "@/lib/progress";
 import type { ItemResult } from "@/lib/scoring";
 import { MOVIE_MODES, type MovieMode } from "@/lib/types";
 import { useSavedDataReady } from "@/store/hydration";
 import { saveMovieProgress, useMovieProgress, useMovies } from "@/store/movies";
 import { useProgress } from "@/store/progress";
-import { MovieRunner } from "./MovieRunner";
+import { MovieRunner, type FinishedRound, type LineAnswer } from "./MovieRunner";
 import { Results, type ResultAction } from "./Results";
 
-/** Reads the movie, the part and the mode from the address. */
+/** Reads the movie, the times and the mode from the address. */
 export function MoviePractice() {
   const params = useSearchParams();
-  const router = useRouter();
   const ready = useSavedDataReady();
   const id = params.get("id") ?? "";
-  const mode = MOVIE_MODES.find((name) => name === params.get("mode")) ?? "level-1";
   const movie = useMovies(({ movies }) => movies.find((one) => one.id === id));
-  /** After "Next part" the movie goes on without the Start button. */
-  const [goesOn, setGoesOn] = useState(false);
   if (!ready) return <div aria-busy className="min-h-dvh" />;
   if (!movie) {
     return (
@@ -37,88 +33,94 @@ export function MoviePractice() {
       </MessagePage>
     );
   }
-  const count = partsOf(movie.lines.length).length;
-  const part = Math.min(count, Math.max(1, Math.floor(Number(params.get("part"))) || 1)) - 1;
+  return <Rounds key={id} movie={movie} params={params} />;
+}
+
+interface LevelRound {
+  movie: Movie;
+  mode: MovieMode;
+  round: Round;
+}
+
+/** In Stats. The answer is false when the browser has no room. */
+function countRound({ movie, mode }: LevelRound, results: readonly ItemResult[], at: number): boolean {
+  const today = dayKey(new Date(at));
   return (
-    <PartPractice
-      key={`${id}/${part}/${mode}`}
-      movie={movie}
-      part={part}
-      mode={mode}
-      autoStart={goesOn}
-      onOpen={(nextPart, nextMode) => {
-        setGoesOn(true);
-        router.push(movieHref(movie.id, nextPart, nextMode));
-      }}
-    />
+    useProgress.setState((progress) =>
+      recordSession(progress, { kind: "movie", lessonId: movie.id, mode, results, at, today }),
+    ) !== false
   );
 }
 
-/** After every line. The answer is false when the browser has no room. */
-function saveLine(
-  round: PartRound,
-  count: number,
-  { result, ms, results, totalMs }: { result: ItemResult; ms: number; results: ItemResult[]; totalMs: number },
-): boolean {
-  const { movieId, mode } = round;
-  const today = dayKey();
+/** A new round ends the one that was open before. That one counts too, on the day of its last line. */
+function saveStart(level: LevelRound): boolean {
+  const { movie, mode, round } = level;
+  const before = openRound(useMovieProgress.getState().progress, movie, mode);
   const at = Date.now();
-  const lineSaved = saveMovieProgress((progress) => recordLine(progress, { ...round, count, results, ms: totalMs, at }));
-  const progressSaved = useProgress.setState((progress) => {
-    const next = recordAnswer(progress, { result, kind: "movie", today, ms });
-    return results.length < count
-      ? next
-      : recordSession(next, { kind: "movie", lessonId: movieId, mode, results, at, today });
-  });
-  return lineSaved && progressSaved !== false;
+  if (!saveMovieProgress((progress) => startRound(progress, { movieId: movie.id, mode }, round, at))) return false;
+  return !before || before.results.length === 0 || countRound(level, before.results, before.at);
 }
 
-function PartPractice({
-  movie,
-  part,
-  mode,
-  autoStart,
-  onOpen,
-}: {
-  movie: Movie;
-  part: number;
-  mode: MovieMode;
-  autoStart: boolean;
-  onOpen: (part: number, mode: MovieMode) => void;
-}) {
-  const parts = partsOf(movie.lines.length);
-  const place = parts[part];
-  const count = place.to - place.from;
-  const round = { movieId: movie.id, mode, part };
-  /** Goes on with the part that was left in the middle. "Do it again" has a new number. */
-  const [{ number, startResults, startMs }, setRound] = useState(() => {
-    const open = openPart(useMovieProgress.getState().progress, movie, mode, part, place);
-    return { number: 1, startResults: open?.results ?? [], startMs: open?.ms ?? 0 };
-  });
-  const [finished, setFinished] = useState<{ results: ItemResult[]; totalMs: number } | null>(null);
-  const title = `${movie.title}, part ${part + 1} of ${parts.length}`;
+function saveLine(level: LevelRound, { result, ms, results, totalMs }: LineAnswer): boolean {
+  const { movie, mode, round } = level;
+  const at = Date.now();
+  const today = dayKey();
+  const lineSaved = saveMovieProgress((progress) =>
+    recordLine(progress, { movieId: movie.id, mode }, round, { results, ms: totalMs, at }),
+  );
+  const answerSaved = useProgress.setState((progress) => recordAnswer(progress, { result, kind: "movie", today, ms })) !== false;
+  const counted = results.length < round.to - round.from || countRound(level, results, at);
+  return lineSaved && answerSaved && counted;
+}
 
-  function again() {
-    saveMovieProgress((progress) => clearPart(progress, round));
-    setRound({ number: number + 1, startResults: [], startMs: 0 });
+/** The learner ended a round before its last line. */
+function saveEnd(level: LevelRound, results: readonly ItemResult[]) {
+  const { movie, mode, round } = level;
+  saveMovieProgress((progress) => endRound(progress, { movieId: movie.id, mode }, round, results.length));
+  countRound(level, results, Date.now());
+}
+
+function Rounds({ movie, params }: { movie: Movie; params: Pick<URLSearchParams, "get"> }) {
+  // The address is read only one time. After that, the screen changes the address.
+  const [now, setNow] = useState(() => {
+    const mode = MOVIE_MODES.find((name) => name === params.get("mode")) ?? "level-1";
+    return { number: 1, mode, round: roundFor(useMovieProgress.getState().progress, movie, mode, params), autoStart: false };
+  });
+  const [finished, setFinished] = useState<FinishedRound | null>(null);
+  const progress = useMovieProgress((state) => state.progress);
+  const { mode, round } = now;
+
+  // So a reload opens the round that is on the screen.
+  const href = movieHref(movie.id, mode, round);
+  useEffect(() => window.history.replaceState(null, "", href), [href]);
+
+  function open(nextRound: Round, nextMode = mode) {
+    // Another level can have an open round, and only its Start button may end it.
+    const autoStart = openRound(progress, movie, nextMode) === null;
+    if (autoStart) saveStart({ movie, mode: nextMode, round: nextRound });
+    setNow({ number: now.number + 1, mode: nextMode, round: nextRound, autoStart });
     setFinished(null);
   }
 
   if (finished) {
+    const { results, totalMs, end } = finished;
+    const next = afterRound(progress, movie, mode, round, { done: results.length, end });
     const nextMode = MOVIE_MODES[MOVIE_MODES.indexOf(mode) + 1];
-    const actions: ResultAction[] = [{ label: "All movies", to: "/movies" }];
-    actions.unshift({ label: "Do it again", shortcut: "R", to: again });
-    // The next level starts with the same part, because the learner knows its lines now.
-    if (nextMode) actions.unshift({ label: `This part in ${MODE_INFO[nextMode].name}`, shortcut: "L", to: () => onOpen(part, nextMode) });
-    if (part + 1 < parts.length) actions.unshift({ label: "Next part", to: () => onOpen(part + 1, mode) });
+    const actions: ResultAction[] = [
+      { label: "Do it again", shortcut: "R", to: () => open(round) },
+      { label: "All movies", to: "/movies" },
+    ];
+    // The next level has the same lines, because the learner knows them now.
+    if (nextMode) actions.unshift({ label: `These lines in ${MODE_INFO[nextMode].name}`, shortcut: "L", to: () => open(round, nextMode) });
+    if (next) actions.unshift({ label: next.label, to: () => open(next.round) });
     return (
       <Results
-        title={title}
+        title={`${movie.title}, ${roundName(movie, round)}`}
         mode={mode}
         kind="movie"
-        steps={movieSteps(movie, place)}
-        results={finished.results}
-        ms={finished.totalMs}
+        steps={movieSteps(movie, { from: round.from, to: round.from + results.length })}
+        results={results}
+        ms={totalMs}
         actions={actions}
       />
     );
@@ -126,17 +128,20 @@ function PartPractice({
 
   return (
     <MovieRunner
-      key={number}
-      title={title}
+      key={now.number}
       movie={movie}
-      place={place}
       mode={mode}
-      startResults={startResults}
-      startMs={startMs}
-      autoStart={autoStart || number > 1}
-      onRestart={again}
-      onAnswer={(answer) => saveLine(round, count, answer)}
-      onFinish={setFinished}
+      first={round}
+      autoStart={now.autoStart}
+      onStart={(started) => {
+        setNow({ ...now, round: started });
+        return saveStart({ movie, mode, round: started });
+      }}
+      onAnswer={(started, answer) => saveLine({ movie, mode, round: started }, answer)}
+      onFinish={(end) => {
+        if (end.results.length < end.round.to - end.round.from) saveEnd({ movie, mode, round: end.round }, end.results);
+        setFinished(end);
+      }}
     />
   );
 }

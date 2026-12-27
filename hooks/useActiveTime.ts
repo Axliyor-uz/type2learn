@@ -36,5 +36,10 @@ export function useActiveTime(startMs: number, running: boolean) {
   }, [running]);
 
   const read = useCallback(() => elapsed.current, []);
-  return { seconds, read };
+  /** For another round on the same screen. */
+  const reset = useCallback((ms: number) => {
+    elapsed.current = ms;
+    setSeconds(Math.floor(ms / 1000));
+  }, []);
+  return { seconds, read, reset };
 }

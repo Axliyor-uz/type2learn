@@ -6,6 +6,7 @@ import { useMovieProgress, useMovies } from "./movies";
 import { useProgress } from "./progress";
 import { useSettings } from "./settings";
 
+/** The movies come before their progress, because old progress can only be read with them. */
 const stores = [useProgress, useSettings, useExercises, useMovies, useMovieProgress];
 
 function loadAll() {

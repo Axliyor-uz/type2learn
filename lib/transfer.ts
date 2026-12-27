@@ -19,8 +19,8 @@ import {
   type Unfinished,
   type WritingEntry,
 } from "./progress";
-import type { LevelProgress, MovieProgress, OpenPart } from "./movie-progress";
-import type { Movie, Movies, VideoFile } from "./movies";
+import { addLines, type LevelProgress, type MovieProgress, type OpenRound } from "./movie-progress";
+import { partRound, partsOf, type Movie, type Movies, type Part, type Round, type VideoFile } from "./movies";
 import { INTERVALS, type ReviewCard } from "./review";
 import { mostPoints, POINTS, type ItemResult, type Outcome } from "./scoring";
 import { DEFAULT_SETTINGS, MOTION, RATE, REPEATS, type Settings } from "./settings";
@@ -43,7 +43,7 @@ const isText = (value: unknown): value is string => typeof value === "string" &&
 /** A number that can be a count, a time or a score. */
 const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0;
-const isPart = (value: unknown): value is number => isCount(value) && Number.isInteger(value);
+const isWhole = (value: unknown): value is number => isCount(value) && Number.isInteger(value);
 const isOneOf = <T,>(list: readonly T[], value: unknown): value is T =>
   (list as readonly unknown[]).includes(value);
 
@@ -205,28 +205,65 @@ export function cleanMovies(raw: unknown): Movie[] {
   return list(raw, cleanMovie).filter(({ id }) => !ids.has(id) && ids.add(id));
 }
 
-function cleanOpenPart(raw: unknown, part: string): OpenPart | null {
-  if (!isObject(raw) || !isPart(Number(part)) || !isCount(raw.ms) || !isCount(raw.at)) return null;
+function cleanPart(raw: unknown): Part | null {
+  if (!isObject(raw) || !isWhole(raw.from) || !isWhole(raw.to) || raw.to <= raw.from) return null;
+  return { from: raw.from, to: raw.to };
+}
+
+function cleanRound(raw: unknown): Round | null {
+  const lines = cleanPart(raw);
+  if (!isObject(raw) || !lines) return null;
+  const { start, stop, length, part } = raw;
+  if (!isCount(start) || !isCount(stop) || !isCount(length) || length === 0) return null;
+  return { ...lines, start, stop, length, part: isWhole(part) ? part : null };
+}
+
+function cleanOpen(raw: unknown, round: Round | null): OpenRound | null {
+  if (!isObject(raw) || !round || !isCount(raw.ms) || !isCount(raw.at)) return null;
   const results = list(raw.results, cleanResult);
   if (!Array.isArray(raw.results) || results.length !== raw.results.length) return null;
-  return { results, ms: raw.ms, at: raw.at };
+  return { ...round, results, ms: raw.ms, at: raw.at };
 }
 
-function cleanLevels(raw: unknown): MovieProgress[string] | null {
-  const levels = record<LevelProgress>(raw, (value, mode) =>
-    isOneOf(MOVIE_MODES, mode) && isObject(value)
-      ? { finished: list(value.finished, (part) => (isPart(part) ? part : null)), open: record(value.open, cleanOpenPart) }
-      : null,
-  );
-  return Object.keys(levels).length > 0 ? levels : null;
+/**
+ * The first version of the movies saved the numbers of finished parts, and every part that was
+ * left in the middle. Only the number of lines says which part is the last, longer one.
+ */
+function upgradeLevel(raw: Raw, movie: Movie): LevelProgress {
+  const parts = partsOf(movie.lines.length);
+  const finished = list(raw.finished, (part) => (isWhole(part) && part < parts.length ? parts[part] : null));
+  const open = Object.values(
+    record(raw.open, (value, part) => (parts[Number(part)] ? cleanOpen(value, partRound(movie, Number(part))) : null)),
+  ).filter(({ results }) => results.length > 0);
+  const started = open.map(({ from, results }) => ({ from, to: from + results.length }));
+  return {
+    lines: [...finished, ...started].reduce<Part[]>(addLines, []),
+    open: open.sort((a, b) => b.at - a.at)[0] ?? null,
+    ended: 0,
+  };
 }
 
-export function cleanMovieProgress(raw: unknown): MovieProgress {
-  return record(raw, cleanLevels);
+function cleanLevel(raw: unknown, movie: Movie | undefined): LevelProgress | null {
+  if (!isObject(raw)) return null;
+  if (!Array.isArray(raw.lines)) return movie ? upgradeLevel(raw, movie) : null;
+  return {
+    lines: list(raw.lines, cleanPart).reduce<Part[]>(addLines, []),
+    open: cleanOpen(raw.open, cleanRound(raw.open)),
+    ended: isWhole(raw.ended) ? raw.ended : 0,
+  };
 }
 
-/** 1 had no exercises, and 2 had no movies. */
-const BACKUP_VERSION = 3;
+/** Old progress needs its movie, so the movies come first. */
+export function cleanMovieProgress(raw: unknown, movies: Movies): MovieProgress {
+  return record(raw, (value, id) => {
+    const movie = movies.find((one) => one.id === id);
+    const levels = record(value, (level, mode) => (isOneOf(MOVIE_MODES, mode) ? cleanLevel(level, movie) : null));
+    return Object.keys(levels).length > 0 ? levels : null;
+  });
+}
+
+/** 1 had no exercises, 2 had no movies, and 3 had finished parts in place of finished lines. */
+const BACKUP_VERSION = 4;
 
 /** Everything that is saved in the browser. */
 export interface SavedData {
@@ -270,18 +307,18 @@ export function readBackup(text: string): { backup: Backup } | { problem: string
           : `This is not a ${APP_NAME} progress file.`,
     };
   }
-  if (!isOneOf([1, 2, BACKUP_VERSION], raw.version)) {
+  if (!isOneOf([1, 2, 3, BACKUP_VERSION], raw.version)) {
     return { problem: `This file comes from a newer version of ${APP_NAME}.` };
   }
-  const hasMovies = Array.isArray(raw.movies);
+  const movies = Array.isArray(raw.movies) ? cleanMovies(raw.movies) : null;
   return {
     backup: {
       exportedAt: isText(raw.exportedAt) ? raw.exportedAt : "",
       progress: cleanProgress(raw.progress),
       settings: cleanSettings(raw.version === 1 ? upgradeSettings(raw.settings) : raw.settings),
       exercises: raw.version === 1 ? null : cleanExercises(raw.exercises),
-      movies: hasMovies ? cleanMovies(raw.movies) : null,
-      movieProgress: hasMovies ? cleanMovieProgress(raw.movieProgress) : null,
+      movies,
+      movieProgress: movies && cleanMovieProgress(raw.movieProgress, movies),
     },
   };
 }

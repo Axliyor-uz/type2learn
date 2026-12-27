@@ -24,7 +24,7 @@ const TITLES: Record<RoundKind, string> = {
   lesson: "Lesson finished",
   review: "Review finished",
   mistakes: "Mistakes practised",
-  movie: "Part finished",
+  movie: "Round finished",
 };
 const REASONS: Record<Exclude<Outcome, "first-try">, string> = {
   retry: "Right after a mistake",

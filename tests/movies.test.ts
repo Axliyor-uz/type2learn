@@ -1,8 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { clearPart, levelStatus, openPart, recordLine, removeMovieProgress, type MovieProgress } from "@/lib/movie-progress";
 import {
-  addMovie, changeMovie, isSameFile, movieHref, movieSteps, newMovieId, partsOf, partStart, playUntil, removeMovie,
-  restoreMovie, shiftText, skipTo, timesOf, titleFrom, type Movie,
+  addLines, afterRound, endRound, levelStatus, nextRound, openRound, recordLine, removeMovieProgress, roundFor, startRound,
+  type LevelKey, type MovieProgress,
+} from "@/lib/movie-progress";
+import {
+  addMovie, changeMovie, finishedTimes, isSameFile, lastMinutes, linesBetween, movieEnd, movieHref, movieSteps, newMovieId,
+  partRound, partsOf, placeOf, playUntil, readTimes, removeMovie, restOf, restoreMovie, roundAfter, roundBetween, roundName,
+  shiftText, skipTo, timesOf, titleFrom, type Movie, type Round,
 } from "@/lib/movies";
 import { practiceReducer, startPractice } from "@/lib/practice";
 import { EMPTY_PROGRESS, recordAnswer, recordSession } from "@/lib/progress";
@@ -78,20 +82,14 @@ describe("parts", () => {
   });
 
   it("start where the last line before them ended", () => {
-    const [first, second] = partsOf(45);
-    expect(partStart(movie("m"), first)).toBe(0);
-    expect(partStart(movie("m"), second)).toBe(102_000);
-    expect(partStart({ ...movie("m"), shift: 300 }, first)).toBe(0);
-    expect(partStart({ ...movie("m"), shift: 300 }, second)).toBe(102_300);
-  });
-
-  it("have an address, and there the first part is 1", () => {
-    const url = new URL(movieHref("movie-1", 0, "level-2"), "http://localhost");
-    expect([url.pathname, ...url.searchParams]).toEqual(["/practice/movie", ["id", "movie-1"], ["part", "1"], ["mode", "level-2"]]);
+    expect(partRound(movie("m"), 0)).toEqual({ from: 0, to: 20, start: 0, stop: 102_000, length: 102_000, part: 0 });
+    expect(partRound(movie("m"), 1)).toEqual({ from: 20, to: 40, start: 102_000, stop: 202_000, length: 100_000, part: 1 });
+    expect(partRound({ ...movie("m"), shift: 300 }, 1)).toMatchObject({ start: 102_300, stop: 202_300 });
+    expect(partRound(movie("m"), 1, 30)).toMatchObject({ from: 30, to: 40, start: 152_000, stop: 202_000, part: 1 });
   });
 
   it("can be practised with the rules of the lessons", () => {
-    const steps = movieSteps(movie("m"), partsOf(45)[1]);
+    const steps = movieSteps(movie("m", 40), partsOf(40)[1]);
     expect(steps[0]).toEqual({
       id: "m/21", lessonId: "m", kind: "sentence", english: "This is line 21.", uzbek: "", accepted: [], items: [],
     });
@@ -132,43 +130,216 @@ describe("when the movie waits", () => {
   });
 });
 
-describe("the progress of a movie", () => {
+describe("a round between two times", () => {
   const m = movie("m");
-  const places = partsOf(45);
-  const after = (progress: MovieProgress, part: number, count: number, at = 1) =>
-    recordLine(progress, { movieId: "m", mode: "level-1", part, count: places[part].to - places[part].from, results: results("m", places[part].from, count), ms: 5, at });
+  const between = (start: number, stop: number, of = m) => linesBetween(of, { start: start * 1000, stop: stop * 1000 });
 
-  it("goes on from the line where a part was left", () => {
-    const progress = after({}, 1, 7);
-    expect(openPart(progress, m, "level-1", 1, places[1])?.results).toHaveLength(7);
-    expect(openPart(progress, m, "level-1", 0, places[0])).toBeNull();
-    expect(openPart(progress, m, "level-2", 1, places[1])).toBeNull();
-    expect(levelStatus(progress, m, "level-1")).toEqual({ parts: 3, finished: 0, next: 1, share: 7 / 45 });
+  it("takes the whole line when a time is inside it", () => {
+    expect(between(6, 16)).toEqual({ from: 0, to: 3 });
+    expect(between(5, 15)).toEqual({ from: 0, to: 2 });
+  });
+
+  it("starts with the next line in a silent place, and exactly at the end of a line", () => {
+    expect(between(8, 13)).toEqual({ from: 1, to: 2 });
+    expect(between(7, 13)).toEqual({ from: 1, to: 2 });
+    expect(between(6.999, 13)).toEqual({ from: 0, to: 2 });
+  });
+
+  it("is not there when nobody speaks", () => {
+    expect(between(7, 10)).toBeNull();
+    expect(between(0, 5)).toBeNull();
+    expect(between(228, 500)).toBeNull();
+  });
+
+  it("can go past the end of the movie", () => {
+    expect(between(200, 9999)).toEqual({ from: 39, to: 45 });
+    expect(movieEnd(m, null)).toBe(227_000);
+    expect(movieEnd(m, 300_000)).toBe(300_000);
+  });
+
+  it("uses the times with the correction, and never loses the first lines", () => {
+    expect(between(6, 16, { ...m, shift: 2000 })).toEqual({ from: 0, to: 2 });
+    expect(between(0, 8, { ...m, shift: -8000 })).toEqual({ from: 0, to: 3 });
+  });
+
+  it("plays from the start of a line, or from a silent place", () => {
+    const place = (start: number) => placeOf(m, roundBetween(m, { start, stop: 60_000, length: 1 })!);
+    expect([6000, 5000, 8000, 7000, 0].map(place)).toEqual([5000, 5000, 8000, 7000, 0]);
+    const round = roundBetween(m, { start: 6000, stop: 60_000, length: 1 })!;
+    expect(placeOf(m, round, 2)).toBe(12_000);
+    // The correction is different now. The movie must not start inside the line before.
+    expect(placeOf({ ...m, shift: 1500 }, roundBetween(m, { start: 8000, stop: 60_000, length: 1 })!)).toBe(8500);
+    expect(placeOf({ ...m, shift: -3000 }, roundBetween(m, { start: 8000, stop: 60_000, length: 1 })!)).toBe(7000);
+  });
+
+  it("is a part when it has the times of a part, or of the end of a part", () => {
+    const again = (round: Round) => roundBetween(m, { start: round.start, stop: round.stop, length: round.length });
+    for (const round of [partRound(m, 0), partRound(m, 1), partRound(m, 1, 33)]) expect(again(round)).toEqual(round);
+    expect(roundBetween(m, { start: 1, stop: 102_000, length: 5 })).toMatchObject({ from: 0, to: 20, part: null, length: 5 });
+    expect(roundName(m, partRound(m, 1, 33))).toBe("part 2 of 3");
+    expect(roundName(m, { part: null, start: 2_403_400, stop: 3_723_000 })).toBe("0:40:03 to 1:02:03");
+  });
+
+  it("can be the last 20 minutes", () => {
+    expect(lastMinutes(m, 300_000)).toEqual({ start: 0, stop: 300_000 });
+    expect(lastMinutes(movie("long", 1000), 5_100_000)).toEqual({ start: 5_002_000 - 1_200_000, stop: 5_100_000 });
+  });
+
+  it("goes on with the same length, and no line comes two times or never", () => {
+    const first = roundBetween(m, { start: 10_000, stop: 21_000, length: 11_000 })!;
+    expect(first).toMatchObject({ from: 1, to: 4 });
+    const second = roundAfter(m, first, 300_000)!;
+    // Line 4 ends at 22 seconds, after the stop time.
+    expect(second).toMatchObject({ from: 4, to: 6, start: 22_000, stop: 32_000, length: 11_000 });
+    expect(roundAfter(m, second, 300_000)).toMatchObject({ from: 6, to: 8, start: 32_000, stop: 43_000, length: 11_000 });
+    expect(roundAfter(m, roundBetween(m, { start: 200_000, stop: 226_000, length: 26_000 })!, 300_000)).toBeNull();
+    expect(roundAfter(m, roundBetween(m, { start: 100_000, stop: 220_000, length: 120_000 })!, 230_000)).toMatchObject({ to: 45, stop: 230_000 });
+  });
+
+  it("goes on after a silence that is longer than its length", () => {
+    const quiet = { ...m, lines: [m.lines[0], { start: 65_000, end: 66_000, text: "Hello again." }] };
+    const first = roundBetween(quiet, { start: 5000, stop: 15_000, length: 10_000 })!;
+    expect(roundAfter(quiet, first, 100_000)).toMatchObject({ from: 1, to: 2, start: 7000, stop: 75_000 });
+  });
+
+  it("knows the lines that are left", () => {
+    const own = roundBetween(m, { start: 10_000, stop: 31_000, length: 21_000 })!;
+    expect(restOf(m, own, 2)).toEqual({ ...own, from: 3, start: 17_000 });
+    expect(restOf(m, partRound(m, 1), 3)).toEqual(partRound(m, 1, 23));
+  });
+
+  it("has an address with its times, also with decimals", () => {
+    const read = (href: string) => readTimes(new URL(href, "http://localhost").searchParams);
+    const round = { start: 2_403_400, stop: 2_700_000, length: 300_000 };
+    const href = movieHref("movie-1", "level-2", round);
+    expect(href).toBe("/practice/movie?id=movie-1&mode=level-2&from=2403.4&to=2700&length=300");
+    expect(read(href)).toEqual(round);
+    expect(movieHref("x", "level-1", { start: 0, stop: 5001, length: 5001 })).toBe("/practice/movie?id=x&mode=level-1&from=0&to=5.001");
+    for (const wrong of ["from=5", "from=a&to=9", "from=9&to=9", "from=-1&to=9", "from=&to=9", "part=2"]) expect(read(`/?${wrong}`)).toBeNull();
+  });
+});
+
+describe("the progress of a movie", () => {
+  const m = movie("m", 60);
+  const key: LevelKey = { movieId: "m", mode: "level-1" };
+  const own = roundBetween(m, { start: 111_000, stop: 130_000, length: 19_000 })!;
+  const type = (progress: MovieProgress, round: Round, count: number, at = 1) =>
+    recordLine(progress, key, round, { results: results("m", round.from, count), ms: 5, at });
+  const at = (progress: MovieProgress, address: string) => roundFor(progress, m, "level-1", new URLSearchParams(address));
+
+  it("saves finished lines as pieces", () => {
+    let pieces = addLines([], { from: 5, to: 6 });
+    pieces = addLines(pieces, { from: 9, to: 12 });
+    expect(pieces).toEqual([{ from: 5, to: 6 }, { from: 9, to: 12 }]);
+    expect(addLines(pieces, { from: 6, to: 9 })).toEqual([{ from: 5, to: 12 }]);
+    expect(addLines(pieces, { from: 0, to: 2 })).toEqual([{ from: 0, to: 2 }, ...pieces]);
+    expect(addLines(pieces, { from: 10, to: 11 })).toEqual(pieces);
+    expect(finishedTimes(m, pieces)).toEqual([{ start: 30_000, end: 32_000 }, { start: 50_000, end: 62_000 }]);
+  });
+
+  it("goes on with the open round", () => {
+    const progress = type(startRound({}, key, own, 1), own, 2);
+    expect(nextRound(progress, m, "level-1")).toMatchObject({ from: 21, to: 25, part: null, results: [{}, {}] });
+    expect(nextRound(progress, m, "level-2")).toEqual(partRound(m, 0));
+    expect(levelStatus(progress, m, "level-1")).toEqual({ done: 2, share: 2 / 60 });
+  });
+
+  it("uses the numbers of the lines, also with another correction", () => {
+    const moved = { ...m, shift: 40_000 };
+    const progress = type({}, own, 2);
+    const round = roundFor(progress, moved, "level-1", new URLSearchParams("from=111&to=130"));
+    expect(round).toMatchObject({ from: 21, to: 25, results: [{}, {}] });
+    expect(roundFor({}, moved, "level-1", new URLSearchParams("from=111&to=130"))).toMatchObject({ from: 13, to: 17 });
+  });
+
+  it("opens a new round for other times, and the open round stays until the start", () => {
+    const progress = type({}, own, 2);
+    expect(at(progress, "from=0&to=102")).toEqual(partRound(m, 0));
+    expect(at(progress, "part=2")).toEqual(partRound(m, 1));
+    expect(at(progress, "part=99")).toEqual(partRound(m, 2));
+    for (const wrong of ["", "from=9&to=5", "from=x&to=5", "from=1&to=2", "part=x", "part=0"]) expect(at({}, wrong)).toEqual(partRound(m, 0));
+    expect(openRound(progress, m, "level-1")).toMatchObject({ from: 21 });
+    const next = startRound(progress, key, partRound(m, 0), 2);
+    expect(openRound(next, m, "level-1")).toMatchObject({ from: 0, results: [] });
+    expect(next.m["level-1"]!.lines).toEqual([{ from: 21, to: 23 }]);
   });
 
   it("does not use the results of other lines", () => {
-    const progress = recordLine({}, { movieId: "m", mode: "level-1", part: 1, count: 20, results: results("m", 0, 3), ms: 5, at: 1 });
-    expect(openPart(progress, m, "level-1", 1, places[1])).toBeNull();
+    const wrong = recordLine({}, key, partRound(m, 1), { results: results("m", 0, 3), ms: 5, at: 1 });
+    expect(openRound(wrong, m, "level-1")).toBeNull();
+    expect(openRound(type({}, partRound(m, 2), 3), movie("m", 50), "level-1")).toBeNull();
   });
 
-  it("finishes a part with its last line", () => {
-    let progress = after(after({}, 0, 19), 0, 20);
-    expect(progress.m["level-1"]).toEqual({ finished: [0], open: {} });
-    expect(levelStatus(progress, m, "level-1")).toEqual({ parts: 3, finished: 1, next: 1, share: 20 / 45 });
-    progress = after(after(progress, 2, 5), 1, 20);
-    expect(levelStatus(progress, m, "level-1")).toEqual({ parts: 3, finished: 3, next: 0, share: 1 });
-    expect(levelStatus(progress, m, "level-3")).toEqual({ parts: 3, finished: 0, next: 0, share: 0 });
+  it("starts after the place where the last round ended, and then looks from the beginning", () => {
+    // Lines 22 to 25 are finished, so line 26 comes next, and it goes to the end of part 2.
+    let progress = type({}, own, 4);
+    expect(progress.m["level-1"]).toEqual({ lines: [{ from: 21, to: 25 }], open: null, ended: 25 });
+    expect(nextRound(progress, m, "level-1")).toEqual(partRound(m, 1, 25));
+    progress = type(type(progress, partRound(m, 1, 25), 15), partRound(m, 2), 20);
+    expect(nextRound(progress, m, "level-1")).toEqual(partRound(m, 0));
+    progress = type(progress, partRound(m, 0), 20);
+    expect(nextRound(progress, m, "level-1")).toEqual(partRound(m, 1, 20));
+    // Everything is finished.
+    progress = type(progress, partRound(m, 1), 20);
+    expect(progress.m["level-1"]!.lines).toEqual([{ from: 0, to: 60 }]);
+    expect(levelStatus(progress, m, "level-1").share).toBe(1);
+    expect(nextRound(progress, m, "level-1")).toEqual(partRound(m, 0));
   });
 
-  it("goes back to the part that was open last", () => {
-    expect(levelStatus(after(after({}, 2, 1, 20), 1, 1, 10), m, "level-1").next).toBe(2);
+  it("ends a round early, and goes on with the lines that are left", () => {
+    const round = partRound(m, 1);
+    const progress = endRound(type({}, round, 8), key, round, 8);
+    expect(progress.m["level-1"]).toEqual({ lines: [{ from: 20, to: 28 }], open: null, ended: 28 });
+    expect(afterRound(progress, m, "level-1", round, { done: 8, end: 400_000 })).toEqual({ label: "Go on", round: partRound(m, 1, 28) });
+    const rest = type(progress, partRound(m, 1, 28), 12);
+    expect(afterRound(rest, m, "level-1", partRound(m, 1, 28), { done: 12, end: 400_000 })).toEqual({ label: "Next part", round: partRound(m, 2) });
+    const left = endRound({}, key, own, 1);
+    expect(afterRound(left, m, "level-1", own, { done: 1, end: 400_000 })).toEqual({ label: "Go on", round: restOf(m, own, 1) });
   });
 
-  it("can start a part again, and forget a movie", () => {
-    const progress = after(after({}, 0, 20), 0, 3);
-    expect(clearPart(progress, { movieId: "m", mode: "level-1", part: 0 }).m["level-1"]).toEqual({ finished: [0], open: {} });
+  it("offers the next part only when the part is complete", () => {
+    const end = partRound(m, 1, 30);
+    expect(afterRound(type({}, end, 10), m, "level-1", end, { done: 10, end: 400_000 })).toEqual({ label: "Go on", round: partRound(m, 2) });
+    const last = partRound(m, 2);
+    expect(afterRound(type({}, last, 20), m, "level-1", last, { done: 20, end: 400_000 })).toBeNull();
+    expect(afterRound(type({}, own, 4), m, "level-1", own, { done: 4, end: 400_000 })).toMatchObject({ label: "Go on", round: { from: 25, start: 127_000, stop: 149_000 } });
+  });
+
+  it("keeps finished lines when they are done again, and can forget a movie", () => {
+    const round = partRound(m, 0);
+    const progress = type(startRound(type({}, round, 20), key, round, 2), round, 3);
+    expect(progress.m["level-1"]!.lines).toEqual([{ from: 0, to: 20 }]);
     expect(removeMovieProgress(progress, "m")).toEqual({});
-    expect(progress.m["level-1"]?.open[0].results).toHaveLength(3);
+  });
+});
+
+describe("progress from the first version, with finished parts", () => {
+  const m = movie("m", 64);
+  const old = { m: { "level-1": { finished: [0, 2], open: { 1: { results: results("m", 20, 7), ms: 5, at: 9 } } } } };
+
+  it("becomes finished lines, and the open part stays open", () => {
+    expect(cleanMovieProgress(old, [m])).toEqual({
+      m: {
+        "level-1": {
+          // The last part has 24 lines.
+          lines: [{ from: 0, to: 27 }, { from: 40, to: 64 }],
+          open: { ...partRound(m, 1), results: results("m", 20, 7), ms: 5, at: 9 },
+          ended: 0,
+        },
+      },
+    });
+    expect(nextRound(cleanMovieProgress(old, [m]), m, "level-1")).toMatchObject({ from: 20, results: { length: 7 } });
+  });
+
+  it("goes on with the newest open part, and keeps the lines of the others", () => {
+    const open = { 0: { results: results("m", 0, 3), ms: 1, at: 5 }, 1: { results: results("m", 20, 2), ms: 1, at: 7 }, 9: { results: [], ms: 1, at: 99 } };
+    const level = cleanMovieProgress({ m: { "level-2": { finished: ["x", 77], open } } }, [m]).m["level-2"]!;
+    expect(level.open).toMatchObject({ from: 20, results: { length: 2 } });
+    expect(level.lines).toEqual([{ from: 0, to: 3 }, { from: 20, to: 22 }]);
+  });
+
+  it("is left out when its movie is not there", () => {
+    expect(cleanMovieProgress(old, [])).toEqual({});
   });
 });
 
@@ -200,14 +371,19 @@ describe("damaged movies", () => {
   });
 
   it("have clean progress too", () => {
-    const good = recordLine({}, { movieId: "a", mode: "level-1", part: 0, count: 6, results: results("a", 0, 2), ms: 5, at: 1 });
+    const key: LevelKey = { movieId: "a", mode: "level-1" };
+    const good = recordLine({}, key, partRound(a, 0), { results: results("a", 0, 2), ms: 5, at: 1 });
     const damaged = JSON.parse(JSON.stringify(good));
-    damaged.a["level-1"].finished.push("x", -1, 3);
-    damaged.a["level-1"].open[1] = { results: [{ itemId: "x" }], ms: 1, at: 1 };
+    expect(cleanMovieProgress(damaged, [a])).toEqual(good);
+    damaged.a["level-1"].lines.push("x", { from: 5, to: 4 }, { from: 1, to: 3 }, { from: 0.5, to: 7 });
+    damaged.a["level-1"].ended = "x";
+    damaged.a["level-2"] = { lines: [], open: { ...damaged.a["level-1"].open, results: [{ itemId: "x" }] }, ended: 4 };
     damaged.a.translate = damaged.a["level-1"];
     damaged.b = 5;
-    expect(cleanMovieProgress(damaged)).toEqual({ a: { "level-1": { ...good.a["level-1"], finished: [3] } } });
-    expect(cleanMovieProgress(null)).toEqual({});
+    expect(cleanMovieProgress(damaged, [a])).toEqual({
+      a: { "level-1": { ...good.a["level-1"], lines: [{ from: 0, to: 3 }] }, "level-2": { lines: [], open: null, ended: 4 } },
+    });
+    expect(cleanMovieProgress(null, [a])).toEqual({});
   });
 });
 
@@ -234,10 +410,15 @@ describe("saving", () => {
     vi.restoreAllMocks();
   });
 
+  const saveLine = (count: number) =>
+    saveMovieProgress((now) =>
+      recordLine(now, { movieId: "a", mode: "level-1" }, partRound(a, 0), { results: results("a", 0, count), ms: 5, at: 1 }),
+    );
+
   it("writes the movies and their progress to two different places", async () => {
     expect(saveMovies((now) => addMovie(now, a))).toBe(true);
     const movies = data.get("quillcrest:movies");
-    expect(saveMovieProgress((now) => recordLine(now, { movieId: "a", mode: "level-1", part: 0, count: 6, results: results("a", 0, 1), ms: 5, at: 1 }))).toBe(true);
+    expect(saveLine(1)).toBe(true);
     expect(data.get("quillcrest:movies")).toBe(movies);
     const before = [useMovies.getState(), useMovieProgress.getState()];
     await Promise.all([useMovies.persist.rehydrate(), useMovieProgress.persist.rehydrate()]);
@@ -250,7 +431,22 @@ describe("saving", () => {
     expect(saveMovies((now) => addMovie(now, b))).toBe(false);
     expect(useMovies.getState().movies).toEqual([a]);
     room = 0;
-    expect(saveMovieProgress((now) => recordLine(now, { movieId: "a", mode: "level-1", part: 0, count: 6, results: [], ms: 5, at: 1 }))).toBe(false);
+    expect(saveLine(1)).toBe(false);
     expect(useMovieProgress.getState().progress).toEqual({});
+    // The next line saves the lost one too.
+    room = 100_000;
+    expect(saveLine(2)).toBe(true);
+    expect(useMovieProgress.getState().progress.a["level-1"]!.lines).toEqual([{ from: 0, to: 2 }]);
+  });
+
+  it("changes old progress when the page opens, and writes it", async () => {
+    const old = { a: { "level-1": { finished: [], open: { 0: { results: results("a", 0, 2), ms: 5, at: 1 } } } } };
+    data.set("quillcrest:movies", JSON.stringify({ state: { movies: [a] }, version: 1 }));
+    data.set("quillcrest:movie-progress", JSON.stringify({ state: { progress: old }, version: 1 }));
+    await useMovies.persist.rehydrate();
+    await useMovieProgress.persist.rehydrate();
+    const now = { a: { "level-1": { lines: [{ from: 0, to: 2 }], open: { ...partRound(a, 0), results: results("a", 0, 2), ms: 5, at: 1 }, ended: 0 } } };
+    expect(useMovieProgress.getState().progress).toEqual(now);
+    expect(JSON.parse(data.get("quillcrest:movie-progress")!)).toEqual({ state: { progress: now }, version: 2 });
   });
 });

@@ -101,6 +101,21 @@ line. When it is right, the movie goes on by itself to the end of the next line.
 A long movie has parts of 20 lines, and every part has its own results page. Every line is saved. After a
 reload, open the movie file again, because the browser forgets it. Then you go on from the same line.
 
+### Choose the times
+
+Before you start, you can press **Choose the times** and practise only a piece of the movie, for example from
+0:35:00 to 0:40:00. Write the times, or move the two handles on the bar (with the keyboard: Left and Right, 10
+seconds). There are also buttons for **To the end** and **Last 20 minutes**. The bar shows the lines that you
+finished in this level.
+
+- A line that is playing at the start or the stop time is always played whole.
+- After your own times, **Go on** opens the next piece of the same length.
+- To stop earlier, press Esc and then **Finish here**. **Go on** continues with the lines that are left.
+- Each level has one open round. When you start another one, the open round ends, and its finished lines stay.
+- The button of a level goes on with the open round. Without one, it starts at the next line that is not finished.
+
+### Levels and keys
+
 | Level   | You see                       |
 | ------- | ----------------------------- |
 | Level 1 | The line                      |
@@ -418,7 +433,8 @@ npx @astryxdesign/cli@0.7.35 theme build theme/source.ts --out theme/quillcrest.
 ```
 
 The lines of a movie use the same rules as a lesson. `lib/subtitles.ts` reads the subtitles, `lib/movies.ts`
-makes the parts and says where the movie waits, and `hooks/useMoviePlayer.ts` stops it there.
+chooses the lines of a round and says where the movie waits, `lib/movie-progress.ts` knows the finished lines, and
+`hooks/useMoviePlayer.ts` stops the movie.
 
 The lesson format is in `lib/lesson-file.ts`. The file `data/lesson.schema.json` is made from it, so do not edit
 it by hand. After a change of the format, run `npx vitest run -u` to make it again.
