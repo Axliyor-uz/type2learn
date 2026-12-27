@@ -71,6 +71,8 @@ export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, o
   const field = useRef<HTMLTextAreaElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const afterTap = useRef(0);
+  /** Most keyboards of Android keep the last word open, to correct it later. */
+  const openWord = useRef(false);
   const [focused, setFocused] = useState(false);
   const [chosen, setChosen] = useState({ step, start: 0, end: 0 });
   const [seenMistakes, setSeenMistakes] = useState(mistakes);
@@ -95,7 +97,11 @@ export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, o
 
   // When React changes the text, the browser puts the cursor at the end.
   useLayoutEffect(() => {
-    if (chosen.step === step) select(field.current!, chosen);
+    if (chosen.step !== step || isSelected(field.current!, chosen)) return;
+    // Else the next letters would go to the open word, and not to the chosen one.
+    if (openWord.current) closeWord(field.current!);
+    openWord.current = false;
+    select(field.current!, chosen);
   }, [chosen, step]);
 
   const currentWord = cursor?.word ?? 0;
@@ -211,6 +217,12 @@ export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, o
         value={value}
         onChange={onChange}
         onClick={onTap}
+        onCompositionStart={() => {
+          openWord.current = true;
+        }}
+        onCompositionEnd={() => {
+          openWord.current = false;
+        }}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onKeyDown={(event) => {
@@ -244,8 +256,18 @@ export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, o
   );
 }
 
-function select(field: HTMLTextAreaElement, { start, end }: Range) {
-  if (field.selectionStart !== start || field.selectionEnd !== end) field.setSelectionRange(start, end);
+const isSelected = (field: HTMLTextAreaElement, { start, end }: Range) =>
+  field.selectionStart === start && field.selectionEnd === end;
+
+function select(field: HTMLTextAreaElement, range: Range) {
+  if (!isSelected(field, range)) field.setSelectionRange(range.start, range.end);
+}
+
+/** A page cannot say "this word is ready" to a keyboard. But a new text ends it, also when it is the same one. */
+function closeWord(field: HTMLTextAreaElement) {
+  const { value } = field;
+  field.value = "";
+  field.value = value;
 }
 
 /** A very long line does not fit on a small screen, so it scrolls to the word with the cursor. */
