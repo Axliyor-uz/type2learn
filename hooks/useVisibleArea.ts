@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useTouch } from "./useTouch";
 
 export interface VisibleArea {
   width: number;
@@ -61,11 +62,50 @@ function subscribe(tell: () => void) {
   };
 }
 
+const current = () => (area ??= areaOf(window.innerWidth, window.innerHeight));
+
 /**
  * Follows the part of the screen that is really visible, and writes it to --visible-top and
  * --visible-height. On Android the keyboard makes the page lower, but on an iPhone it only
  * covers the page, and the browser can push the page up. visualViewport knows both.
  */
 export function useVisibleArea(): VisibleArea {
-  return useSyncExternalStore(subscribe, () => (area ??= areaOf(window.innerWidth, window.innerHeight)));
+  return useSyncExternalStore(subscribe, current);
+}
+
+/** Longer than a tap. A button that moves away under the finger loses the tap. */
+const AFTER_TAP_MS = 300;
+
+function subscribeTyping(tell: () => void) {
+  const stop = subscribe(tell);
+  let timer = 0;
+  const later = () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(tell, AFTER_TAP_MS);
+  };
+  document.addEventListener("focusin", later);
+  document.addEventListener("focusout", later);
+  return () => {
+    stop();
+    window.clearTimeout(timer);
+    document.removeEventListener("focusin", later);
+    document.removeEventListener("focusout", later);
+  };
+}
+
+const inTextField = () =>
+  document.activeElement?.matches("textarea, input:not([type=file], [type=radio], [type=checkbox])") ?? false;
+const nothing = () => () => {};
+
+/**
+ * Does someone write with the keyboard of the phone? Never on a computer, where a low window is
+ * only a low window. With two apps on one screen every page is low, so the text field counts too.
+ */
+export function useTyping(): boolean {
+  const touch = useTouch();
+  return useSyncExternalStore(
+    touch ? subscribeTyping : nothing,
+    () => touch && current().keyboard && inTextField(),
+    () => false,
+  );
 }

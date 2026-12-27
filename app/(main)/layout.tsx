@@ -11,7 +11,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         Skip to the page
       </a>
       <Nav />
-      <main id="content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12">
+      <main id="content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 max-sm:pb-[calc(var(--bottom-bar)+1.5rem)] sm:px-8 lg:px-12 lg:pt-12">
         {children}
       </main>
     </div>

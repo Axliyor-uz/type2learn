@@ -2,12 +2,18 @@
 
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
+import { ClickableCard } from "@astryxdesign/core/ClickableCard";
+import { Icon } from "@astryxdesign/core/Icon";
+import { useState } from "react";
 import { ButtonLink } from "@/components/Button";
 import { useLessons } from "@/components/LessonsProvider";
 import { ModeLink } from "@/components/ModeLink";
+import { usePhone } from "@/hooks/useTouch";
 import { APP_NAME } from "@/lib/app";
+import { cx } from "@/lib/cx";
 import { firstWords, practiceHref } from "@/lib/lessons";
-import { finishedModes, openRound, type Progress } from "@/lib/progress";
+import { MODE_INFO } from "@/lib/modes";
+import { finishedModes, openRound, suggestNext, type Progress } from "@/lib/progress";
 import { MODES, type Lesson, type Mode } from "@/lib/types";
 import { useSavedDataReady } from "@/store/hydration";
 import { useProgress } from "@/store/progress";
@@ -16,9 +22,11 @@ export function LessonsView() {
   const ready = useSavedDataReady();
   const lessons = useLessons();
   const progress = useProgress();
+  const phone = usePhone();
   if (!ready) return <div aria-busy className="min-h-96" />;
 
   const own = lessons.filter((lesson) => lesson.imported);
+  const next = suggestNext(progress, lessons).lesson;
   const groups = [
     { title: "Your exercises", lessons: own },
     { title: `Lessons from ${APP_NAME}`, lessons: lessons.filter((lesson) => !lesson.imported) },
@@ -29,10 +37,14 @@ export function LessonsView() {
         <section key={group.title}>
           {/* One group needs no title on the screen. */}
           <h2 className={own.length > 0 ? "mb-4 text-xl font-semibold" : "sr-only"}>{group.title}</h2>
-          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul className={phone ? "grid items-start gap-3 sm:grid-cols-2" : "grid gap-5 md:grid-cols-2 xl:grid-cols-3"}>
             {group.lessons.map((lesson) => (
               <li key={lesson.id}>
-                <LessonCard lesson={lesson} progress={progress} />
+                {phone ? (
+                  <ShortLessonCard lesson={lesson} progress={progress} isNext={lesson === next} />
+                ) : (
+                  <LessonCard lesson={lesson} progress={progress} />
+                )}
               </li>
             ))}
           </ul>
@@ -46,6 +58,50 @@ export function LessonsView() {
         <ButtonLink href="/import">Import exercise</ButtonLink>
       </section>
     </div>
+  );
+}
+
+/** A lesson on a phone: where it is, and the way to go on. A tap on the card opens every mode. */
+function ShortLessonCard({ lesson, progress, isNext }: { lesson: Lesson; progress: Progress; isNext: boolean }) {
+  const [open, setOpen] = useState(false);
+  const finished = finishedModes(progress, lesson.id);
+  const { mode, done, reason } = suggestNext(progress, [lesson]);
+  const goOn = reason === "all-done" ? "Again" : finished.length > 0 || done > 0 ? "Go on" : "Start";
+  return (
+    <ClickableCard label={`${lesson.title}, every mode`} aria-expanded={open} onClick={() => setOpen(!open)} padding={4}>
+      <div className="flex items-center gap-3">
+        <h3 className="min-w-0 flex-1 text-balance break-words text-lg font-semibold leading-snug">{lesson.title}</h3>
+        <Badge label={lesson.level} variant="orange" />
+        <Icon icon="chevronDown" size="sm" className={cx("text-paper-soft transition-transform", open && "rotate-180")} />
+      </div>
+      <div className="mt-2.5 flex items-center justify-between gap-4">
+        <div className="min-w-0 max-w-32 flex-1">
+          <div aria-hidden className="flex gap-1">
+            {MODES.map((each) => (
+              <span
+                key={each}
+                className={cx(
+                  "h-[3px] flex-1 rounded-full",
+                  finished.includes(each) ? "bg-crest" : openRound(progress, lesson, each) ? "bg-paper-soft" : "bg-ink-high",
+                )}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-paper-soft">
+            {finished.length} of {MODES.length} modes
+          </p>
+        </div>
+        <ButtonLink href={practiceHref(lesson, mode)} kind={isNext ? "main" : "normal"} label={`${goOn}: ${MODE_INFO[mode].name}, ${lesson.title}`}>
+          {`${goOn}: ${MODE_INFO[mode].name}`}
+        </ButtonLink>
+      </div>
+      {open && (
+        <div className="mt-4 animate-open border-t border-line pt-3">
+          <p className="text-pretty break-words font-lesson leading-snug text-paper-soft">{firstWords(lesson.items)}</p>
+          <Modes lesson={lesson} progress={progress} />
+        </div>
+      )}
+    </ClickableCard>
   );
 }
 
@@ -65,14 +121,20 @@ function LessonCard({ lesson, progress }: { lesson: Lesson; progress: Progress }
           </span>
         )}
       </p>
-      <ul className="-mx-2 mt-auto pointer-coarse:space-y-2">
-        {MODES.map((mode) => (
-          <li key={mode}>
-            <LessonModeLink lesson={lesson} mode={mode} progress={progress} />
-          </li>
-        ))}
-      </ul>
+      <Modes lesson={lesson} progress={progress} />
     </Card>
+  );
+}
+
+function Modes({ lesson, progress }: { lesson: Lesson; progress: Progress }) {
+  return (
+    <ul className="-mx-2 mt-auto pointer-coarse:space-y-2">
+      {MODES.map((mode) => (
+        <li key={mode}>
+          <LessonModeLink lesson={lesson} mode={mode} progress={progress} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

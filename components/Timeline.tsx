@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { movieClock } from "@/lib/format";
+import { ownSwipes } from "@/lib/swipes";
 
 export interface TimelineHandle {
   /** For screen readers, for example "Start at". */
@@ -56,6 +57,8 @@ export function Timeline({ length, finished, handles, keepCursor = false, active
   /** With onMove, the page moves the handle itself, and it can say no. */
   const placeOf = (handle: number) =>
     drag?.handle === handle && !handles[handle].onMove ? drag.ms : handles[handle].at;
+
+  useEffect(() => ownSwipes(bar.current!, "all"), []);
 
   function timeAt(x: number): number {
     const { left, width } = bar.current!.getBoundingClientRect();

@@ -5,6 +5,7 @@ import { useTouch } from "@/hooks/useTouch";
 import { daysBetween } from "@/lib/day";
 import { longDay, shortDay } from "@/lib/format";
 import { dayTicks } from "@/lib/stats";
+import { ownSwipes } from "@/lib/swipes";
 import type { DayKey } from "@/lib/types";
 
 export interface LineChartProps {
@@ -27,20 +28,25 @@ const FLOOR = HEIGHT - EDGE.bottom;
 /** Every day gets a dot only when no two dots are closer than this. */
 const ROOM_FOR_DOTS = 18;
 
-function useWidth() {
+/** The width of the chart. A finger that goes sideways reads the days. */
+function useChartBox() {
   const [width, setWidth] = useState(0);
   const ref = useCallback((node: HTMLElement | null) => {
     if (!node) return;
     const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     observer.observe(node);
-    return () => observer.disconnect();
+    const endSwipes = ownSwipes(node, "sideways");
+    return () => {
+      observer.disconnect();
+      endSwipes();
+    };
   }, []);
   return [ref, width] as const;
 }
 
 /** One value for each day. Read it with the mouse or with the arrow keys. */
 export function LineChart({ label, points, from, to, ticks, format, color }: LineChartProps) {
-  const [box, width] = useWidth();
+  const [box, width] = useChartBox();
   const [active, setActive] = useState<number | null>(null);
   const touch = useTouch();
 

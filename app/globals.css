@@ -69,6 +69,14 @@
   html {
     color-scheme: dark;
     scrollbar-color: var(--color-line) transparent;
+    /* The height of the bar with the pages, when it is there. What stays at the bottom sits above it. */
+    --bottom-bar: 0px;
+  }
+  @media (width < 40rem) {
+    html:has([data-tab-bar]:not([hidden])) {
+      --bottom-bar: calc(3.75rem + 1px + env(safe-area-inset-bottom));
+      scroll-padding-bottom: calc(var(--bottom-bar) + 1rem);
+    }
   }
   /* The practice screen has a bar at the bottom. The word with the cursor must stay above it. */
   @media (width >= 40rem) {
