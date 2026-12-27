@@ -1,0 +1,225 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "a-an-the",
+  "title": "a, an, the",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "One of many, or this one?",
+    "picture": "one-of-many",
+    "examples": [
+      {
+        "english": "I want **an** apple.",
+        "uzbek": "Men (bitta) olma xohlayman."
+      },
+      {
+        "english": "**The** red apple is for you.",
+        "uzbek": "Qizil olma sizga."
+      },
+      {
+        "english": "We have **a** dog. **The** dog is small.",
+        "uzbek": "Bizda it bor. It kichkina."
+      },
+      {
+        "english": "I like **dogs**.",
+        "uzbek": "Men itlarni yaxshi koʻraman."
+      }
+    ],
+    "table": [
+      ["one of many", "**a** dog", "**an** apple"],
+      ["this one", "**the** dog", "**the** apple"],
+      ["all of them", "**dogs**", "**apples**"]
+    ],
+    "choose": [
+      {
+        "sentence": "My father is ___ driver.",
+        "options": ["a", "an", "the"],
+        "right": "a"
+      },
+      {
+        "sentence": "It is ___ old house.",
+        "options": ["a", "an"],
+        "right": "an"
+      },
+      {
+        "sentence": "There is a cat in our garden. ___ cat is black.",
+        "options": ["A", "The"],
+        "right": "The"
+      },
+      {
+        "sentence": "___ moon is very big tonight.",
+        "options": ["A", "The"],
+        "right": "The"
+      },
+      {
+        "sentence": "___ need a lot of sleep.",
+        "options": ["Babies", "The babies"],
+        "right": "Babies"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "an apple",
+      "partOfSpeech": "a or an + noun",
+      "ipa": "/ən ˈæpl/",
+      "uzbek": "bitta olma",
+      "sentence": "I eat an apple every morning.",
+      "sentenceUzbek": "Har kuni ertalab bitta olma yeyman.",
+      "formInSentence": "an apple",
+      "note": "Say “an” before a vowel sound: an apple, an egg. Not “a apple”.",
+      "acceptedSentences": [
+        "Every morning I eat an apple.",
+        "I eat an apple each morning.",
+        "I have an apple every morning."
+      ]
+    },
+    {
+      "word": "a phone",
+      "partOfSpeech": "a or an + noun",
+      "ipa": "/ə ˈfəʊn/",
+      "uzbek": "(bitta) telefon",
+      "sentence": "I need a new phone because this one is slow.",
+      "sentenceUzbek": "Menga yangi telefon kerak, chunki bunisi sekin ishlaydi.",
+      "formInSentence": "a new phone",
+      "note": "Uzbek says only “yangi telefon”. English needs “a” for one of many: a new phone.",
+      "acceptedSentences": [
+        "I need a new phone because this phone is slow.",
+        "This one is slow, so I need a new phone.",
+        "I need a new phone because this one works slowly."
+      ]
+    },
+    {
+      "word": "an engineer",
+      "partOfSpeech": "a or an + noun",
+      "ipa": "/ən ˌendʒɪˈnɪə/",
+      "uzbek": "muhandis (kasb)",
+      "sentence": "My uncle is an engineer at a big factory.",
+      "sentenceUzbek": "Amakim katta zavodda muhandis boʻlib ishlaydi.",
+      "formInSentence": "an engineer",
+      "note": "Jobs need “a” or “an”: he is an engineer, not “he is engineer”.",
+      "acceptedSentences": [
+        "My uncle is an engineer in a big factory.",
+        "My uncle works as an engineer at a big factory.",
+        "My uncle works as an engineer in a big factory.",
+        "My uncle is an engineer at a large factory."
+      ]
+    },
+    {
+      "word": "an hour",
+      "partOfSpeech": "a or an + noun",
+      "ipa": "/ən ˈaʊə/",
+      "uzbek": "bir soat",
+      "sentence": "It takes an hour to get to my office.",
+      "sentenceUzbek": "Ishxonamga borishga bir soat ketadi.",
+      "formInSentence": "an hour",
+      "note": "You do not hear the “h”, so say “an hour”. But say “a house” and “a university”.",
+      "acceptedSentences": [
+        "It takes an hour to get to work.",
+        "It takes me an hour to get to my office.",
+        "It takes me an hour to get to work.",
+        "It takes an hour to go to my office."
+      ]
+    },
+    {
+      "word": "the door",
+      "partOfSpeech": "the + noun",
+      "ipa": "/ðə ˈdɔː/",
+      "uzbek": "(oʻsha) eshik",
+      "sentence": "Please close the door, it is cold.",
+      "sentenceUzbek": "Iltimos, eshikni yoping, havo sovuq.",
+      "formInSentence": "the door",
+      "note": "The Uzbek ending -ni often tells you to say “the”: eshikni yoping, close the door.",
+      "acceptedSentences": [
+        "Please shut the door, it is cold.",
+        "Close the door, please, it is cold.",
+        "Please close the door because it is cold."
+      ]
+    },
+    {
+      "word": "the kitchen",
+      "partOfSpeech": "the + noun",
+      "ipa": "/ðə ˈkɪtʃɪn/",
+      "uzbek": "(oʻsha) oshxona",
+      "sentence": "The children are in the kitchen with my mother.",
+      "sentenceUzbek": "Bolalar onam bilan oshxonada.",
+      "formInSentence": "the kitchen",
+      "note": "We both know which kitchen it is, so say “the”: in the kitchen, not “in kitchen”.",
+      "acceptedSentences": [
+        "The kids are in the kitchen with my mother.",
+        "The children are with my mother in the kitchen.",
+        "The children are in the kitchen with my mum.",
+        "The children are in the kitchen with my mom."
+      ]
+    },
+    {
+      "word": "the sun",
+      "partOfSpeech": "the + noun",
+      "ipa": "/ðə ˈsʌn/",
+      "uzbek": "quyosh",
+      "sentence": "The sun is very hot here in summer.",
+      "sentenceUzbek": "Yozda bu yerda quyosh juda issiq boʻladi.",
+      "formInSentence": "the sun",
+      "note": "There is only one, so say “the”: the sun, the moon, the sky.",
+      "acceptedSentences": [
+        "In summer the sun is very hot here.",
+        "The sun is really hot here in summer.",
+        "The sun here is very hot in summer."
+      ]
+    },
+    {
+      "word": "cats",
+      "partOfSpeech": "noun without “the”",
+      "ipa": "/kæts/",
+      "uzbek": "mushuklar (hammasi)",
+      "sentence": "I like cats more than dogs.",
+      "sentenceUzbek": "Mushuklarni itlardan koʻproq yaxshi koʻraman.",
+      "formInSentence": "cats",
+      "note": "This means all cats, so there is no “the”: I like cats, not “I like the cats”.",
+      "acceptedSentences": [
+        "I like cats better than dogs.",
+        "I prefer cats to dogs.",
+        "I love cats more than dogs."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My cousin is an engineer, and he is not married yet.",
+      "sentenceUzbek": "Amakivachcham muhandis, u hali uylanmagan.",
+      "acceptedSentences": [
+        "My cousin is an engineer, but he is not married yet.",
+        "My cousin is an engineer and is not married yet.",
+        "My cousin is an engineer, and he is still not married."
+      ]
+    },
+    {
+      "sentence": "My grandmother needs an hour to make this soup.",
+      "sentenceUzbek": "Buvimga bu shoʻrvani tayyorlash uchun bir soat kerak.",
+      "acceptedSentences": [
+        "My grandmother needs an hour to cook this soup.",
+        "My grandma needs an hour to make this soup.",
+        "It takes my grandmother an hour to make this soup."
+      ]
+    },
+    {
+      "sentence": "The baby is asleep, so please close the door.",
+      "sentenceUzbek": "Chaqaloq uxlab yotibdi, iltimos, eshikni yoping.",
+      "acceptedSentences": [
+        "The baby is sleeping, so please close the door.",
+        "The baby is asleep, so please shut the door.",
+        "Please close the door because the baby is asleep.",
+        "Please close the door, the baby is asleep."
+      ]
+    },
+    {
+      "sentence": "Our guests are in the kitchen, and they are hungry.",
+      "sentenceUzbek": "Mehmonlarimiz oshxonada, ularning qorni och.",
+      "acceptedSentences": [
+        "The guests are in the kitchen, and they are hungry.",
+        "Our guests are hungry, and they are in the kitchen."
+      ]
+    }
+  ]
+}

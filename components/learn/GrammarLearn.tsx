@@ -5,7 +5,7 @@ import { DRAWINGS, GrammarPicture } from "@/components/pictures";
 import { useKeys } from "@/hooks/useKeys";
 import { useSpeaker } from "@/hooks/useSpeaker";
 import { plural } from "@/lib/format";
-import { GAP, type Learn, type Question } from "@/lib/lesson-file";
+import { complete, type Learn } from "@/lib/lesson-file";
 import { playSuccess, playWrong } from "@/lib/sounds";
 import type { Lesson } from "@/lib/types";
 import { useSettings } from "@/store/settings";
@@ -13,8 +13,6 @@ import { LearnFrame } from "./LearnFrame";
 import { withoutMarks } from "./Marked";
 import { QuestionCard } from "./QuestionCard";
 import { Rule } from "./Rule";
-
-const complete = ({ sentence, right }: Question) => sentence.replace(GAP, right);
 
 /** The first page of a grammar unit: the rule in a picture, and then a few questions about it. */
 export function GrammarLearn({
@@ -95,7 +93,7 @@ export function GrammarLearn({
           <figcaption className="mb-4 text-balance text-2xl font-semibold leading-tight phone:mb-2.5 phone:text-xl">
             {learn.question}
           </figcaption>
-          <GrammarPicture name={learn.picture} answer={question && answer !== null && answer !== question.right ? question.right : null} />
+          <GrammarPicture name={learn.picture} question={answer !== null && answer !== question?.right ? question : null} />
         </figure>
         {question ? (
           <QuestionCard

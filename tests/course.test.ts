@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkText, splitWords } from "@/lib/answer";
-import { GAP, type Learn, type LessonFile } from "@/lib/lesson-file";
+import { complete, type Learn, type LessonFile } from "@/lib/lesson-file";
 import { slug, toLesson } from "@/lib/lessons";
 import { loadLessons } from "@/lib/load-lessons";
 import { findForm, itemsIn, taskOf, usesExpression } from "@/lib/writing";
@@ -13,7 +13,11 @@ const UNITS = [
   "01-daily-routine",
   "02-am-is-are",
   "03-food-and-drink",
+  "04-i-work-she-works",
+  "05-family-and-people",
+  "06-a-an-the",
   "07-airport",
+  "08-in-on-at",
   "13-university-life",
   "17-talking-about-projects",
   "22-cv-and-experience",
@@ -135,7 +139,7 @@ describe("every new unit", () => {
     for (const { options, right } of choose) expect(options).toContain(right);
     const sentences = [
       ...examples.map(({ english }) => withoutMarks(english)),
-      ...choose.map(({ sentence, right }) => sentence.replace(GAP, right)),
+      ...choose.map(complete),
     ];
     expect(tooLong(sentences)).toEqual([]);
     // A question is new, so nobody can answer it only from memory.

@@ -124,6 +124,10 @@ describe("the items in a mixed sentence", () => {
     // A short form has the same words.
     expect(exact("I'm tired, but she's still working.")).toBe("am,is working");
     expect(exact("She was working.")).toBe("");
+    // The longer form is the one that the sentence shows.
+    const longer = ["does", "does not"].map((word) => exampleItem({ word, formInSentence: word }));
+    const longest = (sentence: string) => itemsIn(sentence, longer, "grammar").map((item) => item.word).join();
+    expect(["She does not know.", "She doesn't know.", "Does she know?"].map(longest)).toEqual(["does not", "does not", "does"]);
     const colours = (sentence: string) =>
       markItems(sentence, itemsIn(sentence, forms, "grammar"), "grammar").map(({ text, used }) => (used ? `[${text}]` : text)).join("");
     expect(colours("Is he here? No, but she's working, and I am at home.")).toBe("Is he here? No, but [she's] [working], and I [am] at home.");

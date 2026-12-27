@@ -12,8 +12,8 @@ export interface Drawing {
   /** What the drawing shows, for a screen reader. */
   about: string;
   Picture: () => React.ReactNode;
-  /** The parts of the drawing that explain a right answer. */
-  partsOf: (right: string) => readonly string[];
+  /** The parts of the drawing that explain a right answer. `sentence` has the answer in it. */
+  partsOf: (right: string, sentence: string) => readonly string[];
 }
 
 /** The same colour has the same meaning in every drawing. Orange is always the grammar. */
@@ -182,4 +182,98 @@ export function Cat({ x, y, size = 1 }: { x: number; y: number; size?: number })
       <path d="M-5-19v.500M5-19v.500M-2-14q2 2 4 0" />
     </g>
   );
+}
+
+/** The thing that is somewhere, or happens at some time. */
+export function Dot({ x, y, r = 10 }: { x: number; y: number; r?: number }) {
+  return <circle cx={x} cy={y} r={r} className={FILL.form} />;
+}
+
+/** A dot in a box, on it, or at one point of a map. The middle of the bottom is at (x, y). */
+export function DotBox({ x, y, place }: { x: number; y: number; place: "in" | "on" | "at" }) {
+  if (place === "at") {
+    return (
+      <>
+        <ellipse cx={x} cy={y} rx={20} ry={5} className={FILL.grey} />
+        <path d={`M${x} ${y}c-5-13-19-19-19-35a19 19 0 0 1 38 0c0 16-14 22-19 35Z`} className={FILL.form} />
+        <circle cx={x} cy={y - 35} r={7} className={FILL.white} />
+      </>
+    );
+  }
+  return place === "in" ? (
+    <>
+      <path d={`M${x - 34} ${y - 46}v46h68v-46`} className={FILL.grey} />
+      <Dot x={x} y={y - 14} />
+    </>
+  ) : (
+    <>
+      <rect x={x - 34} y={y - 34} width={68} height={34} rx={2} className={FILL.grey} />
+      <Dot x={x} y={y - 45} />
+    </>
+  );
+}
+
+/** One decimal is enough for a place. */
+const round = (value: number) => Math.round(value * 10) / 10;
+
+export function Clock({ x, y, r = 28, hours, minutes = 0 }: { x: number; y: number; r?: number; hours: number; minutes?: number }) {
+  /** From the middle, or from `from`, to the edge. `turn` is a part of the whole circle. */
+  const line = (turn: number, to: number, from = 0) => {
+    const at = (length: number) =>
+      `${round(x + Math.sin(turn * 2 * Math.PI) * length * r)} ${round(y - Math.cos(turn * 2 * Math.PI) * length * r)}`;
+    return `M${at(from)}L${at(to)}`;
+  };
+  return (
+    <>
+      <circle cx={x} cy={y} r={r} className={FILL.white} />
+      <path d={[0, 0.25, 0.5, 0.75].map((turn) => line(turn, 0.86, 0.76)).join("")} strokeWidth={2} />
+      <path d={line((hours + minutes / 60) / 12, 0.46) + line(minutes / 60, 0.66)} strokeWidth={3.5} />
+    </>
+  );
+}
+
+/** A page of a calendar with a year or a day. Its middle is at (x, y). */
+export function CalendarPage({
+  x,
+  y,
+  width = 68,
+  height = 54,
+  size = 17,
+  fill = "white",
+  children,
+}: Omit<Box, "width" | "height"> & { width?: number; height?: number; size?: number; fill?: Fill; children?: string }) {
+  const [left, top] = [x - width / 2, y - height / 2];
+  const head = height * 0.27;
+  return (
+    <>
+      <rect x={left} y={top} width={width} height={height} rx={6} className={FILL[fill]} />
+      <path d={`M${left} ${top + head}v${6 - head}q0-6 6-6h${width - 12}q6 0 6 6v${head - 6}Z`} className={FILL.who} />
+      <path d={`M${x - width * 0.25} ${top - 4}v8M${x + width * 0.25} ${top - 4}v8`} />
+      {children && (
+        <Label x={x} y={top + head + (height - head) / 2 + size * 0.35} size={size} lesson>
+          {children}
+        </Label>
+      )}
+    </>
+  );
+}
+
+/** Its middle is at (x, y). */
+export function Apple({ x, y, size = 1, fill = "right" }: { x: number; y: number; size?: number; fill?: Fill }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size})`}>
+      <path d="M0-5C-4-9-12-8-12 1c0 7 6 14 12 10 6 4 12-3 12-10C12-8 4-9 0-5Z" className={FILL[fill]} />
+      <path d="M0-5q0-5 3-8" />
+    </g>
+  );
+}
+
+/** From one place to another. */
+export function Arrow({ from, to, bend = 0 }: { from: readonly [number, number]; to: readonly [number, number]; bend?: number }) {
+  const [[x1, y1], [x2, y2]] = [from, to];
+  // The middle goes to one side, so the arrow is not straight.
+  const [mx, my] = [(x1 + x2) / 2 - (y2 - y1) * bend, (y1 + y2) / 2 + (x2 - x1) * bend];
+  const turn = Math.atan2(y2 - my, x2 - mx);
+  const side = (angle: number) => `L${round(x2 - 9 * Math.cos(turn + angle))} ${round(y2 - 9 * Math.sin(turn + angle))}`;
+  return <path d={`M${x1} ${y1}Q${round(mx)} ${round(my)} ${x2} ${y2}${side(0.55)}M${x2} ${y2}${side(-0.55)}`} />;
 }

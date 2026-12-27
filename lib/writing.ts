@@ -54,12 +54,16 @@ function comparisons(word: string): string[] {
 /** The items whose words are in a sentence, in the order of the sentence. */
 export function itemsIn(sentence: string, items: readonly LessonItem[], topic?: Topic): LessonItem[] {
   const words = keys(sentence);
-  return items
-    .flatMap((item) => {
-      const found = findTask(words, taskOf(item, topic));
-      return found ? [{ item, at: found[0] }] : [];
-    })
-    .sort((a, b) => a.at - b.at)
+  const found = items.flatMap((item) => {
+    const places = findTask(words, taskOf(item, topic));
+    return places ? [{ item, places }] : [];
+  });
+  // In grammar, "she does not know" has the form "does not", and not the form "does".
+  const isPart = (places: readonly number[]) =>
+    found.some((other) => other.places.length > places.length && places.every((place) => other.places.includes(place)));
+  return found
+    .filter(({ places }) => topic !== "grammar" || !isPart(places))
+    .sort((a, b) => a.places[0] - b.places[0])
     .map(({ item }) => item);
 }
 

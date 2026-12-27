@@ -1,0 +1,224 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-work-she-works",
+  "title": "I work, she works",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "One person, or many people?",
+    "picture": "she-works",
+    "examples": [
+      {
+        "english": "I **work** in a shop.",
+        "uzbek": "Men doʻkonda ishlayman."
+      },
+      {
+        "english": "She work**s** in a school.",
+        "uzbek": "U maktabda ishlaydi."
+      },
+      {
+        "english": "They **do not** work on Sundays.",
+        "uzbek": "Ular yakshanba kunlari ishlamaydi."
+      },
+      {
+        "english": "He **does not** work on Sundays.",
+        "uzbek": "U yakshanba kunlari ishlamaydi."
+      }
+    ],
+    "table": [
+      ["I, you, we, they", "work", "**do not** work"],
+      ["he, she, it", "work**s**", "**does not** work"]
+    ],
+    "choose": [
+      {
+        "sentence": "My aunt ___ in a hotel.",
+        "options": ["work", "works"],
+        "right": "works"
+      },
+      {
+        "sentence": "My friends ___ football on Sundays.",
+        "options": ["play", "plays"],
+        "right": "play"
+      },
+      {
+        "sentence": "This shop ___ at nine.",
+        "options": ["open", "opens"],
+        "right": "opens"
+      },
+      {
+        "sentence": "___ your parents speak Russian?",
+        "options": ["Do", "Does"],
+        "right": "Do"
+      },
+      {
+        "sentence": "He does not ___ fish.",
+        "options": ["like", "likes"],
+        "right": "like"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "works",
+      "partOfSpeech": "present simple",
+      "ipa": "/wɜːks/",
+      "uzbek": "(u) ishlaydi",
+      "sentence": "My father works in a bank near our house.",
+      "sentenceUzbek": "Otam uyimiz yaqinidagi bankda ishlaydi.",
+      "formInSentence": "works",
+      "note": "After “he”, “she”, “it” or one name, add -s: my father works, not “my father work”.",
+      "acceptedSentences": [
+        "My father works at a bank near our house.",
+        "My dad works in a bank near our house.",
+        "My father works in the bank near our house.",
+        "My father works in a bank close to our house."
+      ]
+    },
+    {
+      "word": "goes",
+      "partOfSpeech": "present simple",
+      "ipa": "/ɡəʊz/",
+      "uzbek": "(u) boradi",
+      "sentence": "My sister goes to school by bus.",
+      "sentenceUzbek": "Singlim maktabga avtobusda boradi.",
+      "formInSentence": "goes",
+      "note": "After “o” we write -es: goes, does. Not “my sister go”.",
+      "acceptedSentences": [
+        "My younger sister goes to school by bus.",
+        "My little sister goes to school by bus.",
+        "My sister goes to school on the bus."
+      ]
+    },
+    {
+      "word": "studies",
+      "partOfSpeech": "present simple",
+      "ipa": "/ˈstʌdiz/",
+      "uzbek": "(u) oʻqiydi, oʻrganadi",
+      "sentence": "My friend studies English online every evening.",
+      "sentenceUzbek": "Doʻstim har oqshom ingliz tilini onlayn oʻrganadi.",
+      "formInSentence": "studies",
+      "note": "“Y” after a consonant changes to -ies: study, studies. But “play” gives “plays”.",
+      "acceptedSentences": [
+        "Every evening my friend studies English online.",
+        "My friend studies English online each evening.",
+        "Every evening my friend studies English on the internet."
+      ]
+    },
+    {
+      "word": "has",
+      "partOfSpeech": "present simple",
+      "ipa": "/hæz/",
+      "uzbek": "(uning) … bor",
+      "sentence": "My mother has a small flower shop.",
+      "sentenceUzbek": "Onamning kichik gul doʻkoni bor.",
+      "formInSentence": "has",
+      "note": "“Have” changes to “has”, not “haves”. Uzbek “bor” is the same for everybody.",
+      "acceptedSentences": [
+        "My mother has got a small flower shop.",
+        "My mum has a small flower shop.",
+        "My mom has a small flower shop.",
+        "My mother has a little flower shop."
+      ]
+    },
+    {
+      "word": "live",
+      "partOfSpeech": "present simple",
+      "ipa": "/lɪv/",
+      "uzbek": "(ular) yashaydi",
+      "sentence": "My parents live in a small village near Samarkand.",
+      "sentenceUzbek": "Ota-onam Samarqand yaqinidagi kichik qishloqda yashaydi.",
+      "formInSentence": "live",
+      "note": "Many people, so no -s: my parents live. The -s of a verb does not mean “many”.",
+      "acceptedSentences": [
+        "My mother and father live in a small village near Samarkand.",
+        "My mum and dad live in a small village near Samarkand.",
+        "My parents live in a little village near Samarkand.",
+        "My parents live in a small village close to Samarkand."
+      ]
+    },
+    {
+      "word": "do not",
+      "partOfSpeech": "present simple",
+      "ipa": "/duː ˈnɒt/",
+      "uzbek": "(biz) …maymiz",
+      "sentence": "We do not watch TV during dinner.",
+      "sentenceUzbek": "Biz kechki ovqat paytida televizor koʻrmaymiz.",
+      "formInSentence": "do not",
+      "note": "Put “do not” before the verb: we do not watch. Not “we not watch”.",
+      "acceptedSentences": [
+        "We do not watch television during dinner.",
+        "During dinner we do not watch TV.",
+        "We do not watch TV at dinner.",
+        "We do not watch TV when we have dinner."
+      ]
+    },
+    {
+      "word": "does not",
+      "partOfSpeech": "present simple",
+      "ipa": "/dʌz ˈnɒt/",
+      "uzbek": "(u) …maydi",
+      "sentence": "My little brother does not like milk.",
+      "sentenceUzbek": "Ukam sutni yoqtirmaydi.",
+      "formInSentence": "does not",
+      "note": "The -s is in “does” already: does not like, not “does not likes”.",
+      "acceptedSentences": [
+        "My brother does not like milk.",
+        "My younger brother does not like milk."
+      ]
+    },
+    {
+      "word": "does",
+      "partOfSpeech": "present simple",
+      "ipa": "/dʌz/",
+      "uzbek": "(u) …adimi?",
+      "sentence": "Does your brother play football after school?",
+      "sentenceUzbek": "Ukangiz maktabdan keyin futbol oʻynaydimi?",
+      "formInSentence": "does",
+      "note": "A question starts with “does”, and the verb has no -s: does he play? Not “he plays?”",
+      "acceptedSentences": [
+        "Does your little brother play football after school?",
+        "Does your younger brother play football after school?",
+        "Does your brother play soccer after school?"
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My sister goes for a run before breakfast on weekdays.",
+      "sentenceUzbek": "Opam ish kunlari nonushtadan oldin yugurishga chiqadi.",
+      "acceptedSentences": [
+        "On weekdays my sister goes for a run before breakfast.",
+        "My older sister goes for a run before breakfast on weekdays.",
+        "On weekdays my sister goes running before breakfast."
+      ]
+    },
+    {
+      "sentence": "We do not read the news before breakfast.",
+      "sentenceUzbek": "Biz nonushtadan oldin yangiliklarni oʻqimaymiz.",
+      "acceptedSentences": [
+        "Before breakfast we do not read the news.",
+        "We do not read news before breakfast."
+      ]
+    },
+    {
+      "sentence": "My brother does not wake up early at weekends.",
+      "sentenceUzbek": "Ukam dam olish kunlari erta uygʻonmaydi.",
+      "acceptedSentences": [
+        "My brother does not wake up early on weekends.",
+        "At weekends my brother does not wake up early.",
+        "My little brother does not wake up early at weekends.",
+        "My brother does not wake up early at the weekend."
+      ]
+    },
+    {
+      "sentence": "Does your mother put carrots in this soup?",
+      "sentenceUzbek": "Onangiz bu shoʻrvaga sabzi soladimi?",
+      "acceptedSentences": [
+        "Does your mum put carrots in this soup?",
+        "Does your mother add carrots to this soup?",
+        "Does your mother put carrots into this soup?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "in-on-at",
+  "title": "in, on, at",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Inside, on top, or one point?",
+    "picture": "in-on-at",
+    "examples": [
+      {
+        "english": "The milk is **in** the fridge.",
+        "uzbek": "Sut muzlatkichda."
+      },
+      {
+        "english": "My birthday is **in** March.",
+        "uzbek": "Tugʻilgan kunim mart oyida."
+      },
+      {
+        "english": "The lesson is **on** Monday.",
+        "uzbek": "Dars dushanba kuni."
+      },
+      {
+        "english": "The bus comes **at** eight.",
+        "uzbek": "Avtobus soat sakkizda keladi."
+      }
+    ],
+    "table": [
+      ["**in**", "a month, a year", "a bag, a city"],
+      ["**on**", "a day", "a table, a bus"],
+      ["**at**", "a clock time", "work, home"]
+    ],
+    "choose": [
+      {
+        "sentence": "My lesson is ___ nine o’clock.",
+        "options": ["in", "on", "at"],
+        "right": "at"
+      },
+      {
+        "sentence": "My sister was born ___ 2015.",
+        "options": ["in", "on", "at"],
+        "right": "in"
+      },
+      {
+        "sentence": "We do not work ___ Saturday.",
+        "options": ["in", "on", "at"],
+        "right": "on"
+      },
+      {
+        "sentence": "There is a nice picture ___ the wall.",
+        "options": ["in", "on", "at"],
+        "right": "on"
+      },
+      {
+        "sentence": "There are two books ___ my bag.",
+        "options": ["in", "on", "at"],
+        "right": "in"
+      },
+      {
+        "sentence": "My parents are ___ home now.",
+        "options": ["in", "on", "at"],
+        "right": "at"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "in May",
+      "partOfSpeech": "preposition of time",
+      "ipa": "/ɪn ˈmeɪ/",
+      "uzbek": "may oyida",
+      "sentence": "It often rains here in May.",
+      "sentenceUzbek": "Bu yerda may oyida koʻpincha yomgʻir yogʻadi.",
+      "formInSentence": "in May",
+      "note": "Months, years and seasons have “in”: in May, in 2025, in summer.",
+      "acceptedSentences": [
+        "In May it often rains here.",
+        "Here it often rains in May."
+      ]
+    },
+    {
+      "word": "on Friday",
+      "partOfSpeech": "preposition of time",
+      "ipa": "/ɒn ˈfraɪdeɪ/",
+      "uzbek": "juma kuni",
+      "sentence": "My English exam is on Friday.",
+      "sentenceUzbek": "Ingliz tilidan imtihonim juma kuni.",
+      "formInSentence": "on Friday",
+      "note": "Days have “on”: on Friday, on my birthday. Not “in Friday”.",
+      "acceptedSentences": [
+        "I have an English exam on Friday.",
+        "My English test is on Friday.",
+        "On Friday I have an English exam.",
+        "I have my English exam on Friday."
+      ]
+    },
+    {
+      "word": "at seven",
+      "partOfSpeech": "preposition of time",
+      "ipa": "/ət ˈsevn/",
+      "uzbek": "soat yettida",
+      "sentence": "The film starts at seven, so come early.",
+      "sentenceUzbek": "Film soat yettida boshlanadi, shuning uchun ertaroq keling.",
+      "formInSentence": "at seven",
+      "note": "Clock times have “at”: at seven, at half past nine. Uzbek uses -da for all of them.",
+      "acceptedSentences": [
+        "The movie starts at seven, so come early.",
+        "The film starts at seven o’clock, so come early.",
+        "The film begins at seven, so come early.",
+        "Come early because the film starts at seven."
+      ]
+    },
+    {
+      "word": "at night",
+      "partOfSpeech": "preposition of time",
+      "ipa": "/ət ˈnaɪt/",
+      "uzbek": "kechasi",
+      "sentence": "Our street is very quiet at night.",
+      "sentenceUzbek": "Koʻchamiz kechalari juda tinch boʻladi.",
+      "formInSentence": "at night",
+      "note": "Say “at night”, but “in the morning” and “in the evening”.",
+      "acceptedSentences": [
+        "At night our street is very quiet.",
+        "Our street is really quiet at night.",
+        "Our street is very calm at night."
+      ]
+    },
+    {
+      "word": "in my bag",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/ɪn maɪ ˈbæɡ/",
+      "uzbek": "sumkamda",
+      "sentence": "There is a bottle of water in my bag.",
+      "sentenceUzbek": "Sumkamda bir shisha suv bor.",
+      "formInSentence": "in my bag",
+      "note": "“In” means inside: in my bag, in the room, in Tashkent.",
+      "acceptedSentences": [
+        "I have a bottle of water in my bag.",
+        "In my bag there is a bottle of water.",
+        "I have got a bottle of water in my bag."
+      ]
+    },
+    {
+      "word": "on the table",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/ɒn ðə ˈteɪbl/",
+      "uzbek": "stol ustida, stolda",
+      "sentence": "The food is on the table, so wash your hands.",
+      "sentenceUzbek": "Ovqat stolda, qoʻlingizni yuvib oling.",
+      "formInSentence": "on the table",
+      "note": "“On” means that it touches the top or the side: on the table, on the wall.",
+      "acceptedSentences": [
+        "The food is on the table, wash your hands.",
+        "Wash your hands, the food is on the table.",
+        "The food is on the table, so please wash your hands.",
+        "Dinner is on the table, so wash your hands."
+      ]
+    },
+    {
+      "word": "at work",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/ət ˈwɜːk/",
+      "uzbek": "ishda",
+      "sentence": "My father is at work until six every day.",
+      "sentenceUzbek": "Otam har kuni soat oltigacha ishda boʻladi.",
+      "formInSentence": "at work",
+      "note": "There is no “the” in “at work”, “at home” and “at school”.",
+      "acceptedSentences": [
+        "Every day my father is at work until six.",
+        "My dad is at work until six every day.",
+        "My father is at work until six o’clock every day.",
+        "My father is at work till six every day."
+      ]
+    },
+    {
+      "word": "on the bus",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/ɒn ðə ˈbʌs/",
+      "uzbek": "avtobusda",
+      "sentence": "I read the news on the bus every morning.",
+      "sentenceUzbek": "Har kuni ertalab avtobusda yangiliklarni oʻqiyman.",
+      "formInSentence": "on the bus",
+      "note": "You are “on” a bus, a train or a plane, but “in” a car or a taxi.",
+      "acceptedSentences": [
+        "Every morning I read the news on the bus.",
+        "I read the news on the bus each morning.",
+        "I read news on the bus every morning."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Please be at the gate at seven.",
+      "sentenceUzbek": "Iltimos, soat yettida chiqish eshigi oldida boʻling.",
+      "acceptedSentences": [
+        "Please be at the gate at seven o’clock.",
+        "Be at the gate at seven, please.",
+        "At seven, please be at the gate."
+      ]
+    },
+    {
+      "sentence": "The baby often wakes up at night.",
+      "sentenceUzbek": "Chaqaloq kechasi tez-tez uygʻonadi.",
+      "acceptedSentences": [
+        "At night the baby often wakes up.",
+        "Our baby often wakes up at night.",
+        "The baby wakes up often at night."
+      ]
+    },
+    {
+      "sentence": "My passport and boarding pass are in my bag.",
+      "sentenceUzbek": "Pasportim va bortga chiqish talonim sumkamda.",
+      "acceptedSentences": [
+        "My passport and my boarding pass are in my bag.",
+        "My boarding pass and passport are in my bag.",
+        "I have my passport and boarding pass in my bag."
+      ]
+    },
+    {
+      "sentence": "My luggage is still on the bus.",
+      "sentenceUzbek": "Yukim hali ham avtobusda.",
+      "acceptedSentences": [
+        "My baggage is still on the bus.",
+        "My bags are still on the bus.",
+        "My luggage is on the bus still."
+      ]
+    }
+  ]
+}

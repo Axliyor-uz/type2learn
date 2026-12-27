@@ -161,6 +161,9 @@ export type MixedSentence = NonNullable<LessonFile["mixedSentences"]>[number];
 export type Learn = NonNullable<LessonFile["learn"]>;
 export type Question = Learn["choose"][number];
 
+/** The sentence of a question with the right answer in it. */
+export const complete = ({ sentence, right }: Question) => sentence.replace(GAP, right);
+
 export interface Problem {
   /** For example "Item 3, “uzbek”". Empty when it is about the whole text. */
   where: string;
