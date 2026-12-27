@@ -5,6 +5,7 @@ import { useKeys } from "@/hooks/useKeys";
 import { cx } from "@/lib/cx";
 import { copyText } from "@/lib/files";
 import { Button } from "./Button";
+import { OnTouch } from "./OnTouch";
 
 const SHOWN_MS = 2500;
 
@@ -52,7 +53,12 @@ export function CopyButton({ text, children, showKey = false, small = false }: C
       </Button>
       <p role="status" className={result === "failed" ? "mt-2 text-sm text-bad" : "sr-only"}>
         {copied && "Copied"}
-        {result === "failed" && "The browser did not copy it. Select the text and press Ctrl + C."}
+        {result === "failed" && (
+          <>
+            The browser did not copy it.{" "}
+            <OnTouch say="Hold your finger on the text, select it, and copy it.">Select the text and press Ctrl + C.</OnTouch>
+          </>
+        )}
       </p>
     </div>
   );

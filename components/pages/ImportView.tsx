@@ -6,6 +6,7 @@ import { TextArea } from "@astryxdesign/core/TextArea";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { Button, ButtonLink } from "@/components/Button";
+import { CardActions } from "@/components/CardActions";
 import { CopyButton } from "@/components/CopyButton";
 import { FileButton } from "@/components/FileButton";
 import { useLessons } from "@/components/LessonsProvider";
@@ -13,6 +14,7 @@ import { NOT_SAVED, Rename } from "@/components/Rename";
 import { SmallButton, SmallLink } from "@/components/SmallButton";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
+import { useTouch } from "@/hooks/useTouch";
 import { aiPrompt, isPrompt, problemsForAi, WORDS_PER_EXERCISE } from "@/lib/ai-prompt";
 import { openExerciseLink } from "@/lib/exercise-link";
 import {
@@ -54,6 +56,7 @@ function NewExercise({ onImport }: { onImport: () => void }) {
   /** With the cursor in the box, keys write text and do not press buttons. */
   const [writing, setWriting] = useState(false);
   const check = useMemo(() => (source.trim() === "" ? null : readLesson(source)), [source]);
+  const touch = useTouch();
 
   function change(text: string) {
     setSource(text);
@@ -112,7 +115,7 @@ function NewExercise({ onImport }: { onImport: () => void }) {
         <TextArea
           label="Your exercise as JSON"
           isLabelHidden
-          placeholder="Paste the exercise here (Ctrl + V)"
+          placeholder={touch ? "Paste the exercise here" : "Paste the exercise here (Ctrl + V)"}
           value={source}
           onChange={change}
           onFocus={() => setWriting(true)}
@@ -127,7 +130,8 @@ function NewExercise({ onImport }: { onImport: () => void }) {
           }}
           hasSpellCheck={false}
           autoComplete="off"
-          controlClassName="[&_textarea]:h-[27rem] [&_textarea]:font-mono [&_textarea]:text-sm [&_textarea]:leading-relaxed [&_textarea]:caret-crest"
+          // On a phone it is low, so the answer of the app is in sight. An iPhone zooms in on letters under 16 px.
+          controlClassName="[&_textarea]:h-[27rem] [&_textarea]:font-mono [&_textarea]:text-sm [&_textarea]:leading-relaxed [&_textarea]:caret-crest pointer-coarse:[&_textarea]:text-base phone:[&_textarea]:h-40"
         />
         <div className="mt-4 flex flex-wrap gap-3">
           <FileButton onFile={open}>Open a file</FileButton>
@@ -284,7 +288,7 @@ function Preview({
   useKeys(same ? { r: save, k: keepBoth } : { Enter: save }, waitMs);
 
   return (
-    <Card padding={6}>
+    <Card padding={6} className="phone:overflow-visible">
       <p className="text-sm font-semibold text-good">This exercise is ready</p>
       <h2 className="mt-2 text-balance break-words text-3xl font-semibold tracking-tight">{file.title}</h2>
       <p className="mt-2">
@@ -311,7 +315,7 @@ function Preview({
           </p>
         </div>
       )}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <CardActions>
         {same ? (
           <>
             <Button kind="main" shortcut={showKeys ? "R" : undefined} onClick={save}>
@@ -326,7 +330,7 @@ function Preview({
             Import
           </Button>
         )}
-      </div>
+      </CardActions>
     </Card>
   );
 }
@@ -386,7 +390,7 @@ function YourExercises({ onRemove }: { onRemove: (removed: Removed) => void }) {
                     {file.level}, {sizeOf(file)}, id: {file.id}
                   </p>
                 </div>
-                <div className="-mx-3 flex flex-wrap text-sm text-paper-soft">
+                <div className="-mx-3 flex flex-wrap text-sm text-paper-soft pointer-coarse:gap-2">
                   <SmallLink label={`Practise “${file.title}”`} href={practiceHref({ id: file.id, imported: true }, "level-1")}>
                     Practise
                   </SmallLink>

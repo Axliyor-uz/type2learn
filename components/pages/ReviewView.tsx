@@ -5,7 +5,9 @@ import { useMemo, useState } from "react";
 import { ButtonLink } from "@/components/Button";
 import { Choice } from "@/components/Choice";
 import { useLessons } from "@/components/LessonsProvider";
+import { OnTouch } from "@/components/OnTouch";
 import { SmallButton } from "@/components/SmallButton";
+import { ThumbBar } from "@/components/ThumbBar";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
 import { useToday } from "@/hooks/useToday";
@@ -41,8 +43,8 @@ function Review({ today }: { today: DayKey }) {
       <div className="mt-10 border-t border-line pt-8">
         <h2 className="text-2xl font-semibold">Nothing here yet</h2>
         <p className="mt-2 max-w-[52ch] text-paper-soft">
-          Every word and sentence that is not right the first time comes here. You can also press S on a green card to save a
-          word.
+          Every word and sentence that is not right the first time comes here. You can also{" "}
+          <OnTouch say="tap Save">press S</OnTouch> on a green card to save a word.
         </p>
         <ButtonLink href="/lessons" kind="main" className="mt-6">
           Choose a lesson
@@ -72,7 +74,7 @@ function Review({ today }: { today: DayKey }) {
               options={PRACTICE_MODES.map((value) => ({ value, label: MODE_INFO[value].name }))}
               onChange={(reviewMode) => useSettings.setState({ reviewMode })}
             />
-            <ButtonLink href="/practice/review" kind="main" shortcut="Enter">
+            <ButtonLink href="/practice/review" kind="main" shortcut="Enter" className="phone:hidden">
               Review now
             </ButtonLink>
           </div>
@@ -81,6 +83,13 @@ function Review({ today }: { today: DayKey }) {
 
       <Path cards={cards} />
       <CardList cards={cards} steps={steps} today={today} />
+      {due > 0 && (
+        <ThumbBar>
+          <ButtonLink href="/practice/review" kind="main" size="lg" className="text-lg">
+            Review now
+          </ButtonLink>
+        </ThumbBar>
+      )}
     </div>
   );
 }
@@ -154,7 +163,13 @@ function CardList({
       </div>
       {list.length === 0 ? (
         <p className="mt-6 border-t border-line pt-6 text-paper-soft">
-          {show === "saved" ? "No saved words yet. Press S on a green card to save one." : "No mistakes here."}
+          {show === "saved" ? (
+            <>
+              No saved words yet. <OnTouch say="Tap Save">Press S</OnTouch> on a green card to save one.
+            </>
+          ) : (
+            "No mistakes here."
+          )}
         </p>
       ) : (
         <ul className="mt-4 divide-y divide-line border-y border-line">

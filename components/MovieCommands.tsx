@@ -20,6 +20,7 @@ export function MovieCommands() {
   return (
     <div className="text-left text-base">
       <p className="text-pretty text-paper-soft">
+        <span className="hidden pointer-coarse:inline">Do this on a computer, and then copy the new file to this device. </span>
         The free program ffmpeg can change your file. Open a terminal in the folder of the movie, and write the name of
         your file in place of movie.mkv.
       </p>

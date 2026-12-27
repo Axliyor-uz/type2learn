@@ -1,18 +1,18 @@
 # Quillcrest
 
 Learn English by typing and writing: **listen, type, recall, write**. The app is made for Uzbek speakers at
-about B1 level, and it works best on a computer with a keyboard.
+about B1 level. It works on a computer with a keyboard, and [on a phone](#on-a-phone) with one hand.
 
 - 6 lessons with 6 items each. Every item is one word and one sentence with this word
 - 5 modes: Level 1, Level 2, Level 3, Translate and Write
 - Every word and sentence is read 3 times
 - [Practise your own new words](#import-an-exercise): an AI makes an exercise from 40 or 100 words, and you
   import it
-- [Movies](#movies): watch a movie from your computer, or type every line of it
+- [Movies](#movies): watch a movie from your computer or phone, or type every line of it
 - Review after 1, 3, 7, 14 and 30 days
 - Stats, a page with your own sentences, and export and import of your progress
 - Everything is saved in your browser, without a login
-- With a Google account you can [save it online](#your-account) too, and use it on another computer
+- With a Google account you can [save it online](#your-account) too, and use it on another computer or phone
 
 ## Run it
 
@@ -44,7 +44,8 @@ can still play. Level 3 then shows the Uzbek text, because there is nothing to h
 | Brave             | Close Brave completely, then start it with `brave-browser --enable-speech-dispatcher` |
 | Chromium (snap)   | No voice                                                                              |
 
-On Windows and Mac, add an English voice in the speech settings of the computer.
+On Windows and Mac, add an English voice in the speech settings of the computer. On an Android phone, search for
+“text to speech” in the Settings and add English. On an iPhone, search for “Voices” there.
 
 ## Practise
 
@@ -95,7 +96,7 @@ Open **Movies** in the menu, or press 8. The movie plays to the end of a line an
 line. When it is right, the movie goes on by itself to the end of the next line.
 
 1. Press **Open the subtitles** and choose the English subtitles.
-2. Press **Open the movie file** and choose the movie. It stays on your computer: nothing is sent or copied.
+2. Press **Open the movie file** and choose the movie. It stays on your device: nothing is sent or copied.
 3. Look at the number of lines and the first 5 lines. Then press **Add this movie**.
 
 When you open a movie, you choose **Practise** or **Watch**. Practise stops at every line, and you type it. Watch is
@@ -197,6 +198,64 @@ take the subtitles out of the movie:
 ```bash
 ffmpeg -i movie.mkv -map 0:s:0 movie.srt
 ```
+
+## On a phone
+
+The phone has the same pages, modes and points, but the screens are made for one thumb.
+
+### Open it on the phone
+
+- **From the internet:** open your [Vercel address](#put-it-on-the-internet-with-vercel) in the browser of the phone.
+- **From your computer:** the phone must be in the same Wi-Fi. Run `npm run build` and `npm start`, and open the
+  address after `Network:` in the terminal, for example `http://192.168.1.10:3000`. With `npm run dev` this does not
+  work: Next.js then answers only your own computer, and the pages on the phone stay empty.
+
+The phone has its own progress. To take it over from the computer, press **Save online** on the computer and **Load
+online save** on the phone (see [Your account](#your-account)). At the Wi-Fi address you can sign in only after you add
+this address in Firebase, in **Authentication, Settings, Authorized domains**. Without an account, send the file from
+**Settings, Export progress** to the phone, and import it there.
+
+### The pages
+
+A bar at the bottom has **Home**, **Lessons**, **Movies**, **Review** and **More**. The number at Review says how many
+words and sentences wait today. **More** opens the other pages. The bar goes away while you write in a text field.
+
+Every lesson is one short card with a button for the next step, for example **Go on: Level 2**. Tap the card to see all
+five modes.
+
+### Practise with your thumb
+
+Tap **Start**, and the keyboard opens. It stays open until the end of the round. The buttons are directly above it:
+
+| Button | What it does                                                                                  |
+| ------ | --------------------------------------------------------------------------------------------- |
+| Again  | Plays the audio again. In a movie, it plays this line again                                   |
+| Hint   | Hint for this word. Tap it again to see the whole word                                        |
+| Answer | Shows the answer                                                                              |
+| Check  | Checks the answer. After that it is **Next**. In a movie it can also be **Skip** or **Go on** |
+
+- In Write, the buttons are **Listen**, **Example** and **Check**. Tap the text to open the keyboard.
+- Tap a wrong word to select it. Then write it again.
+- The button at the top right makes a pause. There you see the time, the score and the full title, and you turn the
+  sounds on or off.
+- You can close the keyboard, for example to see more of the movie. Tap your text to open it again.
+- The app shows no keys on a phone. But if you connect a keyboard, all the keys still work.
+
+### Movies on a phone
+
+1. Copy the movie file to the phone, best as an `.mp4` file. The program ffmpeg can
+   [make one](#if-the-movie-does-not-play-or-has-no-sound) on the computer.
+2. The lines come with **Load online save**, or you copy the subtitles too and add the movie on the phone.
+3. Open **Movies**, choose a level, and tap **Open the movie file**.
+
+- In Practise, tap the movie to see its controls for 3 seconds: 10 seconds back and forward, play, the bar for the
+  whole movie, and **Watch**. A double tap on the left or right side goes 10 seconds back or forward.
+- Turn the phone on its side. In Practise, the movie is then on the left and your text on the right. In Watch, the
+  movie fills the screen.
+- In **Choose the times**, tap **Start** or **Stop**. Then move this time with the bar, or with −10 s and +10 s. The
+  movie shows the place.
+- Change the volume with the buttons of the phone. An iPhone has no button for full screen, because its browser cannot
+  show a page like that.
 
 ## Import an exercise
 
@@ -452,7 +511,7 @@ npm test        # only the tests
 | `lib/`         | The rules: checking answers, points, review, lesson format, stats. Almost all are pure functions |
 | `store/`       | Saved progress, settings, exercises and movies (Zustand, localStorage), and who is signed in     |
 | `theme/`       | The colours and sizes for the Astryx components                                                  |
-| `hooks/`       | Voice, timer, keys and the movie player                                                          |
+| `hooks/`       | Voice, timer, keys, touch and the movie player                                                   |
 | `tests/`       | Tests for `lib/` and `store/`                                                                    |
 
 The buttons, menus, forms and cards are from [Astryx](https://github.com/meta/astryx), a free design system. The
@@ -463,6 +522,11 @@ again:
 ```bash
 npx @astryxdesign/cli@0.7.35 theme build theme/source.ts --out theme/quillcrest.css
 ```
+
+A touch screen has its own practice screen in `components/practice/phone/`, with the same rules for answers. There is
+one text field for the whole round, because a phone closes the keyboard when the field goes away.
+`hooks/useVisibleArea.ts` knows which part of the screen the keyboard leaves free. In the styles, `phone:` means a
+narrow screen, or a low one with touch, and `pointer-coarse:` means every touch screen.
 
 The lines of a movie use the same rules as a lesson. `lib/subtitles.ts` reads the subtitles. `lib/movies.ts` chooses
 the lines of a round, and says where the movie waits and what happens when you go to another time.

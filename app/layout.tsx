@@ -26,7 +26,14 @@ export const metadata: Metadata = {
   description: `${APP_TAGLINE} English practice for Uzbek speakers.`,
 };
 
-export const viewport: Viewport = { themeColor: "#121a26", colorScheme: "dark" };
+export const viewport: Viewport = {
+  themeColor: "#121a26",
+  colorScheme: "dark",
+  // The page also goes under the notch of a phone. The styles keep the texts and buttons out of there.
+  viewportFit: "cover",
+  // On Android the keyboard makes the page lower. It does not lie over the bottom of it.
+  interactiveWidget: "resizes-content",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

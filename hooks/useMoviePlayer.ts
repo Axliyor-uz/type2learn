@@ -33,6 +33,8 @@ export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, o
   const video = useRef<HTMLVideoElement>(null);
   /** The file is opening, or the movie is on its way to another place. */
   const busy = useRef(true);
+  /** Where the picture goes when it arrives at the place before. */
+  const wish = useRef<number | null>(null);
   const starting = useRef(false);
   /** Why the browser did not play, until the next frame looks at it. */
   const refused = useRef<string | null>(null);
@@ -51,6 +53,7 @@ export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, o
 
   const start = useCallback(() => {
     const movie = video.current;
+    wish.current = null;
     if (!movie || starting.current || busy.current || movie.ended) return;
     starting.current = true;
     movie
@@ -66,11 +69,21 @@ export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, o
   /** The movie waits there, and the next frame decides if it plays. */
   const goTo = useCallback((ms: number) => {
     const movie = video.current;
+    wish.current = null;
     if (!movie || movie.readyState === 0) return;
     busy.current = true;
     movie.pause();
     movie.currentTime = ms / 1000;
   }, []);
+
+  /** The same for a finger that moves. It is quicker than the picture, so only its newest place counts. */
+  const show = useCallback(
+    (ms: number) => {
+      if (video.current?.seeking) wish.current = ms;
+      else goTo(ms);
+    },
+    [goTo],
+  );
 
   const pause = useCallback(() => video.current?.pause(), []);
   const isPaused = useCallback(() => video.current?.paused ?? true, []);
@@ -114,10 +127,17 @@ export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, o
     goTo(startAt);
   });
 
+  const arrived = useEffectEvent((movie: HTMLVideoElement) => {
+    if (wish.current !== null) goTo(wish.current);
+    // Of two quick jumps, the first one can say "seeked" while the second is still on its way.
+    else busy.current = movie.seeking;
+  });
+
   useEffect(() => {
     const movie = video.current;
     if (!movie || !file) return;
     busy.current = true;
+    wish.current = null;
     refused.current = null;
     soundChecked.current = false;
     const url = URL.createObjectURL(file);
@@ -126,8 +146,7 @@ export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, o
     movie.addEventListener("loadedmetadata", () => opened(movie), { signal });
     movie.addEventListener("durationchange", () => measured(movie), { signal });
     movie.addEventListener("error", () => report("broken"), { signal });
-    // Of two quick jumps, the first one can say "seeked" while the second is still on its way.
-    movie.addEventListener("seeked", () => (busy.current = movie.seeking), { signal });
+    movie.addEventListener("seeked", () => arrived(movie), { signal });
     // The play key of the keyboard also works while the tab is hidden, and no frame comes then.
     movie.addEventListener("play", () => look(), { signal });
     movie.textTracks.addEventListener("addtrack", () => hideSubtitles(movie), { signal });
@@ -140,7 +159,7 @@ export function useMoviePlayer({ file, startAt, going, until, volume, onFrame, o
     };
   }, [file]);
 
-  return { video, start, goTo, pause, isPaused, now };
+  return { video, start, goTo, show, pause, isPaused, now };
 }
 
 /** Subtitles inside the file would show the answer. */

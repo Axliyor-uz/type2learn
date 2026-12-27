@@ -6,13 +6,16 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink } from "@/components/Button";
+import { CardActions } from "@/components/CardActions";
 import { FileButton } from "@/components/FileButton";
 import { ModeLink } from "@/components/ModeLink";
 import { MovieCommands } from "@/components/MovieCommands";
+import { OnTouch } from "@/components/OnTouch";
 import { NOT_SAVED, Rename } from "@/components/Rename";
 import { SmallButton } from "@/components/SmallButton";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
+import { useTouch } from "@/hooks/useTouch";
 import { readBytes } from "@/lib/files";
 import { clock, plural } from "@/lib/format";
 import { levelStatus, nextRound, removeMovieProgress } from "@/lib/movie-progress";
@@ -42,6 +45,7 @@ export function MoviesView() {
   const ready = useSavedDataReady();
   const movies = useMovies((state) => state.movies);
   const [removed, setRemoved] = useState<Removed | null>(null);
+  const touch = useTouch();
   if (!ready) return <div aria-busy className="min-h-96" />;
 
   function remove(movie: Movie) {
@@ -72,9 +76,27 @@ export function MoviesView() {
           </ul>
         </section>
       )}
+      {movies.length === 0 && touch && <FromComputer />}
       <NewMovie onAdd={() => setRemoved(null)} />
       <UndoBar removed={removed} onClose={() => setRemoved(null)} />
     </div>
+  );
+}
+
+/** A new phone has no movies, but the learner often has them on a computer already. */
+function FromComputer() {
+  return (
+    <Card padding={6} className="max-w-2xl">
+      <h2 className="text-xl font-semibold tracking-tight">Are your movies on a computer?</h2>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-pretty text-paper-soft">
+        <li>On the computer, open Account and press “Save online”.</li>
+        <li>Here, open Account and tap “Load online save”.</li>
+        <li>Copy the movie file to this device too, best as an .mp4 file. The online save has only its lines.</li>
+      </ol>
+      <ButtonLink href="/account" kind="main" className="mt-5">
+        Open Account
+      </ButtonLink>
+    </Card>
   );
 }
 
@@ -92,14 +114,14 @@ function MovieCard({ movie, onRemove }: { movie: Movie; onRemove: () => void }) 
         <h3 className="text-balance break-words text-xl font-semibold leading-snug">{movie.title}</h3>
       )}
       <p className="mb-5 mt-1 text-sm text-paper-soft">{sizeOf(movie.lines)}</p>
-      <ul className="-mx-2 mt-auto">
+      <ul className="-mx-2 mt-auto pointer-coarse:space-y-2">
         {MOVIE_MODES.map((mode) => (
           <li key={mode}>
             <LevelLink movie={movie} mode={mode} />
           </li>
         ))}
       </ul>
-      <div className="-mx-2 mt-2 flex text-sm text-paper-soft">
+      <div className="-mx-2 mt-2 flex text-sm text-paper-soft pointer-coarse:gap-2">
         <SmallButton label={`Rename “${movie.title}”`} onClick={() => setRenaming(true)}>
           Rename
         </SmallButton>
@@ -175,8 +197,8 @@ function NewMovie({ onAdd }: { onAdd: () => void }) {
     <section className="border-t border-line pt-8">
       <h2 className="text-xl font-semibold tracking-tight">Add a movie</h2>
       <p className="mt-2 max-w-[60ch] text-pretty text-paper-soft">
-        Open the English subtitles (.srt, .vtt or a text with times) and the movie file. The movie stays on your
-        computer. The app saves only the lines.
+        Open the English subtitles (.srt, .vtt or a text with times) and the movie file. The movie stays on{" "}
+        <OnTouch say="this device">your computer</OnTouch>. The app saves only the lines.
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <FileButton accept=".srt,.vtt,.txt,text/plain" onFile={openSubtitles}>
@@ -239,7 +261,7 @@ function Preview({
 }) {
   useKeys({ Enter: onAdd });
   return (
-    <Card padding={6} className="mt-6 max-w-2xl animate-open">
+    <Card padding={6} className="mt-6 max-w-2xl animate-open phone:overflow-visible">
       <p className="text-sm font-semibold text-good">These subtitles are ready</p>
       <div className="mt-3">
         <TextInput
@@ -268,12 +290,12 @@ function Preview({
       {!hasVideo && (
         <p className="mt-4 text-sm text-paper-soft">You can open the movie file now, or later when you practise.</p>
       )}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <CardActions>
         <Button kind="main" shortcut="Enter" onClick={onAdd} disabled={title.trim() === ""}>
           Add this movie
         </Button>
         <Button onClick={onCancel}>Cancel</Button>
-      </div>
+      </CardActions>
     </Card>
   );
 }

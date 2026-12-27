@@ -88,7 +88,7 @@ function Entry({ entry, today, onRemove }: { entry: WritingEntry; today: DayKey;
         </p>
         <p className="mt-0.5">{entry.rating === null ? "Not rated" : RATING_TEXT[entry.rating]}</p>
         {!editing && (
-          <div className="-ml-3 mt-2 flex">
+          <div className="-ml-3 mt-2 flex pointer-coarse:gap-2">
             <SmallButton label={`Edit “${entry.sentence}”`} onClick={() => setEditing(true)}>
               Edit
             </SmallButton>

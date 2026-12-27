@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button, ButtonLink } from "@/components/Button";
+import { Button, ButtonLink, type ButtonProps } from "@/components/Button";
 import { FEATHERS, Hoopoe } from "@/components/Hoopoe";
+import { ThumbBar } from "@/components/ThumbBar";
 import { useKeys } from "@/hooks/useKeys";
 import { clock } from "@/lib/format";
 import { MODE_INFO } from "@/lib/modes";
@@ -81,17 +82,17 @@ export function Results({ title, mode, kind, steps, results, ms, actions }: Resu
   ];
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-4xl animate-open flex-col justify-center px-5 py-12 sm:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <main className="mx-auto flex min-h-dvh max-w-4xl animate-open flex-col justify-center px-5 py-12 phone:min-h-[calc(100dvh-env(safe-area-inset-top))] phone:justify-start phone:pb-0 phone:pt-6 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-6 phone:flex-nowrap phone:items-center phone:gap-4">
         <div className="min-w-0">
           <p className="break-words text-paper-soft">
             {title}, {MODE_INFO[mode].name}
           </p>
-          <h1 className="mt-1 text-4xl font-semibold tracking-tight">
+          <h1 className="mt-1 text-4xl font-semibold tracking-tight phone:text-balance phone:text-3xl">
             {mistakes.length === 0 ? "Everything right" : TITLES[kind]}
           </h1>
         </div>
-        <Hoopoe crest={percent / 100} ink={Math.round((percent / 100) * FEATHERS)} className="h-32 w-auto" />
+        <Hoopoe crest={percent / 100} ink={Math.round((percent / 100) * FEATHERS)} className="h-32 w-auto phone:h-20 phone:shrink-0" />
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-7 sm:grid-cols-5">
@@ -130,20 +131,32 @@ export function Results({ title, mode, kind, steps, results, ms, actions }: Resu
         </section>
       )}
 
-      <div className="mt-10 flex flex-wrap gap-3">
-        {actions.map((action, i) => {
-          const look = { kind: i === 0 ? ("main" as const) : ("normal" as const), shortcut: keyOf(action, i) };
-          return typeof action.to === "string" ? (
-            <ButtonLink key={action.label} href={action.to} {...look}>
-              {action.label}
-            </ButtonLink>
-          ) : (
-            <Button key={action.label} onClick={action.to} {...look}>
-              {action.label}
-            </Button>
-          );
-        })}
+      <div className="mt-10 flex flex-wrap gap-3 phone:mb-4">
+        {actions.map((action, i) => (
+          <ActionButton
+            key={action.label}
+            action={action}
+            kind={i === 0 ? "main" : "normal"}
+            shortcut={keyOf(action, i)}
+            className={i === 0 ? "phone:hidden" : undefined}
+          />
+        ))}
       </div>
+      <ThumbBar>
+        <ActionButton action={actions[0]} kind="main" size="lg" className="text-lg" />
+      </ThumbBar>
     </main>
+  );
+}
+
+function ActionButton({ action: { label, to }, ...look }: { action: ResultAction } & Omit<ButtonProps, "children">) {
+  return typeof to === "string" ? (
+    <ButtonLink href={to} {...look}>
+      {label}
+    </ButtonLink>
+  ) : (
+    <Button onClick={to} {...look}>
+      {label}
+    </Button>
   );
 }

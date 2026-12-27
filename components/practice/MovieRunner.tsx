@@ -5,10 +5,12 @@ import { Button } from "@/components/Button";
 import { FileInput } from "@/components/FileButton";
 import { MovieCommands } from "@/components/MovieCommands";
 import { useActiveTime } from "@/hooks/useActiveTime";
+import { useBriefly } from "@/hooks/useBriefly";
 import { useMoviePlayer, type MovieProblem } from "@/hooks/useMoviePlayer";
-import { firstLetters, hintText, splitWords, type TextMarks } from "@/lib/answer";
+import { isTouch } from "@/hooks/useTouch";
+import { firstLetters, hintText, splitWords } from "@/lib/answer";
 import { cx } from "@/lib/cx";
-import { rulesFor } from "@/lib/modes";
+import { MODE_INFO, rulesFor } from "@/lib/modes";
 import {
   changeMovie,
   isSameFile,
@@ -19,7 +21,6 @@ import {
   playUntil,
   roundFrom,
   roundName,
-  shiftText,
   skipTo,
   timesOf,
   type Movie,
@@ -43,13 +44,22 @@ import { saveMovies } from "@/store/movies";
 import { useSettings } from "@/store/settings";
 import { openVideo, useVideos } from "@/store/videos";
 import { useVolume } from "@/store/volume";
-import { MovieStart, OtherFile, useRoundChoice } from "./MovieStart";
+import { MovieStart, OtherFile, useRoundChoice, type MovieStartProps } from "./MovieStart";
 import { noteFor } from "./note-text";
+import { PhoneButtons } from "./phone/PhoneButtons";
+import { PhoneFrame } from "./phone/PhoneFrame";
+import { PhoneLine, type PhoneField } from "./phone/PhoneLine";
+import { MovieControls, MovieScreen } from "./phone/PhoneMovie";
+import { PhoneMovieStart } from "./phone/PhoneMovieStart";
+import { PauseFacts, PhonePanel } from "./phone/PhonePanel";
+import { HintLetters, PhoneMessage } from "./phone/PhoneStage";
+import { WatchOverMovie, WatchPanel } from "./phone/PhoneWatch";
 import { JUMP_SECONDS, PlayerBar, WatchKeys } from "./PlayerBar";
 import { Note, PracticeFrame } from "./PracticeFrame";
 import { ShortcutBar } from "./ShortcutBar";
 import { StagePanel } from "./StagePanel";
-import { TextBox } from "./TextBox";
+import { SubtitleTime } from "./SubtitleTime";
+import { allRight, TextBox } from "./TextBox";
 import { WordSlots, type FieldHandle } from "./WordSlots";
 
 /** "ready" has the Start button, or asks for the movie file. */
@@ -61,6 +71,8 @@ const GREEN_MS = 500;
 const MORE_KEYS_MS = 500;
 const MESSAGE_MS = 4000;
 const VOLUME_STEP = 10;
+/** On a phone, a tap on the movie shows its controls for this time. */
+const CONTROLS_MS = 3000;
 
 /** After a line. `ms` is the time since the line before. */
 export interface LineAnswer {
@@ -100,6 +112,10 @@ export interface MovieRunnerProps {
 export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, onFinish }: MovieRunnerProps) {
   const file = useVideos(({ files }) => files[movie.id] ?? null);
   const sounds = useSettings((settings) => settings.sounds);
+  /** Fingers get another screen. The movie, the rules and the saving are the same. */
+  const [phone] = useState(isTouch);
+  const phoneField = useRef<PhoneField>(null);
+  const controls = useBriefly(CONTROLS_MS);
   const [stage, setStage] = useState<Stage>(autoStart && file ? "running" : "ready");
   /** False on the start screen. A problem with the file does not start the round again. */
   const [started, setStarted] = useState(autoStart);
@@ -340,6 +356,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
   /** From Practise, or from the start screen. */
   function watch() {
     if (!file) return;
+    phoneField.current?.blur();
     if (stage === "ready" && !problem) {
       setUnsaved(!rememberFile(file));
       goNear(next ? placeOf(movie, next, nextResults.length) : choice.start);
@@ -350,6 +367,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     setWatching(true);
     setPlaying(true);
     setStage("running");
+    controls.show();
     player.start();
   }
 
@@ -358,6 +376,8 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     const chosen = roundFrom(movie, started ? round : (next ?? first), player.now(), end);
     if (!chosen) return setSaid("Nobody speaks after this time. Go back in the movie to practise.");
     if (document.fullscreenElement) void document.exitFullscreen();
+    phoneField.current?.focus();
+    controls.hide();
     setWatching(false);
     setPlaying(false);
     setSubtitles(false);
@@ -382,8 +402,10 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
   }
 
   function pressFullScreen() {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else screen.current?.requestFullscreen().catch(() => setSaid("This browser does not allow full screen here."));
+    if (!CAN_FILL_SCREEN) return;
+    if (document.fullscreenElement) return void document.exitFullscreen();
+    const box = phone ? document.documentElement : screen.current;
+    box?.requestFullscreen().then(phone ? turnScreen : undefined, () => setSaid("This browser does not allow full screen here."));
   }
 
   function begin(again = false) {
@@ -404,11 +426,14 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     setUnsaved(!(rememberFile(file) && isSaved));
     setProblem(null);
     setStage("running");
-    // Some browsers allow it only here, and not a moment later.
+    // Some browsers allow these two only here, and not a moment later.
+    phoneField.current?.focus();
     player.start();
   }
 
   function pause() {
+    phoneField.current?.blur();
+    controls.hide();
     player.pause();
     setTesting(false);
     setStage("paused");
@@ -420,6 +445,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     setTesting(false);
     // The test went over a part of the movie that the learner did not see yet.
     if (before !== null && before < line.start) player.goTo(before);
+    phoneField.current?.focus();
     setStage("running");
   }
 
@@ -459,7 +485,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     const isFull = document.fullscreenElement !== null;
     setFullScreen(isFull);
     // Leaving full screen takes the cursor out of the text.
-    if (!isFull && typing) field.current?.focus();
+    if (!isFull && typing) (phoneField.current ?? field.current)?.focus();
   });
   useEffect(() => {
     const listener = () => onFullScreen();
@@ -468,7 +494,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
   }, []);
 
   useEffect(() => {
-    if (typing) field.current?.focus();
+    if (typing) (phoneField.current ?? field.current)?.focus();
   }, [typing]);
 
   // No other key came, so the movie goes there now.
@@ -559,7 +585,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
       event.preventDefault();
       onEnter();
     } else if (event.key.length === 1 && event.key !== " ") {
-      field.current?.focus();
+      (phoneField.current ?? field.current)?.focus();
     }
   });
   useEffect(() => {
@@ -573,28 +599,241 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
   const message = leaving
     ? "The movie plays to the end of this line."
     : shown
-      ? "This is the answer. Enter: go on."
+      ? phone
+        ? "This is the answer."
+        : "This is the answer. Enter: go on."
       : right
-        ? "Right."
-        : noteFor(state, rules.input);
+        ? phone
+          ? ""
+          : "Right."
+        : noteFor(state, rules.input, phone);
 
   const starting = stage === "ready" && !started && !problem;
   const shownRound = (starting && next) || round;
   const name = roundName(movie, starting && !next ? { ...choice, part: null } : shownRound);
+  const title = watching ? movie.title : `${movie.title}, ${name}`;
   const results = starting ? nextResults : state.results;
+  const comboNow = starting || done ? combo(results) : currentCombo(state);
+  const progress = {
+    back: { href: "/movies", label: "Movies" },
+    count: shownRound.to - shownRound.from,
+    index: starting ? results.length : state.index,
+    outcomes: results.map((result) => result.outcome),
+  };
+  const fileInput = (
+    <FileInput
+      ref={picker}
+      label="Movie file"
+      onFile={(chosen) => {
+        setProblem(null);
+        setStage("ready");
+        setWatching(false);
+        openVideo(movie.id, chosen);
+      }}
+    />
+  );
+  const start: MovieStartProps = {
+    movie,
+    mode,
+    file,
+    choice,
+    onBegin: () => begin(),
+    onWatch: watch,
+    onAgain: () => begin(true),
+    onOpenFile: () => picker.current?.click(),
+    onShow: phone ? player.show : player.goTo,
+  };
+  /** It was another file, or the browser wants a click or a key before it plays sound. */
+  const stop = {
+    title: problem ? PROBLEMS[problem].title : "The movie is ready",
+    main: { label: problem === "broken" ? "Open another file" : problem ? "Play it like this" : "Continue", onPress: () => begin() },
+    other: problem && problem !== "broken" ? { label: "Open another file", onPress: () => picker.current?.click() } : undefined,
+    about: (
+      <>
+        {problem ? (
+          <MovieHelp problem={problem} />
+        ) : (
+          <p>{phone ? "Tap Continue, and the movie goes on." : "Press Enter, and the movie goes on."}</p>
+        )}
+        {!problem && file && <OtherFile movie={movie} file={file} />}
+      </>
+    ),
+  };
+  /** For every kind of player: the bar of a computer, and the controls of a phone. */
+  const playerProps = {
+    playing: watching ? playing : moving,
+    now: target ?? now,
+    end,
+    finished: choice.finished,
+    subtitles,
+    fullScreen,
+    onPlay: pressPlay,
+    onJumpBy: jumpBy,
+    onJumpTo: jump,
+    onSubtitles: () => setSubtitles(!subtitles),
+    onFullScreen: CAN_FILL_SCREEN ? pressFullScreen : null,
+  };
+  const status = (
+    <p role="status" className="sr-only">
+      {done
+        ? `${shown ? "The answer" : "Correct"}: ${step.english} ${POINTS[outcome!]} points.`
+        : state.phase === "fixing"
+          ? message
+          : hintLetters
+            ? `Hint: ${hintLetters}`
+            : ""}
+    </p>
+  );
+
+  if (phone) {
+    const answer = splitWords(step.english);
+    const empty = state.text.trim() === "" && state.words.every((word) => word.trim() === "");
+    const skips = canSkip && (leaving || (!done && empty));
+    const fullName = `${title}, ${MODE_INFO[mode].name}`;
+    const muted = volume.muted || volume.volume === 0;
+    const watchProps = {
+      ...playerProps,
+      muted,
+      // There is no volume here, so the sound comes back also when a keyboard made it silent.
+      onMute: () => useVolume.setState(muted ? { muted: false, volume: volume.volume || 100 } : { muted: true }),
+      onPractise: practiseFromHere,
+    };
+    return (
+      <>
+        {fileInput}
+        <PhoneFrame
+          {...progress}
+          title={fullName}
+          heading={starting || watching ? movie.title : undefined}
+          combo={comboNow}
+          onPause={typing ? pause : null}
+          movie
+          beside={file !== null && (starting || stage !== "ready")}
+          watching={watching && running}
+          // While the movie stands, the controls stay.
+          quiet={playing && !controls.shown}
+          panel={
+            starting ? (
+              <PhoneMovieStart {...start} />
+            ) : stage === "ready" ? (
+              <PhonePanel title={stop.title} main={stop.main} others={stop.other && [stop.other]}>
+                {stop.about}
+              </PhonePanel>
+            ) : stage === "paused" ? (
+              <PhonePanel
+                title="Paused"
+                main={{ label: "Continue", onPress: goBackToWork }}
+                others={state.results.length > 0 ? [{ label: "Finish here", onPress: finishHere }] : []}
+              >
+                <PauseFacts name={fullName} seconds={time.seconds} score={totalScore(results)} combo={comboNow} />
+                <SubtitleTime shift={movie.shift} onMove={move} onTest={test} />
+                {unsaved && <p className="text-sm text-bad">{UNSAVED}</p>}
+              </PhonePanel>
+            ) : watching ? (
+              <WatchPanel {...watchProps} />
+            ) : null
+          }
+          stage={
+            <MovieScreen
+              video={video}
+              title={movie.title}
+              onTap={!running ? null : controls.shown ? controls.hide : controls.show}
+              onPlay={watching ? pressPlay : undefined}
+              onDoubleTap={(side) => {
+                jumpBy(side * JUMP_SECONDS);
+                controls.show();
+              }}
+              said={said}
+            >
+              {typing && controls.shown && <MovieControls {...playerProps} onWatch={watch} touch={controls.touch} />}
+              {watching && running && (
+                <WatchOverMovie
+                  {...watchProps}
+                  shown={controls.shown || !playing}
+                  subtitle={subtitles ? subtitle : ""}
+                  touch={controls.touch}
+                />
+              )}
+            </MovieScreen>
+          }
+          message={
+            controls.shown ? null : hintLetters ? (
+              <PhoneMessage>
+                <HintLetters>{hintLetters}</HintLetters>
+              </PhoneMessage>
+            ) : (
+              <PhoneMessage key={state.mistakes} problem={!done && (state.phase === "fixing" || unsaved)}>
+                {message || (unsaved && UNSAVED)}
+              </PhoneMessage>
+            )
+          }
+          line={
+            <PhoneLine
+              ref={phoneField}
+              label={rules.input === "words" ? "Your words" : "What you hear"}
+              step={`${round.from} ${step.id}`}
+              mistakes={state.mistakes}
+              visible={typing}
+              closed={done}
+              onEnter={onEnter}
+              line={
+                rules.input === "words"
+                  ? {
+                      kind: "words",
+                      answer,
+                      values: shown ? answer.map((word) => word.text) : state.words,
+                      marks: shown ? state.marks.map((mark) => mark || null) : state.marks,
+                      showWords: rules.prompt === "english" && !done,
+                      letters: rules.firstLetters ? firstLetters(step.english) : null,
+                      onWord: setFocusedWord,
+                      onType: (values) => {
+                        if (sounds) playKey();
+                        send({ type: "typeWords", from: 0, values, now: performance.now() });
+                      },
+                    }
+                  : {
+                      kind: "text",
+                      // The finished line has its capital letters and signs.
+                      value: done ? step.english : state.text,
+                      marks: right ? allRight(step.english) : shown ? null : state.textMarks,
+                      onType: (text) => {
+                        if (sounds) playKey();
+                        send({ type: "typeText", text, now: performance.now() });
+                      },
+                    }
+              }
+            />
+          }
+          buttons={
+            <PhoneButtons
+              actions={[
+                { label: "Again", about: "Play the line again", again: true, disabled: !canReplay, onPress: replay },
+                { label: "Hint", about: "Hint for this word", disabled: done, onPress: hint },
+                { label: "Answer", about: "Show answer", disabled: done, onPress: showAnswer },
+              ]}
+              main={
+                skips
+                  ? { label: "Skip", about: "Skip to the next line", onPress: onEnter }
+                  : { label: shown && !leaving ? "Go on" : "Check", disabled: leaving, onPress: onEnter }
+              }
+            />
+          }
+        />
+        {status}
+      </>
+    );
+  }
+
   return (
     <PracticeFrame
       compact
+      {...progress}
       onlyTitle={watching}
-      title={watching ? movie.title : `${movie.title}, ${name}`}
+      title={title}
       mode={mode}
-      back={{ href: "/movies", label: "Movies" }}
       seconds={time.seconds}
       score={watching ? undefined : totalScore(results)}
-      combo={watching ? undefined : starting || done ? combo(results) : currentCombo(state)}
-      count={shownRound.to - shownRound.from}
-      index={starting ? results.length : state.index}
-      outcomes={results.map((result) => result.outcome)}
+      combo={watching ? undefined : comboNow}
       onPause={watching ? undefined : running ? pause : null}
       footer={
         // In a pause it keeps its place, so the movie does not change its size.
@@ -621,34 +860,15 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     >
       {unsaved && (
         <p role="alert" className="pb-2 text-center text-sm text-bad">
-          This browser could not save your last step. Its storage is full or turned off.
+          {UNSAVED}
         </p>
       )}
-      <FileInput
-        ref={picker}
-        label="Movie file"
-        onFile={(chosen) => {
-          setProblem(null);
-          setStage("ready");
-          setWatching(false);
-          openVideo(movie.id, chosen);
-        }}
-      />
+      {fileInput}
 
       {stage === "ready" && !starting && (
         <div className="grid flex-1 place-items-center py-4">
-          <StagePanel
-            title={problem ? PROBLEMS[problem].title : "The movie is ready"}
-            main={{ label: problem === "broken" ? "Open another file" : problem ? "Play it like this" : "Continue", onPress: () => begin() }}
-            other={
-              problem && problem !== "broken"
-                ? { label: "Open another file", onPress: () => picker.current?.click() }
-                : undefined
-            }
-          >
-            {/* It was another file, or the browser wants a key before it plays sound. */}
-            {problem ? <MovieHelp problem={problem} /> : <p>Press Enter, and the movie goes on.</p>}
-            {!problem && file && <OtherFile movie={movie} file={file} />}
+          <StagePanel title={stop.title} main={stop.main} other={stop.other}>
+            {stop.about}
           </StagePanel>
         </div>
       )}
@@ -694,20 +914,10 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
         </div>
         {stage !== "ready" && (
           <PlayerBar
+            {...playerProps}
             watching={watching}
-            playing={watching ? playing : moving}
-            now={target ?? now}
-            end={end}
-            finished={choice.finished}
             volume={volume}
-            subtitles={subtitles}
-            fullScreen={fullScreen}
-            onPlay={pressPlay}
-            onJumpBy={jumpBy}
-            onJumpTo={jump}
             onVolume={(chosen) => useVolume.setState(chosen)}
-            onSubtitles={() => setSubtitles(!subtitles)}
-            onFullScreen={pressFullScreen}
             onChange={watching ? practiseFromHere : watch}
             onDone={() => field.current?.focus()}
           />
@@ -717,17 +927,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
 
       {starting && (
         <div className={cx("flex shrink-0 flex-col justify-center", !file && "flex-1")}>
-          <MovieStart
-            movie={movie}
-            mode={mode}
-            file={file}
-            choice={choice}
-            onBegin={() => begin()}
-            onWatch={watch}
-            onAgain={() => begin(true)}
-            onOpenFile={() => picker.current?.click()}
-            onShow={(ms) => player.goTo(ms)}
-          />
+          <MovieStart {...start} />
         </div>
       )}
 
@@ -786,23 +986,21 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
           </div>
         </div>
       )}
-      <p role="status" className="sr-only">
-        {done
-          ? `${shown ? "The answer" : "Correct"}: ${step.english} ${POINTS[outcome!]} points.`
-          : state.phase === "fixing"
-            ? message
-            : hintLetters
-              ? `Hint: ${hintLetters}`
-              : ""}
-      </p>
+      {status}
     </PracticeFrame>
   );
 }
 
-const allRight = (text: string): TextMarks => ({
-  words: [{ start: 0, end: text.length, ok: true, extra: false }],
-  gaps: [],
-});
+/** An iPhone can show only a movie alone in full screen, and not a page. */
+const CAN_FILL_SCREEN = typeof document !== "undefined" && "requestFullscreen" in document.documentElement;
+
+/** A movie is wide, so in full screen the phone lies on its side. Not every browser can turn the screen. */
+function turnScreen() {
+  const { orientation } = window.screen as { orientation?: { lock?: (to: string) => Promise<void> } };
+  orientation?.lock?.("landscape").catch(() => {});
+}
+
+const UNSAVED = "This browser could not save your last step. Its storage is full or turned off.";
 
 const PROBLEMS: Record<MovieProblem, { title: string; about: string }> = {
   broken: { title: "This file does not play", about: "The browser does not know this kind of movie file." },
@@ -819,9 +1017,7 @@ function MovieHelp({ problem }: { problem: MovieProblem }) {
   );
 }
 
-const MOVES = [-1000, -100, 100, 1000];
-
-/** The pause has the correction for subtitles that are too early or too late. */
+/** The pause, in the place of the line. */
 function Paused({
   shift,
   onMove,
@@ -836,12 +1032,6 @@ function Paused({
   /** null while no line is finished. */
   onFinish: (() => void) | null;
 }) {
-  const buttons = (moves: number[]) =>
-    moves.map((ms) => (
-      <Button key={ms} size="sm" label={`${shiftText(ms)}: move the subtitles`} onClick={() => onMove(ms)}>
-        {shiftText(ms)}
-      </Button>
-    ));
   return (
     <section className="animate-open text-center">
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
@@ -851,18 +1041,7 @@ function Paused({
         </Button>
         {onFinish && <Button onClick={onFinish}>Finish here</Button>}
       </div>
-      <div role="group" aria-label="Time of the subtitles" className="mt-3 flex flex-wrap items-center justify-center gap-2">
-        <span className="mr-1 text-sm text-paper-soft">Subtitles</span>
-        {buttons(MOVES.filter((ms) => ms < 0))}
-        <output className="w-16 text-sm font-semibold tabular-nums">{shiftText(shift)}</output>
-        {buttons(MOVES.filter((ms) => ms > 0))}
-        <Button size="sm" onClick={onTest}>
-          Play this line
-        </Button>
-      </div>
-      <p className="mt-2 text-pretty text-sm text-paper-soft">
-        Does the movie stop before the end of the line? Press +. Does it stop too late? Press −.
-      </p>
+      <SubtitleTime shift={shift} onMove={onMove} onTest={onTest} />
     </section>
   );
 }

@@ -9,6 +9,7 @@ import { Choice } from "@/components/Choice";
 import { FileButton } from "@/components/FileButton";
 import { VoiceHelp } from "@/components/VoiceHelp";
 import { useSpeaker, useVoices } from "@/hooks/useSpeaker";
+import { useTouch } from "@/hooks/useTouch";
 import { APP_NAME, STORAGE_PREFIX } from "@/lib/app";
 import { dayKey } from "@/lib/day";
 import { readFile, saveFile } from "@/lib/files";
@@ -27,11 +28,8 @@ const BEST_VOICE = "best";
 
 const SAMPLE = "This is my voice. Let’s listen, type, recall and write.";
 
-const MOTION_TEXT: Record<(typeof MOTION)[number], string> = {
-  system: "Like my computer",
-  reduce: "On",
-  full: "Off",
-};
+const motionText = (motion: (typeof MOTION)[number], touch: boolean) =>
+  ({ system: touch ? "Like this device" : "Like my computer", reduce: "On", full: "Off" })[motion];
 
 const change = (settings: Partial<Settings>) => useSettings.setState(settings);
 
@@ -55,7 +53,8 @@ function Row({ title, about, children }: { title: string; about?: React.ReactNod
         <h2 className="font-semibold">{title}</h2>
         {about && <p className="mt-1 text-pretty text-sm text-paper-soft">{about}</p>}
       </div>
-      <div>{children}</div>
+      {/* The name of a voice can be longer than the screen of a phone. */}
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
@@ -124,6 +123,7 @@ function SpeedSetting() {
 
 function OtherSettings() {
   const { repeats, sounds, motion } = useSettings();
+  const touch = useTouch();
   return (
     <>
       <Row title="Audio repeats" about="How many times every word and sentence is read.">
@@ -155,7 +155,7 @@ function OtherSettings() {
           label="Reduce motion"
           hideLabel
           value={motion}
-          options={MOTION.map((value) => ({ value, label: MOTION_TEXT[value] }))}
+          options={MOTION.map((value) => ({ value, label: motionText(value, touch) }))}
           onChange={(motion) => change({ motion })}
         />
       </Row>

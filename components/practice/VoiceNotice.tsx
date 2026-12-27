@@ -27,7 +27,7 @@ export function VoiceNotice({ listenOnly }: { listenOnly: boolean }) {
       <button
         type="button"
         onClick={() => setOpen(false)}
-        className="rounded-md px-2 py-1 font-medium text-paper-soft hover:bg-ink-high hover:text-paper"
+        className="rounded-md px-2 py-1 font-medium text-paper-soft hover:bg-ink-high hover:text-paper pointer-coarse:min-h-11 pointer-coarse:px-4"
       >
         Close
       </button>

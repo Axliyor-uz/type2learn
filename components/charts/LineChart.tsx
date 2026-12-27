@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useTouch } from "@/hooks/useTouch";
 import { daysBetween } from "@/lib/day";
 import { longDay, shortDay } from "@/lib/format";
 import { dayTicks } from "@/lib/stats";
+import { ownSwipes } from "@/lib/swipes";
 import type { DayKey } from "@/lib/types";
 
 export interface LineChartProps {
@@ -26,21 +28,27 @@ const FLOOR = HEIGHT - EDGE.bottom;
 /** Every day gets a dot only when no two dots are closer than this. */
 const ROOM_FOR_DOTS = 18;
 
-function useWidth() {
+/** The width of the chart. A finger that goes sideways reads the days. */
+function useChartBox() {
   const [width, setWidth] = useState(0);
   const ref = useCallback((node: HTMLElement | null) => {
     if (!node) return;
     const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     observer.observe(node);
-    return () => observer.disconnect();
+    const endSwipes = ownSwipes(node, "sideways");
+    return () => {
+      observer.disconnect();
+      endSwipes();
+    };
   }, []);
   return [ref, width] as const;
 }
 
 /** One value for each day. Read it with the mouse or with the arrow keys. */
 export function LineChart({ label, points, from, to, ticks, format, color }: LineChartProps) {
-  const [box, width] = useWidth();
+  const [box, width] = useChartBox();
   const [active, setActive] = useState<number | null>(null);
+  const touch = useTouch();
 
   const span = daysBetween(from, to);
   const room = Math.max(0, width - EDGE.left - EDGE.right);
@@ -77,7 +85,7 @@ export function LineChart({ label, points, from, to, ticks, format, color }: Lin
     <div
       ref={box}
       role="group"
-      aria-label={`${label}. A line chart. Read the days with the left and right arrow keys.`}
+      aria-label={`${label}. A line chart. ${touch ? "Touch it to read the days." : "Read the days with the left and right arrow keys."}`}
       tabIndex={0}
       className="relative touch-pan-y rounded-lg"
       style={{ height: HEIGHT }}

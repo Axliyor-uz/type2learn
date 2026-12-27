@@ -75,6 +75,18 @@ export function useRoundChoice(movie: Movie, mode: MovieMode, first: Round, file
   };
 }
 
+/** The round was left after some lines, so it does not start again from its first line. */
+export const goesOn = ({ open }: RoundChoice): boolean => open !== null && open.results.length > 0;
+
+/** What the round has, or why it cannot start. */
+export function aboutRound({ round, open, start, stop }: RoundChoice): string {
+  if (!round) return stop > start ? "Nobody speaks between these times." : "The stop time must be after the start time.";
+  const lines = plural(round.to - round.from, "line");
+  return open && open.results.length > 0
+    ? `You did ${open.results.length} of ${lines} in this round.`
+    : `${lines}. The movie stops after each one.`;
+}
+
 export interface MovieStartProps {
   movie: Movie;
   mode: MovieMode;
@@ -93,9 +105,7 @@ export interface MovieStartProps {
 
 /** The screen before a round: the movie file, and which lines to practise. */
 export function MovieStart({ movie, mode, file, choice, onBegin, onWatch, onAgain, onOpenFile, onShow }: MovieStartProps) {
-  const { round, open, own, part, ending } = choice;
-  const count = round ? round.to - round.from : 0;
-  const goesOn = open !== null && open.results.length > 0;
+  const { round, own, part } = choice;
   return (
     <section className="mx-auto flex w-full max-w-3xl shrink-0 animate-open flex-col items-center py-3 text-center">
       {!file && <h2 className="text-4xl font-semibold tracking-tight">{MODE_INFO[mode].name}</h2>}
@@ -114,19 +124,9 @@ export function MovieStart({ movie, mode, file, choice, onBegin, onWatch, onAgai
       </div>
       {own && <Times movie={movie} choice={choice} onBegin={onBegin} onShow={onShow} />}
       <p className="mt-3 text-pretty text-paper-soft" aria-live="polite">
-        {!round
-          ? choice.stop > choice.start
-            ? "Nobody speaks between these times."
-            : "The stop time must be after the start time."
-          : goesOn
-            ? `You did ${open.results.length} of ${plural(count, "line")} in this round.`
-            : `${plural(count, "line")}. The movie stops after each one.`}
+        {aboutRound(choice)}
       </p>
-      {round && ending > 0 && (
-        <p className="mt-1 text-pretty text-sm text-paper-soft">
-          Another round is open. It ends when you start this one, and its {plural(ending, "finished line")} stay finished.
-        </p>
-      )}
+      <EndingRound choice={choice} />
       {!file && (
         <p className="mt-3 max-w-xl text-pretty text-paper-soft">
           {movie.file ? (
@@ -142,14 +142,14 @@ export function MovieStart({ movie, mode, file, choice, onBegin, onWatch, onAgai
       {file && <OtherFile movie={movie} file={file} />}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <Button kind="main" size="lg" shortcut="Enter" disabled={file !== null && !round} onClick={onBegin}>
-          {!file ? "Open the movie file" : goesOn ? "Continue" : "Practise"}
+          {!file ? "Open the movie file" : goesOn(choice) ? "Continue" : "Practise"}
         </Button>
         {file && (
           <Button size="lg" shortcut="Ctrl+Enter" onClick={onWatch}>
             Watch
           </Button>
         )}
-        {file && goesOn && (
+        {file && goesOn(choice) && (
           <Button size="lg" onClick={onAgain}>
             Start this round again
           </Button>
@@ -164,6 +164,16 @@ export function MovieStart({ movie, mode, file, choice, onBegin, onWatch, onAgai
         </div>
       )}
     </section>
+  );
+}
+
+/** Only one round can be open, so the start of this one ends the other. */
+export function EndingRound({ choice: { round, ending } }: { choice: RoundChoice }) {
+  if (!round || ending === 0) return null;
+  return (
+    <p className="mt-1 text-pretty text-sm text-paper-soft">
+      Another round is open. It ends when you start this one, and its {plural(ending, "finished line")} stay finished.
+    </p>
   );
 }
 

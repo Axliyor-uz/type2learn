@@ -100,7 +100,7 @@ export function AnswerCard({ step, alsoCorrect, outcome, combo, saved, onToggleS
   );
 }
 
-function Pronunciation({ ipa, partOfSpeech }: Pick<LessonItem, "ipa" | "partOfSpeech">) {
+export function Pronunciation({ ipa, partOfSpeech }: Pick<LessonItem, "ipa" | "partOfSpeech">) {
   return (
     <span className="font-lesson text-paper-soft">
       <span lang="en-fonipa">{/^[/[]/.test(ipa) ? ipa : `/${ipa}/`}</span>{" "}

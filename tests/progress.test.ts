@@ -211,6 +211,17 @@ describe("suggestNext", () => {
       lesson: { id: "airport" }, mode: "level-3", reason: "all-done",
     });
   });
+
+  it("finds the next step of one lesson, also when another one was the last", () => {
+    const [daily, airport] = lessons;
+    expect(suggestNext(EMPTY_PROGRESS, [airport])).toMatchObject({ lesson: airport, mode: "level-1", done: 0 });
+    const progress = finish(finish(EMPTY_PROGRESS, "airport", ["level-1", "level-3"]), "daily-routine", all);
+    expect(suggestNext(progress, [airport])).toMatchObject({ lesson: airport, mode: "level-2", done: 0 });
+    expect(suggestNext(left(progress, "airport", "level-3", 3, 1), [airport])).toMatchObject({
+      lesson: airport, mode: "level-3", done: 3, reason: "continue",
+    });
+    expect(suggestNext(progress, [daily])).toMatchObject({ lesson: daily, mode: "level-3", reason: "all-done" });
+  });
 });
 
 describe("stats", () => {

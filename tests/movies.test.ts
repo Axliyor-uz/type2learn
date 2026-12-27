@@ -4,7 +4,7 @@ import {
   type LevelKey, type MovieProgress,
 } from "@/lib/movie-progress";
 import {
-  addMovie, changeMovie, finishedTimes, isSameFile, jumpTo, lastMinutes, lineAt, linesBetween, movieEnd, movieHref, movieSteps, newMovieId,
+  addMovie, changeMovie, finishedTimes, isSameFile, jumpTo, lastMinutes, lineAt, linesBetween, moveTime, movieEnd, movieHref, movieSteps, newMovieId,
   partRound, partsOf, placeOf, playUntil, readTimes, removeMovie, restOf, restoreMovie, roundAfter, roundBetween, roundFrom, roundName,
   shiftText, skipTo, timesOf, titleFrom, type Movie, type Round,
 } from "@/lib/movies";
@@ -184,6 +184,24 @@ describe("a round between two times", () => {
   it("can be the last 20 minutes", () => {
     expect(lastMinutes(m, 300_000)).toEqual({ start: 0, stop: 300_000 });
     expect(lastMinutes(movie("long", 1000), 5_100_000)).toEqual({ start: 5_002_000 - 1_200_000, stop: 5_100_000 });
+  });
+
+  it("has a start and a stop that push each other, so a finger can bring them to every place", () => {
+    const times = { start: 60_000, stop: 180_000 };
+    const end = 6_000_000;
+    // Between its limits, only one of them moves.
+    expect(moveTime(times, "start", 90_000, end)).toEqual({ start: 90_000, stop: 180_000 });
+    expect(moveTime(times, "stop", 70_000, end)).toEqual({ start: 60_000, stop: 70_000 });
+    // Over the other one: both move, and the length stays.
+    expect(moveTime(times, "start", 2_000_000, end)).toEqual({ start: 2_000_000, stop: 2_120_000 });
+    expect(moveTime({ start: 600_000, stop: 720_000 }, "stop", 300_000, end)).toEqual({ start: 180_000, stop: 300_000 });
+    // Never out of the movie, and never shorter than a second.
+    expect(moveTime(times, "start", 5_999_900, end)).toEqual({ start: 5_999_000, stop: end });
+    expect(moveTime(times, "start", -500, end)).toEqual({ start: 0, stop: 180_000 });
+    expect(moveTime(times, "stop", 0, end)).toEqual({ start: 0, stop: 1000 });
+    expect(moveTime(times, "stop", 9_000_000, end)).toEqual({ start: 60_000, stop: end });
+    // The times of an address can both be the end of the movie.
+    expect(moveTime({ start: end, stop: end }, "stop", end - 10_000, end)).toEqual({ start: end - 11_000, stop: end - 10_000 });
   });
 
   it("goes on with the same length, and no line comes two times or never", () => {
