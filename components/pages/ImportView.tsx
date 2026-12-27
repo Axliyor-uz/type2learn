@@ -3,13 +3,13 @@
 import { Banner } from "@astryxdesign/core/Banner";
 import { Card } from "@astryxdesign/core/Card";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "next/navigation";
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { Button, ButtonLink } from "@/components/Button";
 import { CopyButton } from "@/components/CopyButton";
 import { FileButton } from "@/components/FileButton";
 import { useLessons } from "@/components/LessonsProvider";
+import { NOT_SAVED, Rename } from "@/components/Rename";
 import { SmallButton, SmallLink } from "@/components/SmallButton";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
@@ -31,7 +31,6 @@ import { saveExercises, useExercises } from "@/store/exercises";
 import { useSavedDataReady } from "@/store/hydration";
 
 const MOST_PROBLEMS = 10;
-const NOT_SAVED = "This browser could not save it, so nothing changed. Its storage is full or turned off.";
 
 export function ImportView() {
   const ready = useSavedDataReady();
@@ -374,7 +373,11 @@ function YourExercises({ onRemove }: { onRemove: (removed: Removed) => void }) {
         {exercises.map((file) => (
           <li key={file.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
             {renaming === file.id ? (
-              <Rename file={file} onClose={() => setRenaming(null)} />
+              <Rename
+                title={file.title}
+                onSave={(title) => saveExercises((now) => renameExercise(now, file.id, title))}
+                onClose={() => setRenaming(null)}
+              />
             ) : (
               <>
                 <div className="min-w-0 flex-1 basis-72">
@@ -406,53 +409,5 @@ function YourExercises({ onRemove }: { onRemove: (removed: Removed) => void }) {
         ))}
       </ul>
     </section>
-  );
-}
-
-function Rename({ file, onClose }: { file: LessonFile; onClose: () => void }) {
-  const [title, setTitle] = useState(file.title);
-  const [failed, setFailed] = useState(false);
-  const field = useRef<HTMLInputElement>(null);
-  const name = title.trim();
-  useEffect(() => field.current?.select(), []);
-
-  function save() {
-    if (name === "") return;
-    if (saveExercises((exercises) => renameExercise(exercises, file.id, name))) onClose();
-    else setFailed(true);
-  }
-
-  return (
-    <div className="flex w-full flex-wrap gap-3">
-      <TextInput
-        ref={field}
-        label="New name"
-        isLabelHidden
-        value={title}
-        onChange={setTitle}
-        onKeyDown={(event) => {
-          if (event.nativeEvent.isComposing) return;
-          if (event.key === "Enter") {
-            event.preventDefault();
-            save();
-          } else if (event.key === "Escape") {
-            onClose();
-          }
-        }}
-        autoComplete="off"
-        containerClassName="min-w-0 flex-1 basis-72"
-      />
-      <Button kind="main" shortcut="Enter" onClick={save} disabled={name === ""}>
-        Save
-      </Button>
-      <Button shortcut="Esc" onClick={onClose}>
-        Cancel
-      </Button>
-      {failed && (
-        <p role="alert" className="w-full text-sm text-bad">
-          {NOT_SAVED}
-        </p>
-      )}
-    </div>
   );
 }

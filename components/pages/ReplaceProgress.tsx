@@ -10,16 +10,18 @@ import { dayKey } from "@/lib/day";
 import { longDay, plural } from "@/lib/format";
 import type { Backup, SavedData } from "@/lib/transfer";
 import { saveExercises, useExercises } from "@/store/exercises";
+import { saveMovieProgress, saveMovies, useMovieProgress, useMovies } from "@/store/movies";
 import { useProgress } from "@/store/progress";
 import { useSettings } from "@/store/settings";
 
-/** For example "12 finished rounds, 4 sentences, 9 items in review, 2 exercises". */
-export function contentOf({ progress, exercises }: Pick<Backup, "progress" | "exercises">): string {
+/** For example "12 finished rounds, 4 sentences, 9 items in review, 2 exercises, 1 movie". */
+export function contentOf({ progress, exercises, movies }: Pick<Backup, "progress" | "exercises" | "movies">): string {
   return [
     plural(progress.sessions.length, "finished round"),
     plural(progress.writings.length, "sentence"),
     `${plural(Object.keys(progress.cards).length, "item")} in review`,
     exercises && plural(exercises.length, "exercise"),
+    movies && plural(movies.length, "movie"),
   ]
     .filter(Boolean)
     .join(", ");
@@ -29,12 +31,19 @@ export const savedNow = (): SavedData => ({
   progress: useProgress.getState(),
   settings: useSettings.getState(),
   exercises: useExercises.getState().exercises,
+  movies: useMovies.getState().movies,
+  movieProgress: useMovieProgress.getState().progress,
 });
 
 /** Replaces everything. The answer is false when the browser could not save all of it. */
-function putAll({ progress, settings, exercises }: Omit<Backup, "exportedAt">): boolean {
+function putAll({ progress, settings, exercises, movies, movieProgress }: Omit<Backup, "exportedAt">): boolean {
+  // The old ones go away first. Movies are large, so old and new may not fit together.
+  if (exercises !== null) saveExercises(() => []);
+  if (movies !== null) saveMovies(() => []);
   return (
     (exercises === null || saveExercises(() => exercises)) &&
+    (movies === null || saveMovies(() => movies)) &&
+    (movieProgress === null || saveMovieProgress(() => movieProgress)) &&
     useProgress.setState(progress, true) !== false &&
     useSettings.setState(settings, true) !== false
   );
@@ -87,6 +96,7 @@ export function Comparison({
   const today = useToday();
   const progress = useProgress();
   const exercises = useExercises((state) => state.exercises);
+  const movies = useMovies((state) => state.movies);
   const savedOn = backup.exportedAt ? dayKey(new Date(backup.exportedAt)) : null;
   return (
     <Card variant="muted" padding={5} role="status" className="mt-5 max-w-xl animate-open">
@@ -101,11 +111,14 @@ export function Comparison({
         </div>
         <div>
           <dt className="text-paper-soft">This browser now</dt>
-          <dd>{contentOf({ progress, exercises })}</dd>
+          <dd>{contentOf({ progress, exercises, movies })}</dd>
         </div>
       </dl>
       {backup.exercises === null && exercises.length > 0 && (
         <p className="mt-3 text-sm text-paper-soft">This is an old file without exercises, so yours stay.</p>
+      )}
+      {backup.movies === null && movies.length > 0 && (
+        <p className="mt-3 text-sm text-paper-soft">This is an old file without movies, so yours stay.</p>
       )}
       <div className="mt-5 flex flex-wrap gap-3">
         <Button kind="main" onClick={onReplace}>

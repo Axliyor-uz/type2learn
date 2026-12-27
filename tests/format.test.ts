@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { clock, longDay, plural, shortDay, whenDue, wholeMinutes } from "@/lib/format";
+import { clock, longDay, movieClock, plural, readClock, shortDay, whenDue, wholeMinutes } from "@/lib/format";
 
 describe("format", () => {
+  it("shows and reads times in a movie", () => {
+    expect([0, 27, 2100, 3753].map(movieClock)).toEqual(["0:00:00", "0:00:27", "0:35:00", "1:02:33"]);
+    expect(["35:00", "0:35:00", " 1:02:33 ", "0:05", "90:00"].map(readClock)).toEqual([2100, 2100, 3753, 5, 5400]);
+    expect(["", "35", "0:3", "1:60", "1:75:00", "1:2:33", "a:10", "-1:00", "1:02:33:4"].map(readClock)).toEqual(Array(9).fill(null));
+  });
+
   it("writes times and counts", () => {
     expect(clock(84)).toBe("1:24");
     expect(plural(1, "word")).toBe("1 word");

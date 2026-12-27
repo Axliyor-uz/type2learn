@@ -8,6 +8,7 @@ about B1 level, and it works best on a computer with a keyboard.
 - Every word and sentence is read 3 times
 - [Practise your own new words](#import-an-exercise): an AI makes an exercise from 40 or 100 words, and you
   import it
+- [Movies](#movies): watch a movie from your computer, or type every line of it
 - Review after 1, 3, 7, 14 and 30 days
 - Stats, a page with your own sentences, and export and import of your progress
 - Everything is saved in your browser, without a login
@@ -72,7 +73,7 @@ In **Settings** you choose the voice, the speed (0.6x to 1.2x) and how many time
 | S                | Save the word, when the card with the answer is open                |
 | Esc              | Pause. Press it again to go on                                      |
 | 1, 2, 3          | In Write: rate your sentence                                        |
-| 1 to 7           | Open a page from the menu                                           |
+| 1 to 8           | Open a page from the menu                                           |
 
 ### Points
 
@@ -87,6 +88,115 @@ In **Settings** you choose the voice, the speed (0.6x to 1.2x) and how many time
 - **Words per minute** uses five letters as one word, like other typing tests. Long pauses do not count.
 - Every step that was not right the first time goes to **Review**. A right answer there moves it one step on
   (1, 3, 7, 14, 30 days). A mistake sends it back to the first step.
+
+## Movies
+
+Open **Movies** in the menu, or press 8. The movie plays to the end of a line and stops there. You type the
+line. When it is right, the movie goes on by itself to the end of the next line.
+
+1. Press **Open the subtitles** and choose the English subtitles.
+2. Press **Open the movie file** and choose the movie. It stays on your computer: nothing is sent or copied.
+3. Look at the number of lines and the first 5 lines. Then press **Add this movie**.
+
+When you open a movie, you choose **Practise** or **Watch**. Practise stops at every line, and you type it. Watch is
+a normal player without stops. You can change between them at any moment.
+
+A long movie has parts of 20 lines, and every part has its own results page. Every line is saved. After a
+reload, open the movie file again, because the browser forgets it. Then you go on from the same line.
+
+### Choose the times
+
+Before you start, you can press **Choose the times** and practise only a piece of the movie, for example from
+0:35:00 to 0:40:00. Write the times, or move the two handles on the bar (with the keyboard: Left and Right, 10
+seconds). There are also buttons for **To the end** and **Last 20 minutes**. The bar shows the lines that you
+finished in this level.
+
+- A line that is playing at the start or the stop time is always played whole.
+- After your own times, **Go on** opens the next piece of the same length.
+- To stop earlier, press Esc and then **Finish here**. **Go on** continues with the lines that are left.
+- Each level has one open round. When you start another one, the open round ends, and its finished lines stay.
+- The button of a level goes on with the open round. Without one, it starts at the next line that is not finished.
+
+### Levels and keys
+
+| Level   | You see                       |
+| ------- | ----------------------------- |
+| Level 1 | The line                      |
+| Level 2 | The first letter of each word |
+| Level 3 | Only an empty text box        |
+
+In Practise, the keys are the same as in a lesson, with these differences:
+
+| Key                | What it does in Practise                                                 |
+| ------------------ | ------------------------------------------------------------------------ |
+| Ctrl + '           | Plays only this line again                                               |
+| Enter              | Checks the line. With nothing typed, it skips to a line that is far away |
+| Page Up, Page Down | 10 seconds back or forward. Press it more times to go further            |
+| Ctrl + Enter       | Changes to Watch                                                         |
+| Esc                | Pauses the movie and the clock                                           |
+
+In Watch nothing is typed, so single keys work:
+
+| Key           | What it does in Watch                           |
+| ------------- | ----------------------------------------------- |
+| Space         | Play or pause                                   |
+| Left, Right   | 10 seconds back or forward                      |
+| Up, Down      | Louder or quieter                               |
+| M             | Mute                                            |
+| F             | Full screen                                     |
+| C             | Subtitles on or off. They are off at first      |
+| Enter         | Practise from here, from the start of this line |
+
+If the next line is more than 3 seconds away, you also see the button **Skip to the next line**.
+
+Practising a movie counts in Stats, but it makes no review cards, because Review needs an Uzbek text. Watching does
+not count.
+
+### Move in the movie
+
+Under the movie there is a bar for the whole movie. Click it or drag it to go to another time. The lines that you
+finished in this level have a colour there.
+
+- If you go back in Practise, your typed text stays. The movie plays to the same line again and stops there.
+- If you go forward past the line that you are typing, this round ends and a new one starts there. Finished lines are
+  saved. The lines between are not finished, but they are not mistakes.
+- If you go back to a time before the round, a new round starts there too.
+- A new round goes to the stop time of the round before, or to the end of the movie when you are past that time.
+- After the last line there is nothing to type, so in Practise you stay where you are.
+
+The volume is saved in this browser, but it is not in the export.
+
+### Subtitles
+
+The app reads `.srt`, `.vtt` and plain text with a start time before each line:
+
+```text
+0:05 Good morning.
+0:08 Is the train late again?
+1:02:33 See you tomorrow.
+```
+
+You type only what people say. Sounds like `[door closes]`, songs with ♪, names like `JOHN:` and ads are taken
+out. If the app cannot read the file, it says which line has the problem.
+
+Are the subtitles too early or too late? Press Esc. Move them with −1, −0.1, +0.1 and +1 second, and press
+**Play this line** to hear if they fit. This is saved for each movie.
+
+### If the movie does not play, or has no sound
+
+A browser does not know every kind of movie file. The free program [ffmpeg](https://ffmpeg.org) makes a new file that
+works:
+
+```bash
+ffmpeg -i movie.mkv -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -ac 2 movie.mp4
+```
+
+If the new file has no picture, use `-c:v libx264 -pix_fmt yuv420p` in place of `-c:v copy`. This is slower. To
+take the subtitles out of the movie:
+
+```bash
+ffmpeg -i movie.mkv -map 0:s:0 movie.srt
+```
 
 ## Import an exercise
 
@@ -231,8 +341,9 @@ under them.
 
 Progress is saved in one browser, for one address. So Firefox and Brave have different progress, and
 `localhost` and your Vercel address too. To move it, use **Settings, Export progress**, and then **Import
-progress** in the other browser. The file also has your own exercises and settings. It is a good backup too,
-because clearing the browser data deletes everything. With an [account](#your-account) you need no file.
+progress** in the other browser. The file also has your own exercises, your settings and the lines of your
+movies, but not the movie files. It is a good backup too, because clearing the browser data deletes everything.
+Old files still work. With an [account](#your-account) you need no file.
 
 ## Your account
 
@@ -243,7 +354,8 @@ shows your picture, name and email. Press them for **Account and saving**, **Use
 
 On the **Account** page you see when you saved last, and two buttons:
 
-- **Save online:** sends your progress, settings and exercises. It is the same text as **Export progress**.
+- **Save online:** sends your progress, settings, exercises and the lines of your movies, but never a movie file.
+  It is the same text as **Export progress**.
 - **Load online save:** puts the save in place of what is in this browser. It asks first, and you can press Undo.
 
 Nothing is sent by itself, so press **Save online** when you finish practising. If the online save came from another
@@ -338,9 +450,9 @@ npm test        # only the tests
 | `components/`  | The screen parts. `practice/` is the game, `pages/` are the other pages                          |
 | `data/lessons` | The lessons of the app                                                                           |
 | `lib/`         | The rules: checking answers, points, review, lesson format, stats. Almost all are pure functions |
-| `store/`       | Saved progress, settings and exercises (Zustand and localStorage), and who is signed in          |
+| `store/`       | Saved progress, settings, exercises and movies (Zustand, localStorage), and who is signed in     |
 | `theme/`       | The colours and sizes for the Astryx components                                                  |
-| `hooks/`       | Voice, timer and keys                                                                            |
+| `hooks/`       | Voice, timer, keys and the movie player                                                          |
 | `tests/`       | Tests for `lib/` and `store/`                                                                    |
 
 The buttons, menus, forms and cards are from [Astryx](https://github.com/meta/astryx), a free design system. The
@@ -351,6 +463,10 @@ again:
 ```bash
 npx @astryxdesign/cli@0.7.35 theme build theme/source.ts --out theme/quillcrest.css
 ```
+
+The lines of a movie use the same rules as a lesson. `lib/subtitles.ts` reads the subtitles. `lib/movies.ts` chooses
+the lines of a round, and says where the movie waits and what happens when you go to another time.
+`lib/movie-progress.ts` knows the finished lines, and `hooks/useMoviePlayer.ts` plays and stops the movie.
 
 The lesson format is in `lib/lesson-file.ts`. The file `data/lesson.schema.json` is made from it, so do not edit
 it by hand. After a change of the format, run `npx vitest run -u` to make it again.

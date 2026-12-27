@@ -7,6 +7,8 @@ import {
 } from "@/lib/progress";
 import type { ItemResult } from "@/lib/scoring";
 import { DEFAULT_SETTINGS } from "@/lib/settings";
+import type { MovieProgress } from "@/lib/movie-progress";
+import type { Movie } from "@/lib/movies";
 import { cleanProgress, cleanSettings, makeBackup, readBackup, upgradeSettings } from "@/lib/transfer";
 import { exampleLesson } from "./example";
 
@@ -29,13 +31,29 @@ function fullProgress(): Progress {
   return { ...progress, lastLesson: "airport" };
 }
 
+const movie: Movie = {
+  id: "movie-1", title: "My film", shift: -300, file: { name: "film.mp4", size: 5 },
+  lines: [{ start: 1000, end: 2500, text: "Good morning." }, { start: 3000, end: 4000, text: "Is it?" }],
+};
+const movieProgress: MovieProgress = {
+  "movie-1": {
+    "level-1": { lines: [{ from: 0, to: 2 }], open: null, ended: 2 },
+    "level-3": {
+      lines: [{ from: 0, to: 1 }],
+      open: { from: 0, to: 2, start: 0, stop: 3700, length: 3700, part: 0, results: [{ ...result, itemId: "movie-1/1" }], ms: 9, at: 6 },
+      ended: 0,
+    },
+  },
+};
+const noMovies = { movies: [], movieProgress: {} };
+
 describe("export and import", () => {
   it("brings everything back", () => {
     const progress = fullProgress();
     const settings = { ...DEFAULT_SETTINGS, rate: 0.8, sounds: false, voice: "urn:voice" };
     const exercises = [PROMPT_EXAMPLE];
-    const read = readBackup(makeBackup({ progress, settings, exercises }, new Date("2026-12-25T10:00:00Z")));
-    expect(read).toEqual({ backup: { progress, settings, exercises, exportedAt: "2026-12-25T10:00:00.000Z" } });
+    const read = readBackup(makeBackup({ progress, settings, exercises, movies: [movie], movieProgress }, new Date("2026-12-25T10:00:00Z")));
+    expect(read).toEqual({ backup: { progress, settings, exercises, movies: [movie], movieProgress, exportedAt: "2026-12-25T10:00:00.000Z" } });
   });
 
   it("leaves out a damaged exercise and keeps the others", () => {
@@ -45,12 +63,31 @@ describe("export and import", () => {
     expect(read(undefined)).toMatchObject({ backup: { exercises: [] } });
   });
 
+  it("leaves the movies in the browser when the file is older than the movies", () => {
+    for (const version of [1, 2]) {
+      const old = JSON.stringify({ app: "quillcrest", version, progress: fullProgress(), settings: DEFAULT_SETTINGS, exercises: [PROMPT_EXAMPLE] });
+      expect(readBackup(old)).toMatchObject({
+        backup: { progress: fullProgress(), exercises: version === 1 ? null : [PROMPT_EXAMPLE], movies: null, movieProgress: null },
+      });
+    }
+    // A new file without movies means that there were none.
+    const empty = makeBackup({ progress: EMPTY_PROGRESS, settings: DEFAULT_SETTINGS, exercises: [], ...noMovies }, new Date());
+    expect(readBackup(empty)).toMatchObject({ backup: noMovies });
+  });
+
+  it("reads movies from version 3, which had finished parts", () => {
+    const parts = { "movie-1": { "level-1": { finished: [0], open: {} }, "level-3": { finished: [], open: { 0: { results: [{ ...result, itemId: "movie-1/1" }], ms: 9, at: 6 } } } } };
+    const old = JSON.stringify({ app: "quillcrest", version: 3, progress: fullProgress(), settings: DEFAULT_SETTINGS, exercises: [], movies: [movie], movieProgress: parts });
+    const now = { "movie-1": { ...movieProgress["movie-1"], "level-1": { ...movieProgress["movie-1"]["level-1"], ended: 0 } } };
+    expect(readBackup(old)).toMatchObject({ backup: { movies: [movie], movieProgress: now, progress: fullProgress() } });
+  });
+
   it("explains why a file cannot be used", () => {
     const problem = (text: string) => (readBackup(text) as { problem: string }).problem;
     expect(problem("hello")).toContain("not valid JSON");
     expect(problem("[]")).toContain("not a Quillcrest progress file");
     expect(problem('{"app":"other","version":1,"progress":{}}')).toContain("not a Quillcrest");
-    expect(problem('{"app":"quillcrest","version":3,"progress":{}}')).toContain("newer version");
+    expect(problem('{"app":"quillcrest","version":5,"progress":{}}')).toContain("newer version");
     expect(problem(exerciseText(PROMPT_EXAMPLE))).toContain("Import exercise page");
   });
 });
@@ -105,7 +142,7 @@ describe("data from the first version", () => {
 
   it("keeps one reading when it was chosen in this version", () => {
     const settings = { ...DEFAULT_SETTINGS, repeats: 1 as const };
-    const read = readBackup(makeBackup({ progress: EMPTY_PROGRESS, settings, exercises: [] }, new Date()));
+    const read = readBackup(makeBackup({ progress: EMPTY_PROGRESS, settings, exercises: [], ...noMovies }, new Date()));
     expect(read).toMatchObject({ backup: { settings: { repeats: 1 } } });
   });
 });

@@ -31,6 +31,10 @@ export const PRACTICE_MODES = ["level-1", "level-2", "level-3", "translate"] as 
 /** Modes that are checked and scored. */
 export type PracticeMode = (typeof PRACTICE_MODES)[number];
 
+/** A movie has no Uzbek text, so it has no Translate and no Write. */
+export const MOVIE_MODES = ["level-1", "level-2", "level-3"] as const satisfies readonly PracticeMode[];
+export type MovieMode = (typeof MOVIE_MODES)[number];
+
 export const MODES = [...PRACTICE_MODES, "write"] as const;
 export type Mode = (typeof MODES)[number];
 

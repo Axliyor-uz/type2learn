@@ -12,16 +12,18 @@ export interface CopyButtonProps {
   text: string;
   children: string;
   /** Keys do nothing while the cursor is in a text box. */
-  showKey: boolean;
+  showKey?: boolean;
+  /** One of many on the page, so it is small and has no key. */
+  small?: boolean;
 }
 
 /** Copies a text for another app, and says so. The C key does the same. */
-export function CopyButton({ text, children, showKey }: CopyButtonProps) {
+export function CopyButton({ text, children, showKey = false, small = false }: CopyButtonProps) {
   const [result, setResult] = useState<"copied" | "failed" | null>(null);
   const copied = result === "copied";
 
   const copy = async () => setResult((await copyText(text)) ? "copied" : "failed");
-  useKeys({ c: copy });
+  useKeys({ c: small ? undefined : copy });
 
   useEffect(() => {
     if (!copied) return;
@@ -32,7 +34,8 @@ export function CopyButton({ text, children, showKey }: CopyButtonProps) {
   return (
     <div>
       <Button
-        kind="main"
+        kind={small ? "normal" : "main"}
+        size={small ? "sm" : undefined}
         shortcut={showKey ? "C" : undefined}
         onClick={copy}
         // Both texts are in one place, so the button keeps its size.

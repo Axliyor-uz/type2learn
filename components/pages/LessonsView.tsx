@@ -2,13 +2,11 @@
 
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
-import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { useLessons } from "@/components/LessonsProvider";
+import { ModeLink } from "@/components/ModeLink";
 import { APP_NAME } from "@/lib/app";
-import { cx } from "@/lib/cx";
 import { firstWords, practiceHref } from "@/lib/lessons";
-import { MODE_INFO } from "@/lib/modes";
 import { finishedModes, openRound, type Progress } from "@/lib/progress";
 import { MODES, type Lesson, type Mode } from "@/lib/types";
 import { useSavedDataReady } from "@/store/hydration";
@@ -70,7 +68,7 @@ function LessonCard({ lesson, progress }: { lesson: Lesson; progress: Progress }
       <ul className="-mx-2 mt-auto">
         {MODES.map((mode) => (
           <li key={mode}>
-            <ModeLink lesson={lesson} mode={mode} progress={progress} />
+            <LessonModeLink lesson={lesson} mode={mode} progress={progress} />
           </li>
         ))}
       </ul>
@@ -79,7 +77,7 @@ function LessonCard({ lesson, progress }: { lesson: Lesson; progress: Progress }
 }
 
 /** One mode of a lesson. The line under it shows the best score, or how far it is. */
-function ModeLink({ lesson, mode, progress }: { lesson: Lesson; mode: Mode; progress: Progress }) {
+function LessonModeLink({ lesson, mode, progress }: { lesson: Lesson; mode: Mode; progress: Progress }) {
   const best = progress.modes[lesson.id]?.[mode];
   const open = openRound(progress, lesson, mode)?.results.length ?? 0;
   const count = lesson.steps.length;
@@ -94,24 +92,5 @@ function ModeLink({ lesson, mode, progress }: { lesson: Lesson; mode: Mode; prog
     share = mode === "write" ? 1 : best.best / Math.max(1, best.most);
   }
 
-  return (
-    <Link
-      href={practiceHref(lesson, mode)}
-      className="block rounded-lg px-2 pb-2 pt-1.5 transition-colors hover:bg-ink-high"
-    >
-      <span className="flex items-baseline gap-2">
-        <span className="font-medium">{MODE_INFO[mode].name}</span>
-        <span className="text-sm text-paper-faint">{MODE_INFO[mode].short}</span>
-        <span className="ml-auto text-sm tabular-nums text-paper-soft">
-          {status || <span className="sr-only">Not started</span>}
-        </span>
-      </span>
-      <span aria-hidden className="mt-1.5 block h-[3px] rounded-full bg-ink-high">
-        <span
-          className={cx("block h-full rounded-full transition-[width] duration-500", open > 0 ? "bg-paper-soft" : "bg-crest")}
-          style={{ width: `${share * 100}%` }}
-        />
-      </span>
-    </Link>
-  );
+  return <ModeLink href={practiceHref(lesson, mode)} mode={mode} status={status} share={share} open={open > 0} />;
 }

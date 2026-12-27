@@ -26,6 +26,8 @@ const PAGES = [
   { href: "/stats", label: "Stats" },
   { href: "/import", label: "Import exercise" },
   { href: "/settings", label: "Settings" },
+  // At the end, so the numbers of the other pages stay.
+  { href: "/movies", label: "Movies" },
 ];
 
 /** A list on the left on wide screens, a menu button at the top on small ones. */
