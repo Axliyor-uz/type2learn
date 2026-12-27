@@ -182,7 +182,7 @@ export function Note({
 }
 
 /** Makes the ‸ sign large enough to see. */
-function WithSign({ text }: { text: string }) {
+export function WithSign({ text }: { text: string }) {
   const [before, after] = text.split("‸");
   return (
     <>

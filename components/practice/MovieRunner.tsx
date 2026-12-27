@@ -6,7 +6,7 @@ import { FileInput } from "@/components/FileButton";
 import { MovieCommands } from "@/components/MovieCommands";
 import { useActiveTime } from "@/hooks/useActiveTime";
 import { useMoviePlayer, type MovieProblem } from "@/hooks/useMoviePlayer";
-import { firstLetters, hintText, splitWords, type TextMarks } from "@/lib/answer";
+import { firstLetters, hintText, splitWords } from "@/lib/answer";
 import { cx } from "@/lib/cx";
 import { rulesFor } from "@/lib/modes";
 import {
@@ -49,7 +49,7 @@ import { JUMP_SECONDS, PlayerBar, WatchKeys } from "./PlayerBar";
 import { Note, PracticeFrame } from "./PracticeFrame";
 import { ShortcutBar } from "./ShortcutBar";
 import { StagePanel } from "./StagePanel";
-import { TextBox } from "./TextBox";
+import { allRight, TextBox } from "./TextBox";
 import { WordSlots, type FieldHandle } from "./WordSlots";
 
 /** "ready" has the Start button, or asks for the movie file. */
@@ -798,11 +798,6 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     </PracticeFrame>
   );
 }
-
-const allRight = (text: string): TextMarks => ({
-  words: [{ start: 0, end: text.length, ok: true, extra: false }],
-  gaps: [],
-});
 
 const PROBLEMS: Record<MovieProblem, { title: string; about: string }> = {
   broken: { title: "This file does not play", about: "The browser does not know this kind of movie file." },

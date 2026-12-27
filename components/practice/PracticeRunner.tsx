@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useActiveTime } from "@/hooks/useActiveTime";
 import { useSpeaker } from "@/hooks/useSpeaker";
+import { isTouch } from "@/hooks/useTouch";
 import { firstLetters, hintText, splitWords } from "@/lib/answer";
 import { cx } from "@/lib/cx";
 import { dayKey } from "@/lib/day";
@@ -28,10 +29,16 @@ import { useSettings } from "@/store/settings";
 import { AnswerCard } from "./AnswerCard";
 import { AudioButton } from "./AudioButton";
 import { noteFor } from "./note-text";
+import { PhoneButtons } from "./phone/PhoneButtons";
+import { PhoneCard } from "./phone/PhoneCard";
+import { PhoneFrame } from "./phone/PhoneFrame";
+import { PhoneLine, type PhoneField } from "./phone/PhoneLine";
+import { PauseFacts, PhonePanel } from "./phone/PhonePanel";
+import { HintLetters, PhoneMessage, PhonePrompt } from "./phone/PhoneStage";
 import { Note, PracticeFrame } from "./PracticeFrame";
 import { ShortcutBar } from "./ShortcutBar";
 import { StagePanel } from "./StagePanel";
-import { TextBox } from "./TextBox";
+import { allRight, TextBox } from "./TextBox";
 import { VoiceNotice } from "./VoiceNotice";
 import { WordSlots, type FieldHandle } from "./WordSlots";
 
@@ -68,12 +75,15 @@ export function PracticeRunner({
   onAnswer,
   onFinish,
 }: PracticeRunnerProps) {
+  /** Fingers get another screen. The rules, the sounds and the saving are the same. */
+  const [phone] = useState(isTouch);
   const [stage, setStage] = useState<Stage>(autoStart ? "running" : "ready");
   const [state, setState] = useState(() => startPractice(mode, steps, startResults));
   /** The newest state, for keys that arrive before the next render. */
   const latest = useRef(state);
   const [focusedWord, setFocusedWord] = useState(0);
   const field = useRef<FieldHandle>(null);
+  const line = useRef<PhoneField>(null);
   const running = stage === "running";
   const time = useActiveTime(startMs, running && !state.finished);
   const countedMs = useRef(startMs);
@@ -124,6 +134,16 @@ export function PracticeRunner({
     if (canPlay) speaker.play(step.english, repeats);
   };
   const save = () => useProgress.setState((progress) => toggleSaved(progress, step.id, dayKey()));
+  const focus = () => (phone ? line : field).current?.focus();
+  const start = () => {
+    // An iPhone opens the keyboard only here, in the tap, and not a moment later.
+    if (phone) focus();
+    setStage("running");
+  };
+  const pause = () => {
+    line.current?.blur();
+    setStage("paused");
+  };
 
   // Level 3 needs a voice, so the rules change when there is none.
   const setVoice = useEffectEvent((available: boolean) => send({ type: "voice", available }));
@@ -143,8 +163,9 @@ export function PracticeRunner({
   }, [autoplay, step.id, stop]);
 
   // After a pause the cursor goes back to the word where it was.
+  const goBackToText = useEffectEvent(focus);
   useEffect(() => {
-    if (running) field.current?.focus();
+    if (running) goBackToText();
   }, [running]);
 
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -155,13 +176,13 @@ export function PracticeRunner({
     const onControl = target.closest("a, button, summary, input, textarea") !== null;
     if (event.key === "Escape" && !withModifier && stage !== "ready") {
       event.preventDefault();
-      if (!event.repeat) setStage(running ? "paused" : "running");
+      if (!event.repeat) (running ? pause : start)();
       return;
     }
     if (!running) {
       if (event.key === "Enter" && !withModifier && !event.repeat && !onControl) {
         event.preventDefault();
-        setStage("running");
+        start();
       }
       return;
     }
@@ -175,17 +196,19 @@ export function PracticeRunner({
       return;
     }
     if (withModifier || event.repeat) return;
+    // The field of a phone keeps the focus also when the step is done, and nothing is typed then.
+    const inText = target.closest("input, textarea") !== null;
     if (latest.current.phase === "done") {
       if (event.key === "Enter" && !onControl) {
         event.preventDefault();
         next();
-      } else if (event.key.toLowerCase() === "s" && !target.closest("input, textarea")) {
+      } else if (event.key.toLowerCase() === "s" && (!inText || (phone && event.code === "KeyS"))) {
         event.preventDefault();
         save();
       }
-    } else if (event.key.length === 1 && event.key !== " " && !target.closest("input, textarea")) {
+    } else if (event.key.length === 1 && event.key !== " " && !inText) {
       // The cursor was lost, for example after a click. The letter still counts.
-      field.current?.focus();
+      focus();
     }
   });
   useEffect(() => {
@@ -195,9 +218,155 @@ export function PracticeRunner({
 
   const hinted = hintedWord(state);
   const hintLetters = hinted && hintText(hinted.word.text, hinted.level);
-  const message = noteFor(state, rules.input);
+  const message = noteFor(state, rules.input, phone);
   const comboNow = done ? combo(state.results) : currentCombo(state);
   const outcome = done ? state.results.at(-1)!.outcome : null;
+  const listen = "Listen, and write everything you hear.";
+  const goesOn = startResults.length > 0;
+  const startAbout = (
+    <>
+      <p>{MODE_INFO[mode].about}</p>
+      <p>
+        {goesOn
+          ? `You did ${startResults.length} of ${steps.length} steps last time.`
+          : `${contentOf(steps)}${speaker.status === "none" ? "" : `, and you hear each one ${timesText(repeats)}`}.`}
+      </p>
+    </>
+  );
+  const status = (
+    <p role="status" className="sr-only">
+      {done
+        ? `${outcome === "shown" ? "The answer" : "Correct"}: ${step.english} ${POINTS[outcome!]} points.`
+        : state.phase === "fixing"
+          ? message
+          : hintLetters
+            ? `Hint: ${hintLetters}`
+            : ""}
+    </p>
+  );
+
+  if (phone) {
+    const shown = outcome === "shown";
+    const answer = splitWords(step.english);
+    return (
+      <>
+        <PhoneFrame
+          title={`${title}, ${MODE_INFO[mode].name}`}
+          back={back}
+          count={steps.length}
+          index={state.index}
+          outcomes={state.results.map((result) => result.outcome)}
+          combo={comboNow}
+          onPause={running ? pause : null}
+          panel={
+            stage === "ready" ? (
+              <PhonePanel
+                title={MODE_INFO[mode].name}
+                main={{ label: goesOn ? "Continue" : "Start", onPress: start }}
+                others={goesOn && onRestart ? [{ label: "Start from the beginning", onPress: onRestart }] : []}
+              >
+                {startAbout}
+                {speaker.status === "none" && <VoiceNotice listenOnly={mode === "level-3"} />}
+              </PhonePanel>
+            ) : stage === "paused" ? (
+              <PhonePanel title="Paused" main={{ label: "Continue", onPress: start }}>
+                <PauseFacts
+                  name={`${title}, ${MODE_INFO[mode].name}`}
+                  seconds={time.seconds}
+                  score={totalScore(state.results)}
+                  combo={comboNow}
+                />
+              </PhonePanel>
+            ) : null
+          }
+          card={done}
+          stage={
+            done ? (
+              <PhoneCard
+                key={step.id}
+                step={step}
+                alsoCorrect={otherAnswer(state)}
+                outcome={outcome!}
+                combo={comboNow}
+                saved={saved}
+                onToggleSaved={save}
+              />
+            ) : (
+              <PhonePrompt
+                key={step.id}
+                uzbek={rules.prompt === "uzbek" ? step.uzbek : null}
+                about={rules.prompt === "audio" ? listen : null}
+                audio={canPlay ? { reading: speaker.reading, onPress: replay } : null}
+              />
+            )
+          }
+          message={
+            speaker.failed ? (
+              <PhoneMessage>The audio did not play. Tap Again, or choose another voice in Settings.</PhoneMessage>
+            ) : hintLetters ? (
+              <PhoneMessage>
+                <HintLetters>{hintLetters}</HintLetters>
+              </PhoneMessage>
+            ) : (
+              !done && (
+                <PhoneMessage key={state.mistakes} problem>
+                  {message}
+                </PhoneMessage>
+              )
+            )
+          }
+          line={
+            <PhoneLine
+              ref={line}
+              label={rules.input === "words" ? "Your words" : rules.prompt === "audio" ? "What you hear" : "Your translation in English"}
+              step={`${state.index} ${step.id}`}
+              mistakes={state.mistakes}
+              visible={running}
+              closed={done}
+              onEnter={done ? next : check}
+              line={
+                rules.input === "words"
+                  ? {
+                      kind: "words",
+                      answer,
+                      values: shown ? answer.map((word) => word.text) : state.words,
+                      marks: shown ? state.marks.map((mark) => mark || null) : state.marks,
+                      // The card shows the answer too, and needs the room.
+                      showWords: rules.prompt === "english" && !done,
+                      letters: rules.firstLetters ? firstLetters(step.english) : null,
+                      onWord: setFocusedWord,
+                      onType: (values) => {
+                        if (sounds) playKey();
+                        send({ type: "typeWords", from: 0, values, now: performance.now() });
+                      },
+                    }
+                  : {
+                      kind: "text",
+                      value: shown ? step.english : state.text,
+                      marks: shown ? null : done ? allRight(state.text) : state.textMarks,
+                      onType: (text) => {
+                        if (sounds) playKey();
+                        send({ type: "typeText", text, now: performance.now() });
+                      },
+                    }
+              }
+            />
+          }
+          buttons={
+            <PhoneButtons
+              actions={[
+                { label: "Again", about: "Play the audio again", again: true, disabled: !canPlay, speaking: canPlay && speaker.reading?.speaking, onPress: replay },
+                { label: "Hint", about: "Hint for this word", disabled: done, onPress: hint },
+                { label: "Answer", about: "Show answer", disabled: done, onPress: showAnswer },
+              ]}
+              main={done ? { label: "Next", onPress: next } : { label: "Check", onPress: check }}
+            />
+          }
+        />
+        {status}
+      </>
+    );
+  }
 
   return (
     <PracticeFrame
@@ -210,7 +379,7 @@ export function PracticeRunner({
       count={steps.length}
       index={state.index}
       outcomes={state.results.map((result) => result.outcome)}
-      onPause={running ? () => setStage("paused") : null}
+      onPause={running ? pause : null}
       footer={
         running && (
           <ShortcutBar
@@ -241,25 +410,16 @@ export function PracticeRunner({
         <div className="grid flex-1 place-items-center py-6">
           <StagePanel
             title={MODE_INFO[mode].name}
-            main={{ label: startResults.length > 0 ? "Continue" : "Start", onPress: () => setStage("running") }}
-            other={
-              startResults.length > 0 && onRestart
-                ? { label: "Start from the beginning", onPress: onRestart }
-                : undefined
-            }
+            main={{ label: goesOn ? "Continue" : "Start", onPress: start }}
+            other={goesOn && onRestart ? { label: "Start from the beginning", onPress: onRestart } : undefined}
           >
-            <p>{MODE_INFO[mode].about}</p>
-            <p>
-              {startResults.length > 0
-                ? `You did ${startResults.length} of ${steps.length} steps last time.`
-                : `${contentOf(steps)}${speaker.status === "none" ? "" : `, and you hear each one ${timesText(repeats)}`}.`}
-            </p>
+            {startAbout}
           </StagePanel>
         </div>
       )}
       {stage === "paused" && (
         <div className="grid flex-1 place-items-center py-6">
-          <StagePanel title="Paused" main={{ label: "Continue", onPress: () => setStage("running") }}>
+          <StagePanel title="Paused" main={{ label: "Continue", onPress: start }}>
             <p>The clock and the voice wait for you.</p>
           </StagePanel>
         </div>
@@ -296,7 +456,7 @@ export function PracticeRunner({
                 </p>
               )}
               {rules.prompt === "audio" && (
-                <p className="mb-14 text-center text-paper-soft">Listen, and write everything you hear.</p>
+                <p className="mb-14 text-center text-paper-soft">{listen}</p>
               )}
               {rules.input === "words" ? (
                 <WordSlots
@@ -340,15 +500,7 @@ export function PracticeRunner({
           )}
         </div>
       )}
-      <p role="status" className="sr-only">
-        {done
-          ? `${outcome === "shown" ? "The answer" : "Correct"}: ${step.english} ${POINTS[outcome!]} points.`
-          : state.phase === "fixing"
-            ? message
-            : hintLetters
-              ? `Hint: ${hintLetters}`
-              : ""}
-      </p>
+      {status}
     </PracticeFrame>
   );
 }

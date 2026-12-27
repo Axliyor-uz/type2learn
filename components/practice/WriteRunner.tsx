@@ -6,7 +6,9 @@ import { Highlighted } from "@/components/Highlighted";
 import { RatingButtons } from "@/components/RatingButtons";
 import { useActiveTime } from "@/hooks/useActiveTime";
 import { useSpeaker } from "@/hooks/useSpeaker";
+import { isTouch } from "@/hooks/useTouch";
 import { dayKey } from "@/lib/day";
+import { MODE_INFO } from "@/lib/modes";
 import { addWriting, editWriting, finishWriting, type Rating } from "@/lib/progress";
 import { shortcutOf } from "@/lib/shortcuts";
 import { playKey, playSuccess, playWrong } from "@/lib/sounds";
@@ -15,9 +17,14 @@ import type { Lesson } from "@/lib/types";
 import { checkSentence, markExpression, markForm, taskOf, type SentenceProblem } from "@/lib/writing";
 import { useProgress } from "@/store/progress";
 import { useSettings } from "@/store/settings";
+import { PhoneButtons } from "./phone/PhoneButtons";
+import { PhoneFrame } from "./phone/PhoneFrame";
+import { PhoneLine, type PhoneField } from "./phone/PhoneLine";
+import { PauseFacts, PhonePanel } from "./phone/PhonePanel";
+import { PhoneMessage } from "./phone/PhoneStage";
 import { Note, PracticeFrame } from "./PracticeFrame";
 import { ShortcutBar } from "./ShortcutBar";
-import { TextBox } from "./TextBox";
+import { allRight, TextBox } from "./TextBox";
 import type { FieldHandle } from "./WordSlots";
 
 const MESSAGES: Record<Exclude<SentenceProblem, "no-expression">, string> = {
@@ -38,6 +45,9 @@ export function WriteRunner({
   back: { href: string; label: string };
   onFinish: () => void;
 }) {
+  /** Fingers get another screen, and only that one has a pause. */
+  const [phone] = useState(isTouch);
+  const [paused, setPaused] = useState(false);
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [problem, setProblem] = useState<SentenceProblem | null>(null);
@@ -48,9 +58,10 @@ export function WriteRunner({
 
   const sounds = useSettings((settings) => settings.sounds);
   const speaker = useSpeaker();
-  const time = useActiveTime(0, true);
+  const time = useActiveTime(0, !paused);
   const countedMs = useRef(0);
   const field = useRef<FieldHandle>(null);
+  const line = useRef<PhoneField>(null);
 
   const item = words[index];
   const model = <Highlighted pieces={markForm(item.sentence, item.formInSentence)} />;
@@ -109,8 +120,21 @@ export function WriteRunner({
   const replay = () => speaker.play(isSaved || example ? item.sentence : item.word);
   const showExample = () => {
     setExample(true);
+    // A phone has no room for both.
+    if (phone) setProblem(null);
     field.current?.focus();
   };
+  const pause = () => {
+    line.current?.blur();
+    speaker.stop();
+    setPaused(true);
+  };
+  const goOn = () => {
+    // An iPhone opens the keyboard only here, in the tap, and not a moment later.
+    line.current?.focus();
+    setPaused(false);
+  };
+  useEffect(() => line.current?.focus(), []);
 
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing) return;
@@ -123,9 +147,11 @@ export function WriteRunner({
       return;
     }
     if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+    if (phone && event.key === "Escape") return (paused ? goOn : pause)();
+    if (paused) return;
     const target = event.target as HTMLElement;
     if (!isSaved) {
-      if (event.key.length === 1 && event.key !== " " && !target.closest("textarea")) field.current?.focus();
+      if (event.key.length === 1 && event.key !== " " && !target.closest("textarea")) (phone ? line : field).current?.focus();
     } else if (event.key === "Enter" && !target.closest("a, button")) {
       event.preventDefault();
       next();
@@ -144,6 +170,119 @@ export function WriteRunner({
       : problem
         ? MESSAGES[problem]
         : "Enter: check.";
+  const rating = <RatingButtons value={saved?.rating ?? null} onChange={rate} showKeys />;
+  const status = (
+    <p role="status" className="sr-only">
+      {isSaved
+        ? `Your sentence is saved. ${phone ? "How good is it?" : "Rate it with the keys 1, 2 or 3."}`
+        : problem
+          ? message
+          : ""}
+    </p>
+  );
+
+  if (phone) {
+    const name = `${lesson.title}, ${MODE_INFO.write.name}`;
+    return (
+      <>
+        <PhoneFrame
+          title={name}
+          back={back}
+          count={words.length}
+          index={index}
+          outcomes={Array(isSaved ? index + 1 : index).fill("first-try")}
+          combo={isSaved ? index + 1 : index}
+          onPause={paused ? null : pause}
+          panel={
+            paused ? (
+              <PhonePanel title="Paused" main={{ label: "Continue", onPress: goOn }}>
+                <PauseFacts name={name} seconds={time.seconds} />
+              </PhonePanel>
+            ) : null
+          }
+          card={isSaved}
+          stage={
+            isSaved ? (
+              // The sentence itself is under the card, in the line where it was written.
+              <div className="flex h-full items-center px-2 pb-1">
+                <article className="max-h-full w-full animate-open overflow-y-auto overscroll-contain rounded-2xl bg-good-deep px-4 py-3">
+                  <p className="text-sm font-medium text-paper-soft">
+                    <span className="text-good">Your sentence is saved.</span> Compare it:
+                  </p>
+                  <p className="mb-3 mt-0.5 text-pretty font-lesson text-xl leading-snug">{model}</p>
+                  {rating}
+                </article>
+              </div>
+            ) : (
+              <div key={index} className="flex min-h-full animate-open flex-col items-center justify-center px-4 py-2 text-center">
+                <p className="text-sm text-paper-soft group-data-tight/stage:hidden">Write your own sentence with</p>
+                <p className="font-lesson text-3xl text-crest">{item.word}</p>
+                <p lang="uz" className="text-lg text-paper-soft">
+                  {item.uzbek}
+                </p>
+                {example && <p className="mt-2 font-lesson text-xl leading-snug text-paper-soft">For example: {model}</p>}
+              </div>
+            )
+          }
+          message={
+            problem && (
+              <PhoneMessage key={tries} problem>
+                {problem === "no-expression" ? (
+                  <span className="flex items-center gap-3 py-1 text-left">
+                    <span className="flex-1">{message}</span>
+                    <Button onClick={save} className="shrink-0 px-3 text-sm">
+                      I used it. Save
+                    </Button>
+                  </span>
+                ) : (
+                  message
+                )}
+              </PhoneMessage>
+            )
+          }
+          line={
+            <PhoneLine
+              ref={line}
+              label={`Your sentence with ${item.word}`}
+              step={String(index)}
+              mistakes={0}
+              visible={!paused}
+              closed={isSaved}
+              placeholder="Tap here to write"
+              onEnter={isSaved ? next : check}
+              line={{
+                kind: "text",
+                value: text,
+                marks: isSaved ? allRight(text) : null,
+                onType: (value) => {
+                  if (sounds) playKey();
+                  setText(value);
+                  setProblem(null);
+                },
+              }}
+            />
+          }
+          buttons={
+            <PhoneButtons
+              actions={[
+                {
+                  label: "Listen",
+                  about: `Listen to the ${isSaved || example ? "example" : "word"}`,
+                  again: true,
+                  disabled: !speaker.voice,
+                  speaking: speaker.reading?.speaking,
+                  onPress: replay,
+                },
+                { label: "Example", about: "Show an example", disabled: isSaved || example, onPress: showExample },
+              ]}
+              main={isSaved ? { label: "Next", onPress: next } : { label: "Check", onPress: check }}
+            />
+          }
+        />
+        {status}
+      </>
+    );
+  }
 
   return (
     <PracticeFrame
@@ -182,9 +321,7 @@ export function WriteRunner({
             <p className="mt-1 text-pretty font-lesson text-2xl leading-snug text-paper-soft">
               {model}
             </p>
-            <div className="mt-7">
-              <RatingButtons value={saved?.rating ?? null} onChange={rate} showKeys />
-            </div>
+            <div className="mt-7">{rating}</div>
           </article>
         ) : (
           <div key={index} className="w-full animate-open">
@@ -225,9 +362,7 @@ export function WriteRunner({
           </div>
         )}
       </div>
-      <p role="status" className="sr-only">
-        {isSaved ? "Your sentence is saved. Rate it with the keys 1, 2 or 3." : problem ? message : ""}
-      </p>
+      {status}
     </PracticeFrame>
   );
 }

@@ -26,7 +26,7 @@ export function AudioButton({ reading, size = "normal", className, onPress }: Au
         "inline-flex items-center rounded-full text-crest transition-colors",
         size === "large"
           ? "size-28 flex-col justify-center gap-2 bg-ink-raised hover:bg-ink-high"
-          : "h-10 gap-3 px-4",
+          : "h-10 gap-3 px-4 pointer-coarse:h-11",
         className,
       )}
     >

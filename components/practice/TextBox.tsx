@@ -69,7 +69,14 @@ export function TextBox({ ref, label, value, marks, mistakes = 0, onType, onEnte
   );
 }
 
-function colouredText(text: string, marks: TextMarks | null): React.ReactNode {
+/** Marks for a text without a mistake. */
+export const allRight = (text: string): TextMarks => ({
+  words: [{ start: 0, end: text.length, ok: true, extra: false }],
+  gaps: [],
+});
+
+/** The typed text: right words are green, wrong ones are red, and ‸ is where a word is missing. */
+export function colouredText(text: string, marks: TextMarks | null): React.ReactNode {
   if (!marks) return text;
   const parts: React.ReactNode[] = [];
   let position = 0;

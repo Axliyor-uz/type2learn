@@ -1,9 +1,10 @@
 import { plural } from "@/lib/format";
 import type { PracticeState } from "@/lib/practice";
 
-/** The line under the words: how to play, or what to fix. */
-export function noteFor(state: PracticeState, input: "words" | "text"): string {
+/** The line under the words: how to play, or what to fix. On a phone it is shorter, and it names no keys. */
+export function noteFor(state: PracticeState, input: "words" | "text", phone = false): string {
   if (state.phase !== "fixing") {
+    if (phone) return "";
     return input === "words" ? "Space: next word. Enter: check." : "Enter: check.";
   }
   const wrongWords = state.textMarks?.words.filter((word) => !word.ok) ?? [];
@@ -13,7 +14,9 @@ export function noteFor(state: PracticeState, input: "words" | "text"): string {
   if (input === "text" && wrong > 0 && wrongWords.every((word) => word.extra)) {
     return wrong === 1 ? "The red word is one too many. Take it out." : "The red words are too many. Take them out.";
   }
-  if (wrong > 0) return `Fix ${plural(wrong, "word")}. Type it again, or use the arrow keys to change letters.`;
+  if (wrong > 0) {
+    return `Fix ${plural(wrong, "word")}.${phone ? "" : " Type it again, or use the arrow keys to change letters."}`;
+  }
   if (missing) return "Your words are right, but something is missing at the ‸ sign.";
-  return "Press Enter to check again.";
+  return phone ? "Check it again." : "Press Enter to check again.";
 }
