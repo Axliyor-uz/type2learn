@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type Ref } from "react";
+import { useTouch } from "@/hooks/useTouch";
 import { Button } from "./Button";
 
 export interface FileInputProps {
@@ -13,11 +14,13 @@ export interface FileInputProps {
 
 /** The hidden part of a file button. Its click() opens the window of the browser. */
 export function FileInput({ ref, label, accept, onFile }: FileInputProps) {
+  // Some phones show subtitles in grey, and then nobody can open them. The app checks every file.
+  const touch = useTouch();
   return (
     <input
       ref={ref}
       type="file"
-      accept={accept}
+      accept={touch ? undefined : accept}
       aria-label={label}
       className="hidden"
       onChange={(event) => {

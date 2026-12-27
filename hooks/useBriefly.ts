@@ -1,14 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type DOMAttributes } from "react";
 
-/** Something that goes away by itself. Every `show` starts the time again. */
-export function useBriefly(ms: number): { shown: boolean; show: () => void; hide: () => void } {
-  const [since, setSince] = useState<number | null>(null);
+export interface Briefly {
+  shown: boolean;
+  /** Every `show` starts the time again. */
+  show: () => void;
+  hide: () => void;
+  /** For the thing itself: it does not go away under a finger. */
+  touch: Pick<DOMAttributes<Element>, "onPointerDown" | "onPointerUp" | "onPointerCancel">;
+}
+
+/** Something that goes away by itself. */
+export function useBriefly(ms: number): Briefly {
+  const [since, setSince] = useState<number | "held" | null>(null);
   useEffect(() => {
-    if (since === null) return;
+    if (typeof since !== "number") return;
     const timer = setTimeout(() => setSince(null), ms);
     return () => clearTimeout(timer);
   }, [since, ms]);
-  return { shown: since !== null, show: () => setSince(performance.now()), hide: () => setSince(null) };
+  const show = () => setSince(performance.now());
+  return {
+    shown: since !== null,
+    show,
+    hide: () => setSince(null),
+    touch: { onPointerDown: () => setSince("held"), onPointerUp: show, onPointerCancel: show },
+  };
 }

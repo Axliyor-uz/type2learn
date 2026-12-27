@@ -44,14 +44,16 @@ import { saveMovies } from "@/store/movies";
 import { useSettings } from "@/store/settings";
 import { openVideo, useVideos } from "@/store/videos";
 import { useVolume } from "@/store/volume";
-import { MovieStart, OtherFile, useRoundChoice } from "./MovieStart";
+import { MovieStart, OtherFile, useRoundChoice, type MovieStartProps } from "./MovieStart";
 import { noteFor } from "./note-text";
 import { PhoneButtons } from "./phone/PhoneButtons";
 import { PhoneFrame } from "./phone/PhoneFrame";
 import { PhoneLine, type PhoneField } from "./phone/PhoneLine";
 import { MovieControls, MovieScreen } from "./phone/PhoneMovie";
+import { PhoneMovieStart } from "./phone/PhoneMovieStart";
 import { PauseFacts, PhonePanel } from "./phone/PhonePanel";
 import { HintLetters, PhoneMessage } from "./phone/PhoneStage";
+import { WatchOverMovie, WatchPanel } from "./phone/PhoneWatch";
 import { JUMP_SECONDS, PlayerBar, WatchKeys } from "./PlayerBar";
 import { Note, PracticeFrame } from "./PracticeFrame";
 import { ShortcutBar } from "./ShortcutBar";
@@ -365,6 +367,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     setWatching(true);
     setPlaying(true);
     setStage("running");
+    controls.show();
     player.start();
   }
 
@@ -374,6 +377,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     if (!chosen) return setSaid("Nobody speaks after this time. Go back in the movie to practise.");
     if (document.fullscreenElement) void document.exitFullscreen();
     phoneField.current?.focus();
+    controls.hide();
     setWatching(false);
     setPlaying(false);
     setSubtitles(false);
@@ -398,8 +402,10 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
   }
 
   function pressFullScreen() {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else screen.current?.requestFullscreen().catch(() => setSaid("This browser does not allow full screen here."));
+    if (!CAN_FILL_SCREEN) return;
+    if (document.fullscreenElement) return void document.exitFullscreen();
+    const box = phone ? document.documentElement : screen.current;
+    box?.requestFullscreen().then(phone ? turnScreen : undefined, () => setSaid("This browser does not allow full screen here."));
   }
 
   function begin(again = false) {
@@ -427,6 +433,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
 
   function pause() {
     phoneField.current?.blur();
+    controls.hide();
     player.pause();
     setTesting(false);
     setStage("paused");
@@ -478,7 +485,7 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     const isFull = document.fullscreenElement !== null;
     setFullScreen(isFull);
     // Leaving full screen takes the cursor out of the text.
-    if (!isFull && typing) field.current?.focus();
+    if (!isFull && typing) (phoneField.current ?? field.current)?.focus();
   });
   useEffect(() => {
     const listener = () => onFullScreen();
@@ -625,19 +632,17 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
       }}
     />
   );
-  const start = (
-    <MovieStart
-      movie={movie}
-      mode={mode}
-      file={file}
-      choice={choice}
-      onBegin={() => begin()}
-      onWatch={watch}
-      onAgain={() => begin(true)}
-      onOpenFile={() => picker.current?.click()}
-      onShow={(ms) => player.goTo(ms)}
-    />
-  );
+  const start: MovieStartProps = {
+    movie,
+    mode,
+    file,
+    choice,
+    onBegin: () => begin(),
+    onWatch: watch,
+    onAgain: () => begin(true),
+    onOpenFile: () => picker.current?.click(),
+    onShow: phone ? player.show : player.goTo,
+  };
   /** It was another file, or the browser wants a click or a key before it plays sound. */
   const stop = {
     title: problem ? PROBLEMS[problem].title : "The movie is ready",
@@ -654,26 +659,20 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
       </>
     ),
   };
-  const bar = (
-    <PlayerBar
-      watching={watching}
-      playing={watching ? playing : moving}
-      now={target ?? now}
-      end={end}
-      finished={choice.finished}
-      volume={volume}
-      subtitles={subtitles}
-      fullScreen={fullScreen}
-      onPlay={pressPlay}
-      onJumpBy={jumpBy}
-      onJumpTo={jump}
-      onVolume={(chosen) => useVolume.setState(chosen)}
-      onSubtitles={() => setSubtitles(!subtitles)}
-      onFullScreen={pressFullScreen}
-      onChange={watching ? practiseFromHere : watch}
-      onDone={() => field.current?.focus()}
-    />
-  );
+  /** For every kind of player: the bar of a computer, and the controls of a phone. */
+  const playerProps = {
+    playing: watching ? playing : moving,
+    now: target ?? now,
+    end,
+    finished: choice.finished,
+    subtitles,
+    fullScreen,
+    onPlay: pressPlay,
+    onJumpBy: jumpBy,
+    onJumpTo: jump,
+    onSubtitles: () => setSubtitles(!subtitles),
+    onFullScreen: CAN_FILL_SCREEN ? pressFullScreen : null,
+  };
   const status = (
     <p role="status" className="sr-only">
       {done
@@ -691,6 +690,14 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
     const empty = state.text.trim() === "" && state.words.every((word) => word.trim() === "");
     const skips = canSkip && (leaving || (!done && empty));
     const fullName = `${title}, ${MODE_INFO[mode].name}`;
+    const muted = volume.muted || volume.volume === 0;
+    const watchProps = {
+      ...playerProps,
+      muted,
+      // There is no volume here, so the sound comes back also when a keyboard made it silent.
+      onMute: () => useVolume.setState(muted ? { muted: false, volume: volume.volume || 100 } : { muted: true }),
+      onPractise: practiseFromHere,
+    };
     return (
       <>
         {fileInput}
@@ -702,9 +709,12 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
           onPause={typing ? pause : null}
           movie
           beside={file !== null && (starting || stage !== "ready")}
+          watching={watching && running}
+          // While the movie stands, the controls stay.
+          quiet={playing && !controls.shown}
           panel={
             starting ? (
-              <div className="h-full overflow-y-auto px-4">{start}</div>
+              <PhoneMovieStart {...start} />
             ) : stage === "ready" ? (
               <PhonePanel title={stop.title} main={stop.main} others={stop.other && [stop.other]}>
                 {stop.about}
@@ -720,31 +730,28 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
                 {unsaved && <p className="text-sm text-bad">{UNSAVED}</p>}
               </PhonePanel>
             ) : watching ? (
-              <div className="px-4">{bar}</div>
+              <WatchPanel {...watchProps} />
             ) : null
           }
           stage={
             <MovieScreen
               video={video}
               title={movie.title}
-              onTap={!running ? null : watching ? pressPlay : controls.shown ? controls.hide : controls.show}
+              onTap={!running ? null : controls.shown ? controls.hide : controls.show}
+              onPlay={watching ? pressPlay : undefined}
               onDoubleTap={(side) => {
                 jumpBy(side * JUMP_SECONDS);
                 controls.show();
               }}
               said={said}
             >
-              {typing && controls.shown && (
-                <MovieControls
-                  playing={moving}
-                  now={target ?? now}
-                  end={end}
-                  finished={choice.finished}
-                  onPlay={pressPlay}
-                  onJumpBy={jumpBy}
-                  onJumpTo={jump}
-                  onWatch={watch}
-                  onUse={controls.show}
+              {typing && controls.shown && <MovieControls {...playerProps} onWatch={watch} touch={controls.touch} />}
+              {watching && running && (
+                <WatchOverMovie
+                  {...watchProps}
+                  shown={controls.shown || !playing}
+                  subtitle={subtitles ? subtitle : ""}
+                  touch={controls.touch}
                 />
               )}
             </MovieScreen>
@@ -905,12 +912,23 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
             {said && <span className="animate-open rounded-lg bg-ink-high px-4 py-2 font-medium">{said}</span>}
           </p>
         </div>
-        {stage !== "ready" && bar}
+        {stage !== "ready" && (
+          <PlayerBar
+            {...playerProps}
+            watching={watching}
+            volume={volume}
+            onVolume={(chosen) => useVolume.setState(chosen)}
+            onChange={watching ? practiseFromHere : watch}
+            onDone={() => field.current?.focus()}
+          />
+        )}
       </div>
       {watching && running && <WatchKeys />}
 
       {starting && (
-        <div className={cx("flex shrink-0 flex-col justify-center", !file && "flex-1")}>{start}</div>
+        <div className={cx("flex shrink-0 flex-col justify-center", !file && "flex-1")}>
+          <MovieStart {...start} />
+        </div>
       )}
 
       {stage !== "ready" && !watching && (
@@ -971,6 +989,15 @@ export function MovieRunner({ movie, mode, first, autoStart, onStart, onAnswer, 
       {status}
     </PracticeFrame>
   );
+}
+
+/** An iPhone can show only a movie alone in full screen, and not a page. */
+const CAN_FILL_SCREEN = typeof document !== "undefined" && "requestFullscreen" in document.documentElement;
+
+/** A movie is wide, so in full screen the phone lies on its side. Not every browser can turn the screen. */
+function turnScreen() {
+  const { orientation } = window.screen as { orientation?: { lock?: (to: string) => Promise<void> } };
+  orientation?.lock?.("landscape").catch(() => {});
 }
 
 const UNSAVED = "This browser could not save your last step. Its storage is full or turned off.";

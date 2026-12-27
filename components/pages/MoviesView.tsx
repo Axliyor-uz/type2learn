@@ -15,6 +15,7 @@ import { NOT_SAVED, Rename } from "@/components/Rename";
 import { SmallButton } from "@/components/SmallButton";
 import { UndoBar, type Removed } from "@/components/UndoBar";
 import { useKeys } from "@/hooks/useKeys";
+import { useTouch } from "@/hooks/useTouch";
 import { readBytes } from "@/lib/files";
 import { clock, plural } from "@/lib/format";
 import { levelStatus, nextRound, removeMovieProgress } from "@/lib/movie-progress";
@@ -44,6 +45,7 @@ export function MoviesView() {
   const ready = useSavedDataReady();
   const movies = useMovies((state) => state.movies);
   const [removed, setRemoved] = useState<Removed | null>(null);
+  const touch = useTouch();
   if (!ready) return <div aria-busy className="min-h-96" />;
 
   function remove(movie: Movie) {
@@ -74,9 +76,27 @@ export function MoviesView() {
           </ul>
         </section>
       )}
+      {movies.length === 0 && touch && <FromComputer />}
       <NewMovie onAdd={() => setRemoved(null)} />
       <UndoBar removed={removed} onClose={() => setRemoved(null)} />
     </div>
+  );
+}
+
+/** A new phone has no movies, but the learner often has them on a computer already. */
+function FromComputer() {
+  return (
+    <Card padding={6} className="max-w-2xl">
+      <h2 className="text-xl font-semibold tracking-tight">Are your movies on a computer?</h2>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-pretty text-paper-soft">
+        <li>On the computer, open Account and press “Save online”.</li>
+        <li>Here, open Account and tap “Load online save”.</li>
+        <li>Copy the movie file to this device too, best as an .mp4 file. The online save has only its lines.</li>
+      </ol>
+      <ButtonLink href="/account" kind="main" className="mt-5">
+        Open Account
+      </ButtonLink>
+    </Card>
   );
 }
 

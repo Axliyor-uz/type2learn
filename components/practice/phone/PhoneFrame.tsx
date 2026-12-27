@@ -56,8 +56,9 @@ const LEAST_STAGE = 72;
 /** Away from the notch and the round corners. */
 export const SAFE_SIDES = "pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]";
 
-/** The movie or the prompt is on the left, and the rest on the right. */
+/** The movie or the prompt is on the left, and the rest on the right. A panel has more to show than a line. */
 const TWO_COLUMNS = "grid-cols-[min(55%,calc(var(--visible-height)*16/9))_minmax(0,1fr)]";
+const TWO_WITH_PANEL = "grid-cols-[45%_minmax(0,1fr)]";
 
 /**
  * The practice screen of a phone. It is exactly as high as the visible part of the screen, so
@@ -83,6 +84,7 @@ export function PhoneFrame(props: PhoneFrameProps) {
   const beside = !open && (props.beside ?? false);
   const whole = watching && wide;
   const hidden = quiet && whole;
+  const columns = wide && open ? TWO_COLUMNS : wide && beside ? TWO_WITH_PANEL : "grid-cols-[minmax(0,1fr)]";
 
   // The largest letters that leave enough room for the stage.
   useLayoutEffect(() => {
@@ -117,12 +119,13 @@ export function PhoneFrame(props: PhoneFrameProps) {
     <div
       data-phone-screen
       data-keyboard={keyboard || undefined}
-      onMouseDown={keepKeyboard}
-      onTouchEnd={keepKeyboard}
+      // In a panel nothing is typed, and there a card answers to a tap too.
+      onMouseDown={open ? keepKeyboard : undefined}
+      onTouchEnd={open ? keepKeyboard : undefined}
       style={{ top: "var(--visible-top, 0px)", height: "var(--visible-height, 100dvh)" }}
       className={cx(
         "group/screen fixed inset-x-0 touch-manipulation select-none overflow-hidden bg-ink transition-none",
-        !whole && cx("grid pt-[env(safe-area-inset-top)]", SAFE_SIDES, wide && (open || beside) && TWO_COLUMNS),
+        !whole && cx("grid pt-[env(safe-area-inset-top)]", SAFE_SIDES, columns),
         !whole && open && (wide ? "grid-rows-[auto_minmax(0,1fr)_auto]" : "grid-rows-[auto_minmax(0,1fr)_auto_auto]"),
         !whole && !open && (beside && !wide ? "grid-rows-[auto_auto_minmax(0,1fr)]" : "grid-rows-[auto_minmax(0,1fr)]"),
       )}
@@ -134,7 +137,7 @@ export function PhoneFrame(props: PhoneFrameProps) {
         className={cx(
           "flex h-11 items-center gap-1 px-1",
           whole
-            ? "absolute inset-x-0 top-[env(safe-area-inset-top)] z-20 mx-[env(safe-area-inset-left)] transition-opacity"
+            ? cx("absolute inset-x-0 top-[env(safe-area-inset-top)] z-20 transition-opacity", SAFE_SIDES)
             : wide && (open || beside) && "col-start-2",
           hidden && "opacity-0",
         )}
@@ -180,7 +183,11 @@ export function PhoneFrame(props: PhoneFrameProps) {
           whole ? "absolute inset-0" : "relative",
           open || beside ? "flex" : "hidden",
           !whole && wide && (open || beside) && cx("col-start-1 row-start-1", open ? "row-span-3" : "row-span-2"),
-          beside && !wide && (watching ? "h-[min(56.25vw,calc(var(--visible-height)*0.6))]" : "h-[min(56.25vw,calc(var(--visible-height)*0.38))]"),
+          beside &&
+            !wide &&
+            (watching
+              ? "h-[min(56.25vw,calc(var(--visible-height)*0.6))]"
+              : "h-[min(56.25vw,max(140px,calc(var(--visible-height)*0.26)))]"),
         )}
       >
         <div

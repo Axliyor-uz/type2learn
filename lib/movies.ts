@@ -204,6 +204,28 @@ export function roundAfter(movie: Lines, round: Round, end: number): Round | nul
   return stop > start ? roundBetween(movie, { start, stop, length }) : null;
 }
 
+/** A round is never shorter than this. */
+const SHORTEST_MS = 1000;
+
+/**
+ * Moves the start or the stop of a round. When it goes over the other one, that one moves
+ * too, and the round keeps its length.
+ */
+export function moveTime(
+  { start, stop }: Pick<Round, "start" | "stop">,
+  which: "start" | "stop",
+  ms: number,
+  end: number,
+): Pick<Round, "start" | "stop"> {
+  const length = Math.max(SHORTEST_MS, stop - start);
+  if (which === "start") {
+    const at = Math.max(0, Math.min(ms, end - SHORTEST_MS));
+    return { start: at, stop: at <= stop - SHORTEST_MS ? stop : Math.min(end, at + length) };
+  }
+  const at = Math.min(end, Math.max(ms, SHORTEST_MS));
+  return { start: at >= start + SHORTEST_MS ? start : Math.max(0, at - length), stop: at };
+}
+
 const LAST_MS = 20 * 60_000;
 
 /** The last 20 minutes before the end of the last line, and then to the end of the movie. */

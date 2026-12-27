@@ -25,7 +25,8 @@ export interface PlayerBarProps {
   onJumpTo: (ms: number) => void;
   onVolume: (volume: Volume) => void;
   onSubtitles: () => void;
-  onFullScreen: () => void;
+  /** null: this browser has no full screen for a page. */
+  onFullScreen: (() => void) | null;
   /** To the other way: Watch or Practise. */
   onChange: () => void;
   /** After every click or drag, so the cursor can go back to the text. */
@@ -82,10 +83,7 @@ export function PlayerBar(props: PlayerBarProps) {
           hint={watching ? "M" : undefined}
           onPress={press(() => props.onVolume({ ...volume, muted: !volume.muted }))}
         >
-          <svg aria-hidden viewBox="0 0 20 20" className="size-4 fill-none stroke-current stroke-2">
-            <path d="M3 7.5h3L10 4v12l-4-3.500H3z" className="fill-current" strokeLinejoin="round" />
-            {loud === 0 ? <path d="m13 7.500 5 5m0-5-5 5" /> : <path d="M13 7.500q2 2.500 0 5m2.500-7.500q4 5 0 10" />}
-          </svg>
+          <SoundIcon on={loud > 0} />
         </BarButton>
         <input
           type="range"
@@ -111,9 +109,11 @@ export function PlayerBar(props: PlayerBarProps) {
               <BarButton label="Subtitles" pressed={subtitles} hint="C" onPress={press(props.onSubtitles)}>
                 Subtitles {subtitles ? "on" : "off"}
               </BarButton>
-              <BarButton label={fullScreen ? "Leave full screen" : "Full screen"} hint="F" onPress={press(props.onFullScreen)}>
-                {fullScreen ? "Leave full screen" : "Full screen"}
-              </BarButton>
+              {props.onFullScreen && (
+                <BarButton label={fullScreen ? "Leave full screen" : "Full screen"} hint="F" onPress={press(props.onFullScreen)}>
+                  {fullScreen ? "Leave full screen" : "Full screen"}
+                </BarButton>
+              )}
             </>
           )}
           <BarButton
@@ -134,6 +134,15 @@ export function PlayIcon({ playing, className }: { playing: boolean; className: 
   return (
     <svg aria-hidden viewBox="0 0 20 20" className={cx("fill-current", className)}>
       {playing ? <path d="M4 3h4v14H4zM12 3h4v14h-4z" /> : <path d="M5 2.5v15l12-7.5z" />}
+    </svg>
+  );
+}
+
+export function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className="size-4 fill-none stroke-current stroke-2">
+      <path d="M3 7.5h3L10 4v12l-4-3.500H3z" className="fill-current" strokeLinejoin="round" />
+      {on ? <path d="M13 7.500q2 2.500 0 5m2.500-7.500q4 5 0 10" /> : <path d="m13 7.500 5 5m0-5-5 5" />}
     </svg>
   );
 }
