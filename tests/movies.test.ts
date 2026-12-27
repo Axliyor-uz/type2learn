@@ -4,8 +4,8 @@ import {
   type LevelKey, type MovieProgress,
 } from "@/lib/movie-progress";
 import {
-  addMovie, changeMovie, finishedTimes, isSameFile, lastMinutes, linesBetween, movieEnd, movieHref, movieSteps, newMovieId,
-  partRound, partsOf, placeOf, playUntil, readTimes, removeMovie, restOf, restoreMovie, roundAfter, roundBetween, roundName,
+  addMovie, changeMovie, finishedTimes, isSameFile, jumpTo, lastMinutes, lineAt, linesBetween, movieEnd, movieHref, movieSteps, newMovieId,
+  partRound, partsOf, placeOf, playUntil, readTimes, removeMovie, restOf, restoreMovie, roundAfter, roundBetween, roundFrom, roundName,
   shiftText, skipTo, timesOf, titleFrom, type Movie, type Round,
 } from "@/lib/movies";
 import { practiceReducer, startPractice } from "@/lib/practice";
@@ -13,6 +13,7 @@ import { EMPTY_PROGRESS, recordAnswer, recordSession } from "@/lib/progress";
 import type { ItemResult } from "@/lib/scoring";
 import { filterSessions } from "@/lib/stats";
 import { cleanMovieProgress, cleanMovies, cleanProgress } from "@/lib/transfer";
+import { changeVolume, cleanVolume } from "@/lib/volume";
 import { saveMovieProgress, saveMovies, useMovieProgress, useMovies } from "@/store/movies";
 
 const today = "2026-12-27";
@@ -216,6 +217,67 @@ describe("a round between two times", () => {
     expect(read(href)).toEqual(round);
     expect(movieHref("x", "level-1", { start: 0, stop: 5001, length: 5001 })).toBe("/practice/movie?id=x&mode=level-1&from=0&to=5.001");
     for (const wrong of ["from=5", "from=a&to=9", "from=9&to=9", "from=-1&to=9", "from=&to=9", "part=2"]) expect(read(`/?${wrong}`)).toBeNull();
+  });
+});
+
+describe("another time in the movie", () => {
+  // Lines 5 to 8: 25 to 27, 30 to 32, 35 to 37 and 40 to 42 seconds. The first two are finished.
+  const m = movie("m", 60);
+  const round = roundBetween(m, { start: 24_000, stop: 41_000, length: 17_000 })!;
+  const jump = (seconds: number, done = 2, end = 400_000) => jumpTo(m, round, { done, ms: seconds * 1000, end });
+
+  it("stays in the round when it goes back inside it", () => {
+    expect(round).toMatchObject({ from: 4, to: 8 });
+    for (const time of [24, 26, 31, 34, 35]) expect(jump(time)).toEqual({ kind: "stay" });
+  });
+
+  it("stays when it goes forward, but not past the end of the line", () => {
+    expect(jump(36)).toEqual({ kind: "stay" });
+    expect(jump(37)).toEqual({ kind: "stay" });
+  });
+
+  it("starts a new round before this one, with the same stop time", () => {
+    expect(jump(23.9)).toMatchObject({ kind: "round", round: { from: 4, to: 8, start: 23_900, stop: 41_000 } });
+    expect(jump(11)).toMatchObject({ kind: "round", round: { from: 1, to: 8, start: 11_000, stop: 41_000, part: null } });
+  });
+
+  it("starts a new round after the line, and leaves out the lines between", () => {
+    expect(jump(37.1)).toMatchObject({ kind: "round", round: { from: 7, to: 8, start: 37_100, stop: 41_000 } });
+    expect(jump(28, 0)).toMatchObject({ kind: "round", round: { from: 5, to: 8 } });
+  });
+
+  it("goes to the end of the movie after the stop time, or when no line is left before it", () => {
+    expect(jump(200)).toMatchObject({ kind: "round", round: { from: 39, to: 60, start: 200_000, stop: 400_000 } });
+    expect(roundFrom(m, { ...round, stop: 44_000 }, 43_000, 400_000)).toMatchObject({ from: 8, to: 60, stop: 400_000 });
+    // The end of a part is its stop time.
+    expect(jumpTo(m, partRound(m, 0), { done: 3, ms: 110_000, end: 400_000 })).toMatchObject({ kind: "round", round: { from: 21, to: 60 } });
+    expect(jumpTo(m, partRound(m, 0), { done: 3, ms: 50_500, end: 400_000 })).toMatchObject({ kind: "round", round: { from: 9, to: 20, stop: 102_000 } });
+  });
+
+  it("changes nothing past the last line", () => {
+    expect(jump(303)).toEqual({ kind: "nothing" });
+    expect(jump(400)).toEqual({ kind: "nothing" });
+    expect(jumpTo(m, partRound(m, 2), { done: 5, ms: 303_000, end: 303_000 })).toEqual({ kind: "nothing" });
+  });
+
+  it("stays in the last line, when all lines are finished", () => {
+    expect(jump(41, 4)).toEqual({ kind: "stay" });
+    expect(jump(45, 4)).toMatchObject({ kind: "round", round: { from: 8, to: 60 } });
+  });
+
+  it("knows the subtitles, with the correction", () => {
+    expect([4999, 5000, 6999, 7000].map((ms) => lineAt(m.lines, 0, ms))).toEqual(["", "This is line 1.", "This is line 1.", ""]);
+    expect(lineAt(m.lines, 1000, 5500)).toBe("");
+    expect(lineAt(m.lines, 1000, 7500)).toBe("This is line 1.");
+  });
+});
+
+describe("the volume", () => {
+  it("is clean, and stays between 0 and 100", () => {
+    for (const wrong of [null, "x", { volume: 120 }, { volume: "5" }, { volume: NaN }]) expect(cleanVolume(wrong)).toEqual({ volume: 100, muted: false });
+    expect(cleanVolume({ volume: 40, muted: true })).toEqual({ volume: 40, muted: true });
+    expect(changeVolume({ volume: 95, muted: true }, 10)).toEqual({ volume: 100, muted: false });
+    expect(changeVolume({ volume: 5, muted: true }, -10)).toEqual({ volume: 0, muted: true });
   });
 });
 

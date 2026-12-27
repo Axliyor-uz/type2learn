@@ -5,9 +5,10 @@ import { useExercises } from "./exercises";
 import { useMovieProgress, useMovies } from "./movies";
 import { useProgress } from "./progress";
 import { useSettings } from "./settings";
+import { useVolume } from "./volume";
 
 /** The movies come before their progress, because old progress can only be read with them. */
-const stores = [useProgress, useSettings, useExercises, useMovies, useMovieProgress];
+const stores = [useProgress, useSettings, useExercises, useMovies, useMovieProgress, useVolume];
 
 function loadAll() {
   for (const store of stores) void store.persist.rehydrate();

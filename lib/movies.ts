@@ -263,6 +263,43 @@ export function skipTo(times: readonly Times[], now: number): number | null {
   return next && next.start - now > LONG_WAIT_MS ? next.start - BEFORE_LINE_MS : null;
 }
 
+/**
+ * A new round from any moment of the movie. It keeps the stop time of the round before. After
+ * that time, or when no line is left before it, the new round goes to the end of the movie.
+ * null: nobody speaks after this moment.
+ */
+export function roundFrom(movie: Lines, before: Round, ms: number, end: number): Round | null {
+  const until = (stop: number) => (stop > ms ? roundBetween(movie, { start: ms, stop, length: stop - ms }) : null);
+  return until(before.stop) ?? until(end);
+}
+
+/** What happens when the learner goes to another time while practising. */
+export type Jump =
+  /** Only the movie moves. The line and the typed text stay. */
+  | { kind: "stay" }
+  /** This round ends, and a new one starts there. */
+  | { kind: "round"; round: Round }
+  /** There is nothing to practise, so nothing changes. */
+  | { kind: "nothing" };
+
+/** `done` is the number of finished lines in the round, and `end` is the end of the movie. */
+export function jumpTo(
+  movie: Lines,
+  round: Round,
+  { done, ms, end }: { done: number; ms: number; end: number },
+): Jump {
+  const line = Math.min(round.from + done, round.to - 1);
+  const inside = ms >= placeOf(movie, round) && ms <= endBefore(movie, line + 1);
+  if (inside) return { kind: "stay" };
+  const next = roundFrom(movie, round, ms, end);
+  return next ? { kind: "round", round: next } : { kind: "nothing" };
+}
+
+/** The text of the line that is spoken at this moment, for the subtitles. */
+export function lineAt(lines: readonly MovieLine[], shift: number, ms: number): string {
+  return lines.find(({ start, end }) => start + shift <= ms && ms < end + shift)?.text ?? "";
+}
+
 /** "+0.3 s", "−1 s" or "0 s" */
 export function shiftText(shift: number): string {
   const seconds = Number((Math.abs(shift) / 1000).toFixed(1));
