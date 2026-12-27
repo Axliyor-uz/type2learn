@@ -50,8 +50,6 @@ export interface PhoneLineProps {
   visible: boolean;
   /** The step is done. Letters change nothing now, but the field keeps the focus. */
   closed: boolean;
-  /** For an empty text, while the keyboard is closed. */
-  placeholder?: string;
   onEnter: () => void;
 }
 
@@ -69,7 +67,7 @@ interface Range {
  * shows its own cursor over a coloured copy of the text. With words, everything is drawn from
  * the text of the field, and the field itself lies over it and is not to see.
  */
-export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, placeholder, onEnter }: PhoneLineProps) {
+export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, onEnter }: PhoneLineProps) {
   const field = useRef<HTMLTextAreaElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const afterTap = useRef(0);
@@ -196,7 +194,7 @@ export function PhoneLine({ ref, label, step, line, mistakes, visible, closed, p
         ) : (
           <>
             <div className="min-h-[1.25em] whitespace-pre-wrap break-words leading-tight">
-              {line.value === "" && !focused && <span className="text-paper-faint">{placeholder}</span>}
+              {line.value === "" && !focused && <span className="text-paper-faint">Tap here to write</span>}
               {colouredText(line.value, line.marks)}
               {/* Keeps the height of the last line, also when it is empty. */}
               {"\u200b"}

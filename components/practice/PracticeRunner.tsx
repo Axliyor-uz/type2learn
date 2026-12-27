@@ -261,6 +261,7 @@ export function PracticeRunner({
           panel={
             stage === "ready" ? (
               <PhonePanel
+                over={title}
                 title={MODE_INFO[mode].name}
                 main={{ label: goesOn ? "Continue" : "Start", onPress: start }}
                 others={goesOn && onRestart ? [{ label: "Start from the beginning", onPress: onRestart }] : []}

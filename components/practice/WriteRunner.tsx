@@ -248,7 +248,6 @@ export function WriteRunner({
               mistakes={0}
               visible={!paused}
               closed={isSaved}
-              placeholder="Tap here to write"
               onEnter={isSaved ? next : check}
               line={{
                 kind: "text",

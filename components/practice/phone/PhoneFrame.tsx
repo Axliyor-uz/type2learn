@@ -11,6 +11,8 @@ import { showCurrentWord } from "./PhoneLine";
 export interface PhoneFrameProps {
   /** For screen readers: the lesson and the mode. */
   title: string;
+  /** In place of the bird, while nothing counts. */
+  heading?: string;
   back: { href: string; label: string };
   count: number;
   index: number;
@@ -22,10 +24,16 @@ export interface PhoneFrameProps {
   panel: React.ReactNode;
   /** What the learner sees and hears: the Uzbek and the audio, a movie, or the card with the answer. */
   stage: React.ReactNode;
-  /** A movie goes from edge to edge, and it can be lower. */
-  movie?: boolean;
   /** The card can be long. It never makes the letters of the line smaller. */
   card?: boolean;
+  /** A movie goes from edge to edge, and it can be lower. */
+  movie?: boolean;
+  /** The movie stays on the screen while a panel is open. */
+  beside?: boolean;
+  /** When the phone lies on its side, the movie fills the screen, and the bar lies over it. */
+  watching?: boolean;
+  /** With `watching`: the bar is away, so only the movie is on the screen. */
+  quiet?: boolean;
   /** A short text under the stage: what to fix, or a hint. It lies over a movie. */
   message: React.ReactNode;
   /** The line of the learner, with the text field. */
@@ -45,15 +53,25 @@ const LEAST_IN_A_FIELD = 16;
 const LEAST_MOVIE = 140;
 const LEAST_STAGE = 72;
 
+/** Away from the notch and the round corners. */
+export const SAFE_SIDES = "pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]";
+
+/** The movie or the prompt is on the left, and the rest on the right. */
+const TWO_COLUMNS = "grid-cols-[min(55%,calc(var(--visible-height)*16/9))_minmax(0,1fr)]";
+
 /**
  * The practice screen of a phone. It is exactly as high as the visible part of the screen, so
  * the buttons are always directly above the keyboard. The stage takes the space that is left.
+ *
+ * The stage and the text field are always at the same place in this tree. So a movie does not
+ * load again, and the keyboard stays open.
  *
  * The parts that are measured have no transitions. With reduced motion every change of a size
  * is a very short one (globals.css), and then the old size would be measured.
  */
 export function PhoneFrame(props: PhoneFrameProps) {
-  const { title, back, count, index, outcomes, combo, onPause, panel, stage, movie = false, card = false, message, line, buttons } = props;
+  const { title, heading, back, count, index, outcomes, combo, onPause, panel, stage, message, line, buttons } = props;
+  const { card = false, movie = false, watching = false, quiet = false } = props;
   const { width, keyboard, wide } = useVisibleArea();
   const bar = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -62,6 +80,9 @@ export function PhoneFrame(props: PhoneFrameProps) {
   /** How high the stage wants to be. */
   const wish = useRef(0);
   const open = panel === null;
+  const beside = !open && (props.beside ?? false);
+  const whole = watching && wide;
+  const hidden = quiet && whole;
 
   // The largest letters that leave enough room for the stage.
   useLayoutEffect(() => {
@@ -100,17 +121,24 @@ export function PhoneFrame(props: PhoneFrameProps) {
       onTouchEnd={keepKeyboard}
       style={{ top: "var(--visible-top, 0px)", height: "var(--visible-height, 100dvh)" }}
       className={cx(
-        "group/screen fixed inset-x-0 grid touch-manipulation select-none overflow-hidden bg-ink transition-none",
-        "pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]",
-        !open
-          ? "grid-rows-[auto_minmax(0,1fr)]"
-          : wide
-            ? "grid-cols-[min(55%,calc(var(--visible-height)*16/9))_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]"
-            : "grid-rows-[auto_minmax(0,1fr)_auto_auto]",
+        "group/screen fixed inset-x-0 touch-manipulation select-none overflow-hidden bg-ink transition-none",
+        !whole && cx("grid pt-[env(safe-area-inset-top)]", SAFE_SIDES, wide && (open || beside) && TWO_COLUMNS),
+        !whole && open && (wide ? "grid-rows-[auto_minmax(0,1fr)_auto]" : "grid-rows-[auto_minmax(0,1fr)_auto_auto]"),
+        !whole && !open && (beside && !wide ? "grid-rows-[auto_auto_minmax(0,1fr)]" : "grid-rows-[auto_minmax(0,1fr)]"),
       )}
     >
       <h1 className="sr-only">{title}</h1>
-      <div ref={bar} className={cx("flex h-11 items-center gap-1 px-1", open && wide && "col-start-2")}>
+      <div
+        ref={bar}
+        inert={hidden}
+        className={cx(
+          "flex h-11 items-center gap-1 px-1",
+          whole
+            ? "absolute inset-x-0 top-[env(safe-area-inset-top)] z-20 mx-[env(safe-area-inset-left)] transition-opacity"
+            : wide && (open || beside) && "col-start-2",
+          hidden && "opacity-0",
+        )}
+      >
         <Link
           href={back.href}
           aria-label={back.label}
@@ -122,7 +150,13 @@ export function PhoneFrame(props: PhoneFrameProps) {
         </Link>
         {/* The bird stands a little over the edge, and must not take the tap of the button. */}
         <div className="pointer-events-none min-w-0 flex-1">
-          <Perch count={count} index={index} outcomes={outcomes} combo={combo} compact />
+          {heading ? (
+            <p aria-hidden className="truncate font-semibold">
+              {heading}
+            </p>
+          ) : (
+            <Perch count={count} index={index} outcomes={outcomes} combo={combo} compact />
+          )}
         </div>
         <button
           type="button"
@@ -139,14 +173,14 @@ export function PhoneFrame(props: PhoneFrameProps) {
         </button>
       </div>
 
-      {panel}
-
-      {/* In a pause the step is only hidden, so the movie and the typed words stay. */}
+      {/* In a pause a prompt is only hidden, so the typed words stay. */}
       <div
         className={cx(
-          "relative min-h-0",
-          open ? "flex flex-col" : "hidden",
-          open && wide && "col-start-1 row-span-3 row-start-1",
+          "min-h-0 flex-col transition-none",
+          whole ? "absolute inset-0" : "relative",
+          open || beside ? "flex" : "hidden",
+          !whole && wide && (open || beside) && cx("col-start-1 row-start-1", open ? "row-span-3" : "row-span-2"),
+          beside && !wide && (watching ? "h-[min(56.25vw,calc(var(--visible-height)*0.6))]" : "h-[min(56.25vw,calc(var(--visible-height)*0.38))]"),
         )}
       >
         <div
@@ -156,9 +190,10 @@ export function PhoneFrame(props: PhoneFrameProps) {
           {stage}
         </div>
         <div className={cx("text-center", movie ? "pointer-events-none absolute inset-x-2 bottom-1 z-10" : "px-2")}>
-          {message}
+          {open && message}
         </div>
       </div>
+      {panel && <div className={cx("min-h-0", wide && beside && !whole && "col-start-2")}>{panel}</div>}
       <div
         ref={text}
         data-line
@@ -188,7 +223,7 @@ export function PhoneFrame(props: PhoneFrameProps) {
 }
 
 /** Only these do something. A tap on everything else must not take the cursor out of the text. */
-const PRESSABLE = "a, button, summary, input, [role=slider], [data-tap]";
+const PRESSABLE = "a, button, summary, input, [role=slider], [data-touch-area]";
 
 /** The keyboard closes when the text field loses the focus. */
 function keepKeyboard(event: React.SyntheticEvent) {

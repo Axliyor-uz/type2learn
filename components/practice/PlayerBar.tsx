@@ -60,9 +60,7 @@ export function PlayerBar(props: PlayerBarProps) {
       />
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <BarButton label={playing ? "Pause" : "Play"} hint={watching ? "Space" : undefined} onPress={press(props.onPlay)}>
-          <svg aria-hidden viewBox="0 0 20 20" className="size-4 fill-current">
-            {playing ? <path d="M4 3h4v14H4zM12 3h4v14h-4z" /> : <path d="M5 2.5v15l12-7.5z" />}
-          </svg>
+          <PlayIcon playing={playing} className="size-4" />
         </BarButton>
         <BarButton
           label={`Back ${JUMP_SECONDS} seconds`}
@@ -129,6 +127,14 @@ export function PlayerBar(props: PlayerBarProps) {
         </div>
       </div>
     </div>
+  );
+}
+
+export function PlayIcon({ playing, className }: { playing: boolean; className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={cx("fill-current", className)}>
+      {playing ? <path d="M4 3h4v14H4zM12 3h4v14h-4z" /> : <path d="M5 2.5v15l12-7.5z" />}
+    </svg>
   );
 }
 

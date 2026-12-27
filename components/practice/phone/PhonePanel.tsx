@@ -11,6 +11,8 @@ interface PanelButton {
 
 export interface PhonePanelProps {
   title: string;
+  /** A smaller text over the title. */
+  over?: string;
   children: React.ReactNode;
   /** At the bottom, where the thumb is. */
   main: PanelButton;
@@ -18,22 +20,24 @@ export interface PhonePanelProps {
 }
 
 /** The calm screen before the first step, and while the round is paused. */
-export function PhonePanel({ title, children, main, others = [] }: PhonePanelProps) {
+export function PhonePanel({ title, over, children, main, others = [] }: PhonePanelProps) {
   return (
-    <section className="flex min-h-0 animate-open flex-col">
+    <section className="flex h-full animate-open flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 text-center">
         <div className="flex min-h-full flex-col items-center justify-center py-4">
+          {over && <p className="text-balance break-words text-paper-soft">{over}</p>}
           <h2 className="text-balance text-4xl font-semibold tracking-tight">{title}</h2>
           <div className="mt-3 w-full max-w-md space-y-1 text-pretty text-lg leading-snug text-paper-soft">{children}</div>
         </div>
       </div>
-      <div className="mx-auto flex w-full max-w-md flex-col gap-2 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
+      {/* Two short buttons are next to each other. The main one is always the last. */}
+      <div className="mx-auto flex w-full max-w-md flex-wrap gap-2 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
         {others.map(({ label, onPress }) => (
-          <Button key={label} size="lg" onClick={onPress}>
+          <Button key={label} size="lg" className="flex-1 basis-auto" onClick={onPress}>
             {label}
           </Button>
         ))}
-        <Button kind="main" size="lg" className="text-lg" onClick={main.onPress}>
+        <Button kind="main" size="lg" className="flex-1 basis-auto text-lg" onClick={main.onPress}>
           {main.label}
         </Button>
       </div>

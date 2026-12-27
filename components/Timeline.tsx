@@ -74,9 +74,10 @@ export function Timeline({ length, finished, handles, keepCursor = false }: Time
       onPointerUp={letGo}
       onPointerCancel={() => setDrag(null)}
       onMouseDown={keepCursor ? (event) => event.preventDefault() : undefined}
-      className="relative h-6 w-full cursor-pointer touch-none select-none"
+      data-touch-area
+      className="relative h-6 w-full cursor-pointer touch-none select-none pointer-coarse:h-11"
     >
-      <div className="absolute inset-x-0 top-2.5 h-1 overflow-hidden rounded-full bg-ink-high">
+      <div className="absolute inset-x-0 top-2.5 h-1 overflow-hidden rounded-full bg-ink-high pointer-coarse:top-5 pointer-coarse:bg-line">
         {handles.length === 2 && (
           <span
             className="absolute inset-y-0 bg-nib/55"
@@ -109,7 +110,7 @@ export function Timeline({ length, finished, handles, keepCursor = false }: Time
             onMove?.(ms);
             onLetGo(ms);
           }}
-          className="absolute top-1 -ml-2 h-4 w-4 rounded-full border-2 border-ink bg-paper"
+          className="absolute top-1 -ml-2 h-4 w-4 rounded-full border-2 border-ink bg-paper pointer-coarse:top-3 pointer-coarse:-ml-2.5 pointer-coarse:size-5"
           style={{ left: share(placeOf(i)) }}
         >
           {drag?.handle === i && (

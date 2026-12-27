@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export interface VisibleArea {
   width: number;
@@ -21,38 +21,51 @@ function areaOf(width: number, height: number): VisibleArea {
   return { width, height, keyboard: height < whole * 0.65, wide: width >= TWO_COLUMNS && width > height * 1.3 };
 }
 
+/** The newest one, while a part of the page wants to know it. */
+let area: VisibleArea | null = null;
+const readers = new Set<() => void>();
+let listeners: AbortController | null = null;
+
+function look() {
+  const view = window.visualViewport;
+  // Two fingers make the page larger. The layout stays as it is.
+  if (view && Math.abs(view.scale - 1) > 0.01) return;
+  const width = Math.round(view?.width ?? window.innerWidth);
+  const height = Math.round(view?.height ?? window.innerHeight);
+  const { style } = document.documentElement;
+  style.setProperty("--visible-top", `${Math.max(0, Math.round(view?.offsetTop ?? 0))}px`);
+  style.setProperty("--visible-height", `${height}px`);
+  if (area?.width === width && area.height === height) return;
+  area = areaOf(width, height);
+  for (const tell of readers) tell();
+}
+
+function subscribe(tell: () => void) {
+  readers.add(tell);
+  if (!listeners) {
+    listeners = new AbortController();
+    const { signal } = listeners;
+    window.visualViewport?.addEventListener("resize", look, { signal });
+    window.visualViewport?.addEventListener("scroll", look, { signal });
+    window.addEventListener("resize", look, { signal });
+    look();
+  }
+  return () => {
+    readers.delete(tell);
+    if (readers.size > 0) return;
+    listeners?.abort();
+    listeners = null;
+    area = null;
+    document.documentElement.style.removeProperty("--visible-top");
+    document.documentElement.style.removeProperty("--visible-height");
+  };
+}
+
 /**
  * Follows the part of the screen that is really visible, and writes it to --visible-top and
  * --visible-height. On Android the keyboard makes the page lower, but on an iPhone it only
  * covers the page, and the browser can push the page up. visualViewport knows both.
  */
 export function useVisibleArea(): VisibleArea {
-  const [area, setArea] = useState(() => areaOf(window.innerWidth, window.innerHeight));
-
-  useLayoutEffect(() => {
-    const view = window.visualViewport;
-    const { style } = document.documentElement;
-    const look = () => {
-      // Two fingers make the page larger. The layout stays as it is.
-      if (view && Math.abs(view.scale - 1) > 0.01) return;
-      const width = Math.round(view?.width ?? window.innerWidth);
-      const height = Math.round(view?.height ?? window.innerHeight);
-      style.setProperty("--visible-top", `${Math.max(0, Math.round(view?.offsetTop ?? 0))}px`);
-      style.setProperty("--visible-height", `${height}px`);
-      setArea((before) => (before.width === width && before.height === height ? before : areaOf(width, height)));
-    };
-    look();
-    const listeners = new AbortController();
-    const { signal } = listeners;
-    view?.addEventListener("resize", look, { signal });
-    view?.addEventListener("scroll", look, { signal });
-    window.addEventListener("resize", look, { signal });
-    return () => {
-      listeners.abort();
-      style.removeProperty("--visible-top");
-      style.removeProperty("--visible-height");
-    };
-  }, []);
-
-  return area;
+  return useSyncExternalStore(subscribe, () => (area ??= areaOf(window.innerWidth, window.innerHeight)));
 }
