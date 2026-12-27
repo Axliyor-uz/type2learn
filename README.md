@@ -8,7 +8,7 @@ about B1 level, and it works best on a computer with a keyboard.
 - Every word and sentence is read 3 times
 - [Practise your own new words](#import-an-exercise): an AI makes an exercise from 40 or 100 words, and you
   import it
-- [Movies](#movies): watch a movie from your computer, and type every line
+- [Movies](#movies): watch a movie from your computer, or type every line of it
 - Review after 1, 3, 7, 14 and 30 days
 - Stats, a page with your own sentences, and export and import of your progress
 - Everything is saved in your browser, without a login
@@ -98,6 +98,9 @@ line. When it is right, the movie goes on by itself to the end of the next line.
 2. Press **Open the movie file** and choose the movie. It stays on your computer: nothing is sent or copied.
 3. Look at the number of lines and the first 5 lines. Then press **Add this movie**.
 
+When you open a movie, you choose **Practise** or **Watch**. Practise stops at every line, and you type it. Watch is
+a normal player without stops. You can change between them at any moment.
+
 A long movie has parts of 20 lines, and every part has its own results page. Every line is saved. After a
 reload, open the movie file again, because the browser forgets it. Then you go on from the same line.
 
@@ -122,17 +125,46 @@ finished in this level.
 | Level 2 | The first letter of each word |
 | Level 3 | Only an empty text box        |
 
-The keys are the same as in a lesson, with these differences:
+In Practise, the keys are the same as in a lesson, with these differences:
 
-| Key      | What it does in a movie                                                    |
-| -------- | -------------------------------------------------------------------------- |
-| Ctrl + ' | Plays only this line again                                                 |
-| Enter    | Checks the line. With nothing typed, it skips to a line that is far away   |
-| Esc      | Pauses the movie and the clock                                             |
+| Key                | What it does in Practise                                                 |
+| ------------------ | ------------------------------------------------------------------------ |
+| Ctrl + '           | Plays only this line again                                               |
+| Enter              | Checks the line. With nothing typed, it skips to a line that is far away |
+| Page Up, Page Down | 10 seconds back or forward. Press it more times to go further            |
+| Ctrl + Enter       | Changes to Watch                                                         |
+| Esc                | Pauses the movie and the clock                                           |
+
+In Watch nothing is typed, so single keys work:
+
+| Key           | What it does in Watch                           |
+| ------------- | ----------------------------------------------- |
+| Space         | Play or pause                                   |
+| Left, Right   | 10 seconds back or forward                      |
+| Up, Down      | Louder or quieter                               |
+| M             | Mute                                            |
+| F             | Full screen                                     |
+| C             | Subtitles on or off. They are off at first      |
+| Enter         | Practise from here, from the start of this line |
 
 If the next line is more than 3 seconds away, you also see the button **Skip to the next line**.
 
-Movies count in Stats, but they make no review cards, because Review needs an Uzbek text.
+Practising a movie counts in Stats, but it makes no review cards, because Review needs an Uzbek text. Watching does
+not count.
+
+### Move in the movie
+
+Under the movie there is a bar for the whole movie. Click it or drag it to go to another time. The lines that you
+finished in this level have a colour there.
+
+- If you go back in Practise, your typed text stays. The movie plays to the same line again and stops there.
+- If you go forward past the line that you are typing, this round ends and a new one starts there. Finished lines are
+  saved. The lines between are not finished, but they are not mistakes.
+- If you go back to a time before the round, a new round starts there too.
+- A new round goes to the stop time of the round before, or to the end of the movie when you are past that time.
+- After the last line there is nothing to type, so in Practise you stay where you are.
+
+The volume is saved in this browser, but it is not in the export.
 
 ### Subtitles
 
@@ -432,9 +464,9 @@ again:
 npx @astryxdesign/cli@0.7.35 theme build theme/source.ts --out theme/quillcrest.css
 ```
 
-The lines of a movie use the same rules as a lesson. `lib/subtitles.ts` reads the subtitles, `lib/movies.ts`
-chooses the lines of a round and says where the movie waits, `lib/movie-progress.ts` knows the finished lines, and
-`hooks/useMoviePlayer.ts` stops the movie.
+The lines of a movie use the same rules as a lesson. `lib/subtitles.ts` reads the subtitles. `lib/movies.ts` chooses
+the lines of a round, and says where the movie waits and what happens when you go to another time.
+`lib/movie-progress.ts` knows the finished lines, and `hooks/useMoviePlayer.ts` plays and stops the movie.
 
 The lesson format is in `lib/lesson-file.ts`. The file `data/lesson.schema.json` is made from it, so do not edit
 it by hand. After a change of the format, run `npx vitest run -u` to make it again.
