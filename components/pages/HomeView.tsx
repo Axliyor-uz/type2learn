@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { ButtonLink } from "@/components/Button";
 import { useLessons } from "@/components/LessonsProvider";
+import { ThumbBar } from "@/components/ThumbBar";
 import { WeekCrest } from "@/components/WeekCrest";
 import { useKeys } from "@/hooks/useKeys";
 import { useToday } from "@/hooks/useToday";
@@ -49,6 +50,7 @@ function Home({ today }: { today: DayKey }) {
   const next = suggestNext(progress, lessons);
   const { lesson, mode, done, reason } = next;
   const href = practiceHref(lesson, mode);
+  const goOn = `${reason === "continue" ? "Continue" : "Open"} ${MODE_INFO[mode].name}`;
 
   const practised = new Set(Object.keys(progress.activity));
   const daysInRow = streak(practised, today);
@@ -80,9 +82,9 @@ function Home({ today }: { today: DayKey }) {
               <ProgressBar label="Done" isLabelHidden value={done} max={lesson.steps.length} />
             </div>
           )}
-          <div className="mt-8">
+          <div className="mt-8 phone:hidden">
             <ButtonLink href={href} kind="main" size="lg" shortcut="Enter" className="text-lg">
-              {`${reason === "continue" ? "Continue" : "Open"} ${MODE_INFO[mode].name}`}
+              {goOn}
             </ButtonLink>
           </div>
         </section>
@@ -131,6 +133,11 @@ function Home({ today }: { today: DayKey }) {
           </div>
         </section>
       </div>
+      <ThumbBar>
+        <ButtonLink href={href} kind="main" size="lg" className="text-lg">
+          {goOn}
+        </ButtonLink>
+      </ThumbBar>
     </div>
   );
 }

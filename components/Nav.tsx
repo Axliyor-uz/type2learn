@@ -91,7 +91,7 @@ function Pages({ onChoose }: { onChoose?: () => void }) {
                   <span className="sr-only">{plural(due, "review")} due</span>
                 </span>
               )}
-              <span aria-hidden className="hidden text-xs tabular-nums text-paper-faint lg:inline">
+              <span aria-hidden className="hidden text-xs tabular-nums text-paper-faint lg:inline pointer-coarse:hidden">
                 {i + 1}
               </span>
             </>

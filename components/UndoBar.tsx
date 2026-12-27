@@ -11,10 +11,10 @@ export interface Removed {
 /** Says what was removed, and brings it back. It stays until it is closed. */
 export function UndoBar({ removed, onClose }: { removed: Removed | null; onClose: () => void }) {
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-10 flex justify-center px-5">
+    <div role="status" className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-10 flex justify-center px-5">
       {removed && (
         <Card padding={0} elevation="high" className="pointer-events-auto animate-open bg-ink-high">
-          <div className="flex items-center gap-1 py-1.5 pl-5 pr-2">
+          <div className="flex items-center gap-1 py-1.5 pl-5 pr-2 pointer-coarse:gap-2">
             <p className="mr-3 text-sm">{removed.text}</p>
             <Button
               size="sm"

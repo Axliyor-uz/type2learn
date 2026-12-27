@@ -65,7 +65,7 @@ function LessonCard({ lesson, progress }: { lesson: Lesson; progress: Progress }
           </span>
         )}
       </p>
-      <ul className="-mx-2 mt-auto">
+      <ul className="-mx-2 mt-auto pointer-coarse:space-y-2">
         {MODES.map((mode) => (
           <li key={mode}>
             <LessonModeLink lesson={lesson} mode={mode} progress={progress} />

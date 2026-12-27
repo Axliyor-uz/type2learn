@@ -6,6 +6,9 @@
 @import "@astryxdesign/core/astryx.css";
 @import "../theme/quillcrest.css";
 
+/* A phone: a narrow screen, or a low one for fingers. `pointer-coarse:` is for every touch screen. */
+@custom-variant phone (@media ((width < 40rem) or ((pointer: coarse) and (height < 30rem))));
+
 @theme {
   /* Only these colours exist in the app: ink, paper and a hoopoe. */
   --color-*: initial;
@@ -73,6 +76,8 @@
     background: var(--color-ink);
     color: var(--color-paper);
     font-family: var(--font-sans);
+    /* The notch and the round corners of a phone. 0 on a computer. */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   }
   button:not(:disabled),
   summary {
@@ -93,6 +98,23 @@
     height: 6px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 4.500Q3 -1 6 3T12 3' fill='none' stroke='%23ff958c' stroke-width='2'/%3E%3C/svg%3E")
       0 0 / 12px 6px repeat-x;
+  }
+}
+
+/*
+ * Fingers: everything they press is at least 44 px high. Key caps are not shown, but the keys
+ * still work when a keyboard is connected.
+ */
+@media (pointer: coarse) {
+  [data-astryx-theme="quillcrest"] {
+    --size-element-sm: 44px;
+  }
+  kbd,
+  span:has(> kbd) {
+    display: none;
+  }
+  summary {
+    padding-block: 0.75rem;
   }
 }
 

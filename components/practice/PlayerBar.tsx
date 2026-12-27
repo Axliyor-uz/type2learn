@@ -182,7 +182,7 @@ const WATCH_KEYS: [string[], string][] = [
 /** The keys of Watch, in the place of the line. */
 export function WatchKeys() {
   return (
-    <ul className="flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-1 pt-3 text-sm text-paper-soft">
+    <ul className="flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-1 pt-3 text-sm text-paper-soft pointer-coarse:hidden">
       {WATCH_KEYS.map(([keys, text]) => (
         <li key={text} className="inline-flex items-center gap-2">
           <Keys keys={keys} /> {text}

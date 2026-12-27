@@ -22,8 +22,8 @@ export function Choice<T extends string | number | null>({ label, hideLabel = fa
       )}
       <SegmentedControl
         label={label}
-        // On a small screen the choices go on two lines.
-        className="h-auto flex-wrap"
+        // On a small screen the choices go on two lines. Fingers need more room.
+        className="h-auto flex-wrap pointer-coarse:gap-2 pointer-coarse:[&_[role=radio]]:min-h-11 pointer-coarse:[&_[role=radio]]:min-w-11"
         value={String(value)}
         onChange={(chosen) => onChange(options.find((option) => String(option.value) === chosen)!.value)}
       >

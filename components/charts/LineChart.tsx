@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useTouch } from "@/hooks/useTouch";
 import { daysBetween } from "@/lib/day";
 import { longDay, shortDay } from "@/lib/format";
 import { dayTicks } from "@/lib/stats";
@@ -41,6 +42,7 @@ function useWidth() {
 export function LineChart({ label, points, from, to, ticks, format, color }: LineChartProps) {
   const [box, width] = useWidth();
   const [active, setActive] = useState<number | null>(null);
+  const touch = useTouch();
 
   const span = daysBetween(from, to);
   const room = Math.max(0, width - EDGE.left - EDGE.right);
@@ -77,7 +79,7 @@ export function LineChart({ label, points, from, to, ticks, format, color }: Lin
     <div
       ref={box}
       role="group"
-      aria-label={`${label}. A line chart. Read the days with the left and right arrow keys.`}
+      aria-label={`${label}. A line chart. ${touch ? "Touch it to read the days." : "Read the days with the left and right arrow keys."}`}
       tabIndex={0}
       className="relative touch-pan-y rounded-lg"
       style={{ height: HEIGHT }}
