@@ -1,27 +1,50 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type Ref } from "react";
 import { Button } from "./Button";
 
-/** Opens a JSON file from the computer. */
-export function FileButton({ children, onFile }: { children: string; onFile: (file: File) => void }) {
+export interface FileInputProps {
+  ref: Ref<HTMLInputElement>;
+  label: string;
+  /** What the browser shows first in its window. Without it, all files. */
+  accept?: string;
+  onFile: (file: File) => void;
+}
+
+/** The hidden part of a file button. Its click() opens the window of the browser. */
+export function FileInput({ ref, label, accept, onFile }: FileInputProps) {
+  return (
+    <input
+      ref={ref}
+      type="file"
+      accept={accept}
+      aria-label={label}
+      className="hidden"
+      onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        // Without this, the same file could not be chosen two times.
+        event.currentTarget.value = "";
+        if (file) onFile(file);
+      }}
+    />
+  );
+}
+
+/** Opens a file from the computer: a JSON file, or what `accept` says. */
+export function FileButton({
+  children,
+  accept = ".json,application/json",
+  onFile,
+}: {
+  children: string;
+  accept?: string;
+  onFile: (file: File) => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
       <Button onClick={() => input.current?.click()}>{children}</Button>
-      <input
-        ref={input}
-        type="file"
-        accept=".json,application/json"
-        aria-label={children}
-        className="hidden"
-        onChange={(event) => {
-          const file = event.currentTarget.files?.[0];
-          // Without this, the same file could not be chosen two times.
-          event.currentTarget.value = "";
-          if (file) onFile(file);
-        }}
-      />
+      <FileInput ref={input} label={children} accept={accept} onFile={onFile} />
     </>
   );
 }

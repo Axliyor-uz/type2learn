@@ -19,6 +19,16 @@ export async function readFile(file: File, mostBytes: number): Promise<{ text: s
   }
 }
 
+/** The bytes of a small file, for a text with an unknown encoding. */
+export async function readBytes(file: File, mostBytes: number): Promise<{ bytes: Uint8Array } | { problem: string }> {
+  if (file.size > mostBytes) return { problem: "This file is too big. Is it the right one?" };
+  try {
+    return { bytes: new Uint8Array(await file.arrayBuffer()) };
+  } catch {
+    return { problem: "The browser could not read this file." };
+  }
+}
+
 /** The answer is false when the browser does not allow it. */
 export async function copyText(text: string): Promise<boolean> {
   try {
