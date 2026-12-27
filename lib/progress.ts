@@ -2,7 +2,7 @@
 import { normalizeWord } from "./answer";
 import { addMistake, reviewCard, saveCard, unsaveCard, type ReviewCard } from "./review";
 import { accuracy, addTotals, isMistake, mostPoints, totalScore, type ItemResult, type Totals } from "./scoring";
-import { MODES, type DayKey, type Lesson, type Mode, type PracticeMode, type Step } from "./types";
+import { MODES, type DayKey, type Lesson, type LessonPage, type Mode, type PracticeMode, type Step } from "./types";
 
 export interface ModeProgress {
   times: number;
@@ -65,6 +65,8 @@ export interface Unfinished {
 export interface Progress {
   /** Finished modes for each lesson id. */
   modes: Record<string, Partial<Record<Mode, ModeProgress>>>;
+  /** The day when Learn was finished, for each lesson id. */
+  learned: Record<string, DayKey>;
   sessions: SessionRecord[];
   activity: Record<DayKey, Activity>;
   missed: Record<string, MissedWord>;
@@ -78,6 +80,7 @@ export interface Progress {
 
 export const EMPTY_PROGRESS: Progress = {
   modes: {},
+  learned: {},
   sessions: [],
   activity: {},
   missed: {},
@@ -282,9 +285,19 @@ export function finishedModes(progress: Progress, lessonId: string): Mode[] {
   return MODES.filter((mode) => progress.modes[lessonId]?.[mode]);
 }
 
+/** Learn is not practice: it gives no points, no review cards and no time, only this day. */
+export function finishLearn(progress: Progress, lessonId: string, today: DayKey): Progress {
+  return { ...progress, learned: { ...progress.learned, [lessonId]: today } };
+}
+
+/** An id can be a name that every object has, for example "constructor". */
+export function isLearned(progress: Progress, lessonId: string): boolean {
+  return Object.hasOwn(progress.learned, lessonId);
+}
+
 export interface Suggestion {
   lesson: Lesson;
-  mode: Mode;
+  page: LessonPage;
   /** Steps that are finished already, when the lesson was left in the middle. */
   done: number;
   reason: "start" | "continue" | "next-mode" | "next-lesson" | "all-done";
@@ -298,9 +311,20 @@ export function openRound(progress: Progress, lesson: Lesson, mode: Mode): Unfin
   return round.results.every((result, i) => result.itemId === lesson.steps[i].id) ? round : null;
 }
 
+/** The next page of a lesson that has no open round. A lesson that is new starts with Learn. */
+function nextPage(progress: Progress, { id }: Lesson): LessonPage | undefined {
+  const isNew = !isLearned(progress, id) && finishedModes(progress, id).length === 0;
+  return isNew ? "learn" : MODES.find((mode) => !progress.modes[id]?.[mode]);
+}
+
+/** Where a link to a lesson goes: to its open round or its next page. */
+export function firstPage(progress: Progress, lesson: Lesson): LessonPage {
+  return suggestNext(progress, [lesson]).page;
+}
+
 /**
  * What to do next. The last lesson comes first: its open round, then its next
- * mode. After that open rounds of other lessons, and then the lessons after it.
+ * page. After that open rounds of other lessons, and then the lessons after it.
  */
 export function suggestNext(progress: Progress, lessons: readonly Lesson[]): Suggestion {
   const last = lessons.find((lesson) => lesson.id === progress.lastLesson);
@@ -310,16 +334,15 @@ export function suggestNext(progress: Progress, lessons: readonly Lesson[]): Sug
       .flatMap((lesson) => MODES.map((mode) => ({ lesson, mode, round: openRound(progress, lesson, mode) })))
       .filter(({ round }) => round !== null)
       .sort((a, b) => b.round!.at - a.round!.at)[0];
-    return open && { lesson: open.lesson, mode: open.mode, done: open.round!.results.length, reason: "continue" };
+    return open && { lesson: open.lesson, page: open.mode, done: open.round!.results.length, reason: "continue" };
   };
-  const newMode = (lesson: Lesson) => MODES.find((mode) => !progress.modes[lesson.id]?.[mode]);
 
   if (last) {
     const open = continueOne([last]);
     if (open) return open;
-    const mode = newMode(last);
+    const page = nextPage(progress, last);
     const reason = finishedModes(progress, last.id).length > 0 ? "next-mode" : "start";
-    if (mode) return { lesson: last, mode, done: 0, reason };
+    if (page) return { lesson: last, page, done: 0, reason };
   }
 
   const open = continueOne(lessons);
@@ -328,8 +351,8 @@ export function suggestNext(progress: Progress, lessons: readonly Lesson[]): Sug
   // The last lesson can be an exercise that is deleted now.
   const isNew = progress.lastLesson === null;
   for (const lesson of [...lessons.slice(after), ...lessons.slice(0, after)]) {
-    const mode = newMode(lesson);
-    if (mode) return { lesson, mode, done: 0, reason: isNew ? "start" : "next-lesson" };
+    const page = nextPage(progress, lesson);
+    if (page) return { lesson, page, done: 0, reason: isNew ? "start" : "next-lesson" };
   }
-  return { lesson: last ?? lessons[0], mode: "level-3", done: 0, reason: "all-done" };
+  return { lesson: last ?? lessons[0], page: "level-3", done: 0, reason: "all-done" };
 }

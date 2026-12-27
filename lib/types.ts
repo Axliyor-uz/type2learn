@@ -31,6 +31,8 @@ export interface Lesson extends LessonFile {
   steps: Step[];
   /** From the Import page, not from /data/lessons. */
   imported: boolean;
+  /** The place in the course, from 1. Only for lessons from /data/lessons. */
+  unit?: number;
 }
 
 export const PRACTICE_MODES = ["level-1", "level-2", "level-3", "translate"] as const;

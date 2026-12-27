@@ -11,7 +11,9 @@ export function allLessons(builtIn: readonly LessonFile[], exercises: Exercises)
   const own = new Set(exercises.map(({ id }) => id));
   return [
     ...exercises.map((file) => toLesson(file, true)),
-    ...builtIn.filter(({ id }) => !own.has(id)).map((file) => toLesson(file, false)),
+    ...builtIn
+      .map((file, i): Lesson => ({ ...toLesson(file, false), unit: i + 1 }))
+      .filter(({ id }) => !own.has(id)),
   ];
 }
 

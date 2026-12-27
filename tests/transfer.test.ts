@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PROMPT_EXAMPLE } from "@/lib/ai-prompt";
 import { exerciseText } from "@/lib/exercises";
 import {
-  addWriting, EMPTY_PROGRESS, knownCards, recordAnswer, recordSession, recordUnfinished, stepsById, suggestNext,
-  toggleSaved, type Progress,
+  addWriting, EMPTY_PROGRESS, finishLearn, knownCards, recordAnswer, recordSession, recordUnfinished, stepsById,
+  suggestNext, toggleSaved, type Progress,
 } from "@/lib/progress";
 import type { ItemResult } from "@/lib/scoring";
 import { DEFAULT_SETTINGS } from "@/lib/settings";
@@ -23,6 +23,7 @@ function fullProgress(): Progress {
   progress = recordSession(progress, { kind: "lesson", lessonId: "airport", mode: "level-1", results: [result], at: 5, today });
   progress = recordUnfinished(progress, { lessonId: "airport", mode: "level-3", results: [result], ms: 9, at: 6 });
   progress = toggleSaved(progress, "airport/luggage", today);
+  progress = finishLearn(progress, "airport", today);
   progress = addWriting(
     progress,
     { id: "w", at: 7, lessonId: "airport", lessonTitle: "Airport", expression: "hand luggage", sentence: "Oʻzim.", model: "…", rating: 3 },
@@ -54,6 +55,13 @@ describe("export and import", () => {
     const exercises = [PROMPT_EXAMPLE];
     const read = readBackup(makeBackup({ progress, settings, exercises, movies: [movie], movieProgress }, new Date("2026-12-25T10:00:00Z")));
     expect(read).toEqual({ backup: { progress, settings, exercises, movies: [movie], movieProgress, exportedAt: "2026-12-25T10:00:00.000Z" } });
+  });
+
+  it("opens a file from the time before Learn", () => {
+    const { learned, ...old } = fullProgress();
+    expect(learned).toEqual({ airport: today });
+    const text = JSON.stringify({ app: "quillcrest", version: 4, progress: old, settings: DEFAULT_SETTINGS, exercises: [], ...noMovies });
+    expect(readBackup(text)).toMatchObject({ backup: { progress: { ...old, learned: {} } } });
   });
 
   it("leaves out a damaged exercise and keeps the others", () => {
@@ -128,7 +136,7 @@ describe("data from the first version", () => {
     const progress = cleanProgress(old);
     expect(Object.keys(progress.cards)).toHaveLength(1);
     expect(knownCards(progress, stepsById(lessons))).toEqual([]);
-    expect(suggestNext(progress, lessons)).toMatchObject({ mode: "level-2" });
+    expect(suggestNext(progress, lessons)).toMatchObject({ page: "level-2" });
   });
 
   it("reads three times now, because reading once was only the old default", () => {
@@ -163,6 +171,8 @@ describe("damaged data", () => {
     damaged.activity["yesterday"] = { ms: 1, items: 1 };
     damaged.activity["2026-12-24"] = { ms: -5, items: 1 };
     damaged.missed.x = { word: "x" };
+    damaged.learned.gate = "yesterday";
+    damaged.learned.exam = 5;
     damaged.writings.push({ ...good.writings[0], rating: 7 });
     damaged.modes.airport.expert = { times: 1 };
     damaged.unfinished["airport/level-3"].results.push({ itemId: "x" });

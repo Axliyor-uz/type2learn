@@ -37,12 +37,33 @@ export function SettingsView() {
   const ready = useSavedDataReady();
   if (!ready) return <div aria-busy className="min-h-96" />;
   return (
-    <div className="mt-8 animate-open divide-y divide-line border-y border-line">
-      <VoiceSetting />
-      <SpeedSetting />
-      <OtherSettings />
-      <Data />
+    <div className="mt-8 animate-open">
+      <div className="divide-y divide-line border-y border-line">
+        <VoiceSetting />
+        <SpeedSetting />
+        <OtherSettings />
+        <Data />
+      </div>
+      <Credit />
     </div>
+  );
+}
+
+/** The licence of the pictures wants their name, a link, and what is different. */
+function Credit() {
+  const link = "underline decoration-line underline-offset-4 transition-colors hover:text-paper";
+  return (
+    <p className="mt-6 text-pretty text-sm text-paper-soft">
+      Pictures:{" "}
+      <a href="https://openmoji.org" className={link}>
+        OpenMoji
+      </a>
+      ,{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" className={link}>
+        CC BY-SA 4.0
+      </a>
+      . Their black lines are dark blue here.
+    </p>
   );
 }
 

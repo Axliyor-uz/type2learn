@@ -11,6 +11,8 @@ import oldTexts from "./old-lessons.json";
 /** The names of the files. The number is the place in the course. */
 const UNITS = [
   "01-daily-routine",
+  "02-am-is-are",
+  "03-food-and-drink",
   "07-airport",
   "13-university-life",
   "17-talking-about-projects",

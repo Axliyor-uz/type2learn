@@ -39,7 +39,7 @@ export function WriteResults({
       <ul className="mt-8 divide-y divide-line border-y border-line">
         {newest.map((entry) => (
           <li key={entry.id} className="py-4 font-lesson text-2xl leading-snug">
-            <Highlighted pieces={markExpression(entry.sentence, entry)} />
+            <Highlighted pieces={markExpression(entry.sentence, { ...entry, exact: lesson.topic === "grammar" })} />
           </li>
         ))}
       </ul>

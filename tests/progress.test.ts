@@ -4,7 +4,9 @@ import {
   clearUnfinished,
   editWriting,
   EMPTY_PROGRESS,
+  finishLearn,
   finishWriting,
+  firstPage,
   isSaved,
   openRound,
   recordAnswer,
@@ -156,6 +158,23 @@ describe("openRound", () => {
   });
 });
 
+describe("Learn", () => {
+  const airport = lesson("airport");
+
+  it("saves only the day", () => {
+    const progress = finishLearn(EMPTY_PROGRESS, "airport", today);
+    expect(progress).toEqual({ ...EMPTY_PROGRESS, learned: { airport: today } });
+    expect(finishLearn(progress, "airport", "2026-12-26").learned).toEqual({ airport: "2026-12-26" });
+  });
+
+  it("is the first page of a new lesson, but not of a lesson that was practised before Learn existed", () => {
+    expect(firstPage(EMPTY_PROGRESS, airport)).toBe("learn");
+    expect(firstPage(finishLearn(EMPTY_PROGRESS, "airport", today), airport)).toBe("level-1");
+    expect(firstPage(finishWriting(EMPTY_PROGRESS, "airport", today), airport)).toBe("level-1");
+    expect(firstPage(left(EMPTY_PROGRESS, "airport", "level-3", 2, 1), airport)).toBe("level-3");
+  });
+});
+
 describe("suggestNext", () => {
   const lessons = [lesson("daily-routine"), lesson("airport")];
   const finish = (progress: Progress, id: string, modes: string[]): Progress => ({
@@ -168,10 +187,17 @@ describe("suggestNext", () => {
   });
   const all = ["level-1", "level-2", "level-3", "translate", "write"];
 
-  it("starts with the first lesson", () => {
+  it("starts with Learn of the first lesson", () => {
     expect(suggestNext(EMPTY_PROGRESS, lessons)).toMatchObject({
-      lesson: { id: "daily-routine" }, mode: "level-1", reason: "start",
+      lesson: { id: "daily-routine" }, page: "learn", reason: "start",
     });
+  });
+
+  it("goes from Learn to Level 1 of the same lesson", () => {
+    const learned = finishLearn(EMPTY_PROGRESS, "daily-routine", today);
+    expect(suggestNext(learned, lessons)).toMatchObject({ lesson: { id: "daily-routine" }, page: "level-1", reason: "start" });
+    const second = finishLearn(finish(EMPTY_PROGRESS, "daily-routine", all), "airport", today);
+    expect(suggestNext(second, lessons)).toMatchObject({ lesson: { id: "airport" }, page: "level-1", reason: "next-lesson" });
   });
 
   it("continues the lesson that was left last", () => {
@@ -180,16 +206,16 @@ describe("suggestNext", () => {
       progress = left(progress, id, "level-3", 2, at);
     }
     expect(suggestNext(progress, lessons)).toMatchObject({
-      lesson: { id: "airport" }, mode: "level-3", done: 2, reason: "continue",
+      lesson: { id: "airport" }, page: "level-3", done: 2, reason: "continue",
     });
     expect(suggestNext(clearUnfinished(progress, "airport", "level-3"), lessons).lesson.id).toBe("daily-routine");
   });
 
   it("does not go back to an old open round before the last lesson is done", () => {
     const progress = left(finish(EMPTY_PROGRESS, "airport", ["level-1"]), "daily-routine", "level-3", 1, 3);
-    expect(suggestNext(progress, lessons)).toMatchObject({ lesson: { id: "airport" }, mode: "level-2" });
+    expect(suggestNext(progress, lessons)).toMatchObject({ lesson: { id: "airport" }, page: "level-2" });
     expect(suggestNext(finish(progress, "airport", all), lessons)).toMatchObject({
-      lesson: { id: "daily-routine" }, mode: "level-3", reason: "continue",
+      lesson: { id: "daily-routine" }, page: "level-3", reason: "continue",
     });
   });
 
@@ -201,26 +227,26 @@ describe("suggestNext", () => {
 
   it("goes through the modes, then to the next lesson", () => {
     expect(suggestNext(finish(EMPTY_PROGRESS, "daily-routine", ["level-1"]), lessons)).toMatchObject({
-      lesson: { id: "daily-routine" }, mode: "level-2", reason: "next-mode",
+      lesson: { id: "daily-routine" }, page: "level-2", reason: "next-mode",
     });
     const first = finish(EMPTY_PROGRESS, "daily-routine", all);
     expect(suggestNext(first, lessons)).toMatchObject({
-      lesson: { id: "airport" }, mode: "level-1", reason: "next-lesson",
+      lesson: { id: "airport" }, page: "learn", reason: "next-lesson",
     });
     expect(suggestNext(finish(first, "airport", all), lessons)).toMatchObject({
-      lesson: { id: "airport" }, mode: "level-3", reason: "all-done",
+      lesson: { id: "airport" }, page: "level-3", reason: "all-done",
     });
   });
 
   it("finds the next step of one lesson, also when another one was the last", () => {
     const [daily, airport] = lessons;
-    expect(suggestNext(EMPTY_PROGRESS, [airport])).toMatchObject({ lesson: airport, mode: "level-1", done: 0 });
+    expect(suggestNext(EMPTY_PROGRESS, [airport])).toMatchObject({ lesson: airport, page: "learn", done: 0 });
     const progress = finish(finish(EMPTY_PROGRESS, "airport", ["level-1", "level-3"]), "daily-routine", all);
-    expect(suggestNext(progress, [airport])).toMatchObject({ lesson: airport, mode: "level-2", done: 0 });
+    expect(suggestNext(progress, [airport])).toMatchObject({ lesson: airport, page: "level-2", done: 0 });
     expect(suggestNext(left(progress, "airport", "level-3", 3, 1), [airport])).toMatchObject({
-      lesson: airport, mode: "level-3", done: 3, reason: "continue",
+      lesson: airport, page: "level-3", done: 3, reason: "continue",
     });
-    expect(suggestNext(progress, [daily])).toMatchObject({ lesson: daily, mode: "level-3", reason: "all-done" });
+    expect(suggestNext(progress, [daily])).toMatchObject({ lesson: daily, page: "level-3", reason: "all-done" });
   });
 });
 

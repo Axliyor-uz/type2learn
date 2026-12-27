@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ButtonLink } from "@/components/Button";
 import { useLessons } from "@/components/LessonsProvider";
-import { MessagePage } from "@/components/MessagePage";
 import { dayKey } from "@/lib/day";
 import { practiceHref } from "@/lib/lessons";
 import { MODE_INFO } from "@/lib/modes";
 import {
   clearUnfinished,
+  firstPage,
   openRound,
   recordAnswer,
   recordSession,
@@ -20,6 +19,7 @@ import { MODES, type Lesson, type Mode, type PracticeMode, type Step } from "@/l
 import { chooseWords } from "@/lib/writing";
 import { useSavedDataReady } from "@/store/hydration";
 import { useProgress } from "@/store/progress";
+import { NoLesson } from "./NoLesson";
 import { PracticeRunner } from "./PracticeRunner";
 import { Results } from "./Results";
 import { WriteResults } from "./WriteResults";
@@ -32,16 +32,7 @@ export function LessonPractice({ lessonId, mode }: { lessonId: string; mode: Mod
   const ready = useSavedDataReady();
   if (!ready) return <div aria-busy className="min-h-dvh" />;
   const index = lessons.findIndex((lesson) => lesson.id === lessonId);
-  if (index === -1) {
-    return (
-      <MessagePage title="This exercise is not here" text="It was deleted, or you imported it in another browser.">
-        <ButtonLink href="/import" kind="main">
-          Import exercise
-        </ButtonLink>
-        <ButtonLink href="/lessons">All lessons</ButtonLink>
-      </MessagePage>
-    );
-  }
+  if (index === -1) return <NoLesson />;
   const lesson = lessons[index];
   return mode === "write" ? (
     <WriteRound lesson={lesson} nextLesson={lessons[index + 1]} />
@@ -67,7 +58,7 @@ function WriteRound({ lesson, nextLesson }: { lesson: Lesson; nextLesson: Lesson
         count={words.length}
         next={
           nextLesson
-            ? { href: practiceHref(nextLesson, "level-1"), label: `Next lesson: ${nextLesson.title}` }
+            ? { href: practiceHref(nextLesson, firstPage(useProgress.getState(), nextLesson)), label: `Next lesson: ${nextLesson.title}` }
             : { href: "/", label: "Home" }
         }
       />
