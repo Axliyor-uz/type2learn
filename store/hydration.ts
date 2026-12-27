@@ -2,10 +2,11 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useExercises } from "./exercises";
+import { useMovieProgress, useMovies } from "./movies";
 import { useProgress } from "./progress";
 import { useSettings } from "./settings";
 
-const stores = [useProgress, useSettings, useExercises];
+const stores = [useProgress, useSettings, useExercises, useMovies, useMovieProgress];
 
 function loadAll() {
   for (const store of stores) void store.persist.rehydrate();

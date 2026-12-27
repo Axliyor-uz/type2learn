@@ -24,6 +24,7 @@ const TITLES: Record<RoundKind, string> = {
   lesson: "Lesson finished",
   review: "Review finished",
   mistakes: "Mistakes practised",
+  movie: "Part finished",
 };
 const REASONS: Record<Exclude<Outcome, "first-try">, string> = {
   retry: "Right after a mistake",
@@ -105,15 +106,17 @@ export function Results({ title, mode, kind, steps, results, ms, actions }: Resu
       {mistakes.length > 0 && (
         <section className="mt-10">
           <h2 className="font-semibold">{kind === "mistakes" ? "Still difficult" : "Mistakes"}</h2>
-          <p className="mt-1 text-sm text-paper-soft">They come back in Review tomorrow.</p>
+          {kind !== "movie" && <p className="mt-1 text-sm text-paper-soft">They come back in Review tomorrow.</p>}
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {mistakes.map(({ step, result }) => (
               <li key={step.id} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[1fr_auto] sm:items-baseline">
                 <div>
                   <p className="font-lesson text-xl leading-snug">{step.english}</p>
-                  <p lang="uz" className="mt-0.5 text-sm text-paper-soft">
-                    {step.uzbek}
-                  </p>
+                  {step.uzbek && (
+                    <p lang="uz" className="mt-0.5 text-sm text-paper-soft">
+                      {step.uzbek}
+                    </p>
+                  )}
                 </div>
                 <p className="text-sm text-paper-soft sm:text-right">
                   {REASONS[result.outcome as Exclude<Outcome, "first-try">]}

@@ -1,4 +1,4 @@
-import type { Mode, PracticeMode } from "./types";
+import type { Mode, MovieMode, PracticeMode } from "./types";
 
 export const MODE_INFO: Record<Mode, { name: string; short: string; about: string }> = {
   "level-1": {
@@ -26,6 +26,13 @@ export const MODE_INFO: Record<Mode, { name: string; short: string; about: strin
     short: "Your sentences",
     about: "Use words from the lesson in your own sentences.",
   },
+};
+
+/** The levels in a movie. There is no Uzbek text, and the movie waits after every line. */
+export const MOVIE_ABOUT: Record<MovieMode, string> = {
+  "level-1": "See every line on the screen and copy it.",
+  "level-2": "Listen, and see only the first letter of each word.",
+  "level-3": "Only listen, then type everything you hear.",
 };
 
 /** What the learner sees and hears, and how the answer is typed. */

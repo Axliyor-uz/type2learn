@@ -14,11 +14,12 @@ export interface ModeProgress {
   lastOn: DayKey;
 }
 
-/** One finished lesson or review. */
+/** One finished lesson, review or part of a movie. */
 export interface SessionRecord extends Totals {
   at: number;
   day: DayKey;
-  kind: "lesson" | "review";
+  kind: "lesson" | "review" | "movie";
+  /** For a movie, the id of the movie. */
   lessonId: string | null;
   mode: PracticeMode;
   /** Finished steps. */
@@ -89,7 +90,7 @@ export const EMPTY_PROGRESS: Progress = {
 const MOST_SESSIONS = 2000;
 
 /** "mistakes" is the extra round after a lesson. It never changes best scores. */
-export type RoundKind = "lesson" | "review" | "mistakes";
+export type RoundKind = "lesson" | "review" | "mistakes" | "movie";
 
 export function unfinishedKey(lessonId: string, mode: PracticeMode): string {
   return `${lessonId}/${mode}`;
@@ -114,6 +115,10 @@ export function recordAnswer(
     missed[key] = { word, count: (missed[key]?.count ?? 0) + 1, lastOn: today };
   }
 
+  const activity = addActivity(progress, today, ms, 1);
+  // Review shows the Uzbek text, and a movie has none.
+  if (kind === "movie") return { ...progress, missed, activity };
+
   const cards = { ...progress.cards };
   const card = cards[result.itemId];
   if (kind === "review" && card) {
@@ -122,7 +127,7 @@ export function recordAnswer(
     cards[result.itemId] = addMistake(card, result.itemId, today);
   }
 
-  return { ...progress, missed, cards, activity: addActivity(progress, today, ms, 1) };
+  return { ...progress, missed, cards, activity };
 }
 
 function updateMode(
@@ -150,11 +155,11 @@ function updateMode(
   };
 }
 
-/** At the end of a lesson or a review. */
+/** At the end of a lesson, a review or a part of a movie. */
 export function recordSession(
   progress: Progress,
   round: {
-    kind: "lesson" | "review";
+    kind: SessionRecord["kind"];
     lessonId: string | null;
     mode: PracticeMode;
     results: readonly ItemResult[];

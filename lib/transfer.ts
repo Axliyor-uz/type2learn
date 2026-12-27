@@ -2,6 +2,7 @@
  * Reads saved data that may be old, damaged or edited by hand. Good parts are
  * kept, and parts that do not fit are left out, so the app never breaks on them.
  */
+import { splitWords } from "./answer";
 import { APP_NAME, STORAGE_PREFIX } from "./app";
 import { isDayKey } from "./day";
 import { cleanExercises, type Exercises } from "./exercises";
@@ -18,10 +19,13 @@ import {
   type Unfinished,
   type WritingEntry,
 } from "./progress";
+import type { LevelProgress, MovieProgress, OpenPart } from "./movie-progress";
+import type { Movie, VideoFile } from "./movies";
 import { INTERVALS, type ReviewCard } from "./review";
 import { mostPoints, POINTS, type ItemResult, type Outcome } from "./scoring";
 import { DEFAULT_SETTINGS, MOTION, RATE, REPEATS, type Settings } from "./settings";
-import { MODES, PRACTICE_MODES, type DayKey, type Mode, type PracticeMode } from "./types";
+import type { MovieLine } from "./subtitles";
+import { MODES, MOVIE_MODES, PRACTICE_MODES, type DayKey, type Mode, type PracticeMode } from "./types";
 
 type Raw = Record<string, unknown>;
 
@@ -39,6 +43,7 @@ const isText = (value: unknown): value is string => typeof value === "string" &&
 /** A number that can be a count, a time or a score. */
 const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0;
+const isPart = (value: unknown): value is number => isCount(value) && Number.isInteger(value);
 const isOneOf = <T,>(list: readonly T[], value: unknown): value is T =>
   (list as readonly unknown[]).includes(value);
 
@@ -73,7 +78,7 @@ function cleanResult(raw: unknown): ItemResult | null {
 function cleanSession(raw: unknown): SessionRecord | null {
   const mode = isObject(raw) && newName(raw.mode);
   if (!isObject(raw) || !isDayKey(raw.day) || !isOneOf(PRACTICE_MODES, mode)) return null;
-  if (raw.kind !== "lesson" && raw.kind !== "review") return null;
+  if (!isOneOf(["lesson", "review", "movie"] as const, raw.kind)) return null;
   const { at, items, score, words, wordsRight, chars, typingMs } = raw;
   const numbers = { at, items, score, words, wordsRight, chars, typingMs };
   if (!Object.values(numbers).every(isCount)) return null;
@@ -171,6 +176,53 @@ export function cleanSettings(raw: unknown): Settings {
     motion: keep(isOneOf(MOTION, value.motion), value.motion, d.motion),
     reviewMode: keep<PracticeMode>(isOneOf(PRACTICE_MODES, reviewMode), reviewMode, d.reviewMode),
   };
+}
+
+function cleanLine(raw: unknown): MovieLine | null {
+  if (!isObject(raw) || !isCount(raw.start) || !isCount(raw.end) || raw.end <= raw.start) return null;
+  // A line without words could never be typed.
+  if (!isText(raw.text) || splitWords(raw.text).length === 0) return null;
+  return { start: raw.start, end: raw.end, text: raw.text };
+}
+
+function cleanMovie(raw: unknown): Movie | null {
+  if (!isObject(raw) || !isText(raw.id) || !isText(raw.title) || !Array.isArray(raw.lines)) return null;
+  const lines = list(raw.lines, cleanLine);
+  // Progress is saved by the number of a line, so a movie with a missing line is no use.
+  if (lines.length === 0 || lines.length !== raw.lines.length) return null;
+  const { file } = raw;
+  return {
+    id: raw.id,
+    title: raw.title,
+    lines,
+    shift: typeof raw.shift === "number" && Number.isFinite(raw.shift) ? raw.shift : 0,
+    file: isObject(file) && isText(file.name) && isCount(file.size) ? ({ name: file.name, size: file.size } satisfies VideoFile) : null,
+  };
+}
+
+export function cleanMovies(raw: unknown): Movie[] {
+  const ids = new Set<string>();
+  return list(raw, cleanMovie).filter(({ id }) => !ids.has(id) && ids.add(id));
+}
+
+function cleanOpenPart(raw: unknown, part: string): OpenPart | null {
+  if (!isObject(raw) || !isPart(Number(part)) || !isCount(raw.ms) || !isCount(raw.at)) return null;
+  const results = list(raw.results, cleanResult);
+  if (!Array.isArray(raw.results) || results.length !== raw.results.length) return null;
+  return { results, ms: raw.ms, at: raw.at };
+}
+
+function cleanLevels(raw: unknown): MovieProgress[string] | null {
+  const levels = record<LevelProgress>(raw, (value, mode) =>
+    isOneOf(MOVIE_MODES, mode) && isObject(value)
+      ? { finished: list(value.finished, (part) => (isPart(part) ? part : null)), open: record(value.open, cleanOpenPart) }
+      : null,
+  );
+  return Object.keys(levels).length > 0 ? levels : null;
+}
+
+export function cleanMovieProgress(raw: unknown): MovieProgress {
+  return record(raw, cleanLevels);
 }
 
 const BACKUP_VERSION = 2;
