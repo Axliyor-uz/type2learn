@@ -1,0 +1,215 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "will-going-to",
+  "title": "will, going to",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "A decision now, or a plan?",
+    "picture": "now-or-planned",
+    "examples": [
+      {
+        "english": "It is cold. I **will close** the window.",
+        "uzbek": "Sovuq. Hozir derazani yopaman."
+      },
+      {
+        "english": "I **am going to visit** my uncle on Sunday.",
+        "uzbek": "Yakshanba kuni amakimnikiga bormoqchiman."
+      },
+      {
+        "english": "I think she **will win**.",
+        "uzbek": "Menimcha, u yutadi."
+      },
+      {
+        "english": "She **is going to study** in London.",
+        "uzbek": "U Londonda oʻqimoqchi."
+      }
+    ],
+    "table": [
+      ["now", "I **will** help", "I **will not** help"],
+      ["a plan", "I **am going to** help", "I **am not going to** help"]
+    ],
+    "choose": [
+      {
+        "sentence": "The phone is ringing. I ___ it.",
+        "options": ["answer", "will answer", "am going to answer"],
+        "right": "will answer"
+      },
+      {
+        "sentence": "We have tickets. We ___ to Khiva on Friday.",
+        "options": ["fly", "will fly", "are going to fly"],
+        "right": "are going to fly"
+      },
+      {
+        "sentence": "Are you thirsty? I ___ you some water.",
+        "options": ["bring", "will bring"],
+        "right": "will bring"
+      },
+      {
+        "sentence": "My sister ___ to be a doctor.",
+        "options": ["going", "is going", "will go"],
+        "right": "is going"
+      },
+      {
+        "sentence": "Wait for me. I ___ there in five minutes.",
+        "options": ["will", "will be"],
+        "right": "will be"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "will help",
+      "partOfSpeech": "future with “will”",
+      "ipa": "/wɪl ˈhelp/",
+      "uzbek": "(hozir) yordam beraman",
+      "sentence": "Your bag looks heavy. I will help you.",
+      "sentenceUzbek": "Sumkangiz ogʻir koʻrinadi. Hozir yordam beraman.",
+      "formInSentence": "will help",
+      "note": "You decide now, so say “I will help you”, not “I help you”.",
+      "acceptedSentences": [
+        "Your bag looks heavy. I will help you with it.",
+        "That bag looks heavy. I will help you.",
+        "Your bag looks heavy, so I will help you."
+      ]
+    },
+    {
+      "word": "will call",
+      "partOfSpeech": "future with “will”",
+      "ipa": "/wɪl ˈkɔːl/",
+      "uzbek": "qoʻngʻiroq qilaman",
+      "sentence": "I will call you when I get home.",
+      "sentenceUzbek": "Uyga yetib borgach, sizga qoʻngʻiroq qilaman.",
+      "formInSentence": "will call",
+      "note": "After “when” there is no “will”: when I get home, not “when I will get home”.",
+      "acceptedSentences": [
+        "When I get home, I will call you.",
+        "I will call you after I get home.",
+        "I will call you when I arrive home."
+      ]
+    },
+    {
+      "word": "will be",
+      "partOfSpeech": "future with “will”",
+      "ipa": "/wɪl ˈbiː/",
+      "uzbek": "boʻladi",
+      "sentence": "I think the exam will be easy.",
+      "sentenceUzbek": "Menimcha, imtihon oson boʻladi.",
+      "formInSentence": "will be",
+      "note": "Do not forget “be”: it will be easy, not “it will easy”.",
+      "acceptedSentences": [
+        "I think that the exam will be easy.",
+        "I think the test will be easy.",
+        "In my opinion, the exam will be easy."
+      ]
+    },
+    {
+      "word": "will not",
+      "partOfSpeech": "future with “will”",
+      "ipa": "/wɪl ˈnɒt/",
+      "uzbek": "…mayman (vaʼda)",
+      "sentence": "Do not worry, I will not tell anybody.",
+      "sentenceUzbek": "Xavotir olmang, hech kimga aytmayman.",
+      "formInSentence": "will not",
+      "note": "One “not” is enough: I will not tell anybody, not “I will not tell nobody”.",
+      "acceptedSentences": [
+        "Do not worry, I will not tell anyone.",
+        "Do not worry, I will not say anything to anybody."
+      ]
+    },
+    {
+      "word": "am going to",
+      "partOfSpeech": "future with “going to”",
+      "ipa": "/əm ˈɡəʊɪŋ tə/",
+      "uzbek": "(men) …moqchiman",
+      "sentence": "I am going to learn Korean next year.",
+      "sentenceUzbek": "Keyingi yil koreys tilini oʻrganmoqchiman.",
+      "formInSentence": "am going to",
+      "note": "Uzbek -moqchiman is “I am going to”: oʻrganmoqchiman, I am going to learn.",
+      "acceptedSentences": [
+        "Next year I am going to learn Korean.",
+        "I am going to study Korean next year.",
+        "Next year I am going to study Korean."
+      ]
+    },
+    {
+      "word": "is going to",
+      "partOfSpeech": "future with “going to”",
+      "ipa": "/ɪz ˈɡəʊɪŋ tə/",
+      "uzbek": "(u) …moqchi; …adiganga oʻxshaydi",
+      "sentence": "Look at those clouds, it is going to rain.",
+      "sentenceUzbek": "Anavi bulutlarga qarang, yomgʻir yogʻadiganga oʻxshaydi.",
+      "formInSentence": "is going to",
+      "note": "You see the sign now, so say “it is going to rain”.",
+      "acceptedSentences": [
+        "Look at the clouds, it is going to rain.",
+        "It is going to rain, look at those clouds.",
+        "Look at those clouds, it is surely going to rain."
+      ]
+    },
+    {
+      "word": "are not going to",
+      "partOfSpeech": "future with “going to”",
+      "ipa": "/ə nɒt ˈɡəʊɪŋ tə/",
+      "uzbek": "(biz) …moqchi emasmiz",
+      "sentence": "We are not going to buy a car this year.",
+      "sentenceUzbek": "Bu yil mashina sotib olmoqchi emasmiz.",
+      "formInSentence": "are not going to",
+      "note": "“Not” comes before “going”: we are not going to buy, not “we are going not to buy”.",
+      "acceptedSentences": [
+        "This year we are not going to buy a car.",
+        "We are not going to get a car this year."
+      ]
+    },
+    {
+      "word": "are you going to",
+      "partOfSpeech": "future with “going to”",
+      "ipa": "/ə ju ˈɡəʊɪŋ tə/",
+      "uzbek": "(siz) …moqchimisiz?",
+      "sentence": "What are you going to do at the weekend?",
+      "sentenceUzbek": "Dam olish kunlari nima qilmoqchisiz?",
+      "formInSentence": "are you going to",
+      "note": "Ask about a plan with “are you going to”. “Are” comes before “you”.",
+      "acceptedSentences": [
+        "What are you going to do this weekend?",
+        "What are you going to do on the weekend?"
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "You have a temperature, so I will call the doctor.",
+      "sentenceUzbek": "Isitmangiz bor, hozir shifokorga qoʻngʻiroq qilaman.",
+      "acceptedSentences": [
+        "You have a fever, so I will call the doctor.",
+        "You have a temperature, I will call the doctor.",
+        "You have a temperature, so I will call a doctor."
+      ]
+    },
+    {
+      "sentence": "I think the price will be too high.",
+      "sentenceUzbek": "Menimcha, narxi juda baland boʻladi.",
+      "acceptedSentences": [
+        "I think that the price will be too high.",
+        "I think the price will be very high."
+      ]
+    },
+    {
+      "sentence": "I am going to make an appointment with the doctor tomorrow.",
+      "sentenceUzbek": "Ertaga shifokor qabuliga yozilmoqchiman.",
+      "acceptedSentences": [
+        "Tomorrow I am going to make an appointment with the doctor.",
+        "I am going to make a doctor’s appointment tomorrow."
+      ]
+    },
+    {
+      "sentence": "We are not going to launch the app this month.",
+      "sentenceUzbek": "Bu oy ilovani ishga tushirmoqchi emasmiz.",
+      "acceptedSentences": [
+        "This month we are not going to launch the app.",
+        "We are not going to launch the application this month."
+      ]
+    }
+  ]
+}

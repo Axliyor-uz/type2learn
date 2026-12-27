@@ -316,3 +316,34 @@ export function Span({ from, to, y, done, fill = "who" }: { from: number; to: nu
 export function Cross({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
   return <path d={`M${x - 6 * size} ${y - 6 * size}l${12 * size} ${12 * size}m0-${12 * size}l-${12 * size} ${12 * size}`} strokeWidth={4} className="stroke-[#c0392b]" />;
 }
+
+/** The middle of its bottom is at (x, y). */
+export function House({ x, y, size = 1, fill = "who" }: { x: number; y: number; size?: number; fill?: Fill }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size})`}>
+      <path d="M-20 0v-24h40V0Z" className={FILL.grey} />
+      <path d="M-26-22L0-44 26-22Z" className={FILL[fill]} />
+      <path d="M-13 0v-14h10V0" className={FILL.white} />
+      <rect x={4} y={-16} width={10} height={8} className={FILL.white} />
+    </g>
+  );
+}
+
+/** What somebody says. The middle of the bubble is at (x, y), and its tail goes down, to the left or to the right. */
+export function Bubble({
+  x,
+  y,
+  width,
+  height = 40,
+  tail = "left",
+  fill = "white",
+}: Box & { tail?: "left" | "right"; fill?: Fill }) {
+  const [w, h] = [width / 2 - 10, height / 2];
+  return (
+    <path
+      transform={`translate(${x} ${y})${tail === "right" ? " scale(-1 1)" : ""}`}
+      d={`M${-w} ${-h}H${w}q10 0 10 10V${h - 10}q0 10-10 10H${-w + 24}L${-w + 4} ${h + 13}l4-13h-8q-10 0-10-10V${-h + 10}q0-10 10-10Z`}
+      className={FILL[fill]}
+    />
+  );
+}

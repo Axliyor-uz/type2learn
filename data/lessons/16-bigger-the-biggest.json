@@ -1,0 +1,221 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "bigger-the-biggest",
+  "title": "bigger, the biggest",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Big, bigger, or the biggest?",
+    "picture": "three-houses",
+    "examples": [
+      {
+        "english": "My house is **big**.",
+        "uzbek": "Uyim katta."
+      },
+      {
+        "english": "Your house is **bigger** than my house.",
+        "uzbek": "Uyingiz mening uyimdan kattaroq."
+      },
+      {
+        "english": "Their house is **the biggest** in the street.",
+        "uzbek": "Ularning uyi koʻchadagi eng katta uy."
+      },
+      {
+        "english": "This house is **more modern** than that one.",
+        "uzbek": "Bu uy anavisidan zamonaviyroq."
+      }
+    ],
+    "table": [
+      ["big", "bigg**er**", "**the** bigg**est**"],
+      ["easy", "eas**ier**", "**the** eas**iest**"],
+      ["modern", "**more** modern", "**the most** modern"],
+      ["good", "**better**", "**the best**"]
+    ],
+    "choose": [
+      {
+        "sentence": "A plane is ___ than a train.",
+        "options": ["faster", "more faster", "the fastest"],
+        "right": "faster"
+      },
+      {
+        "sentence": "This film is ___ than the book.",
+        "options": ["interestinger", "more interesting"],
+        "right": "more interesting"
+      },
+      {
+        "sentence": "He is ___ player in our team.",
+        "options": ["better", "best", "the best"],
+        "right": "the best"
+      },
+      {
+        "sentence": "What is ___ river in the world?",
+        "options": ["longer", "the longest"],
+        "right": "the longest"
+      },
+      {
+        "sentence": "My room is smaller ___ yours.",
+        "options": ["then", "than", "from"],
+        "right": "than"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "bigger",
+      "partOfSpeech": "comparative",
+      "ipa": "/ˈbɪɡə/",
+      "uzbek": "kattaroq",
+      "sentence": "Our new flat is bigger than the old one.",
+      "sentenceUzbek": "Yangi kvartiramiz eskisidan kattaroq.",
+      "formInSentence": "bigger",
+      "note": "A short word has -er and no “more”: bigger, not “more bigger”. Uzbek -dan is “than”.",
+      "acceptedSentences": [
+        "Our new flat is bigger than our old one.",
+        "Our new apartment is bigger than the old one.",
+        "The new flat is bigger than the old one."
+      ]
+    },
+    {
+      "word": "easier",
+      "partOfSpeech": "comparative",
+      "ipa": "/ˈiːziə/",
+      "uzbek": "osonroq",
+      "sentence": "This exercise is easier than the last one.",
+      "sentenceUzbek": "Bu mashq oldingisidan osonroq.",
+      "formInSentence": "easier",
+      "note": "“Y” changes to “i”: easy, easier; busy, busier; happy, happier.",
+      "acceptedSentences": [
+        "This exercise is easier than the previous one.",
+        "This exercise is easier than the one before.",
+        "This task is easier than the last one."
+      ]
+    },
+    {
+      "word": "more expensive",
+      "partOfSpeech": "comparative",
+      "ipa": "/mɔːr ɪkˈspensɪv/",
+      "uzbek": "qimmatroq",
+      "sentence": "A taxi is more expensive than a bus.",
+      "sentenceUzbek": "Taksi avtobusdan qimmatroq.",
+      "formInSentence": "more expensive",
+      "note": "A long word has “more” and no -er: more expensive, not “expensiver”.",
+      "acceptedSentences": [
+        "Taxis are more expensive than buses.",
+        "The taxi is more expensive than the bus.",
+        "Taking a taxi is more expensive than taking a bus."
+      ]
+    },
+    {
+      "word": "better",
+      "partOfSpeech": "comparative",
+      "ipa": "/ˈbetə/",
+      "uzbek": "yaxshiroq",
+      "sentence": "My sister cooks better than me.",
+      "sentenceUzbek": "Opam mendan yaxshiroq ovqat pishiradi.",
+      "formInSentence": "better",
+      "note": "“Good” and “well” both change to “better”. Not “gooder”, and not “more better”.",
+      "acceptedSentences": [
+        "My sister cooks better than I do.",
+        "My sister is a better cook than me.",
+        "My older sister cooks better than me.",
+        "My sister cooks better food than me."
+      ]
+    },
+    {
+      "word": "the biggest",
+      "partOfSpeech": "superlative",
+      "ipa": "/ðə ˈbɪɡɪst/",
+      "uzbek": "eng katta",
+      "sentence": "Tashkent is the biggest city in Uzbekistan.",
+      "sentenceUzbek": "Toshkent – Oʻzbekistondagi eng katta shahar.",
+      "formInSentence": "the biggest",
+      "note": "Uzbek “eng” is “the” with -est: the biggest. Do not forget “the”.",
+      "acceptedSentences": [
+        "The biggest city in Uzbekistan is Tashkent.",
+        "Tashkent is the biggest city of Uzbekistan."
+      ]
+    },
+    {
+      "word": "the most beautiful",
+      "partOfSpeech": "superlative",
+      "ipa": "/ðə məʊst ˈbjuːtɪfl/",
+      "uzbek": "eng chiroyli",
+      "sentence": "This is the most beautiful park in our city.",
+      "sentenceUzbek": "Bu shahrimizdagi eng chiroyli bogʻ.",
+      "formInSentence": "the most beautiful",
+      "note": "A long word has “the most”: the most beautiful, not “the beautifulest”.",
+      "acceptedSentences": [
+        "This is the most beautiful park in our town.",
+        "This park is the most beautiful one in our city.",
+        "This park is the most beautiful in our city."
+      ]
+    },
+    {
+      "word": "the worst",
+      "partOfSpeech": "superlative",
+      "ipa": "/ðə ˈwɜːst/",
+      "uzbek": "eng yomon",
+      "sentence": "Yesterday was the worst day of my holiday.",
+      "sentenceUzbek": "Kecha taʼtilimning eng yomon kuni boʻldi.",
+      "formInSentence": "the worst",
+      "note": "“Bad” has its own forms: bad, worse, the worst. Not “the baddest”.",
+      "acceptedSentences": [
+        "The worst day of my holiday was yesterday.",
+        "Yesterday was the worst day of my vacation.",
+        "Yesterday was the worst day of my holidays."
+      ]
+    },
+    {
+      "word": "as tall as",
+      "partOfSpeech": "comparison",
+      "ipa": "/əz ˈtɔːl əz/",
+      "uzbek": "…dek novcha",
+      "sentence": "My brother is as tall as my father.",
+      "sentenceUzbek": "Akam otamdek novcha.",
+      "formInSentence": "as tall as",
+      "note": "Uzbek -dek is “as … as”, and the word in the middle does not change: not “as taller as”.",
+      "acceptedSentences": [
+        "My older brother is as tall as my father.",
+        "My brother is as tall as my dad.",
+        "My brother is just as tall as my father."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My uncle’s flat is bigger than my grandmother’s.",
+      "sentenceUzbek": "Amakimning kvartirasi buvimnikidan kattaroq.",
+      "acceptedSentences": [
+        "My uncle’s flat is bigger than my grandmother’s flat.",
+        "My uncle’s apartment is bigger than my grandmother’s.",
+        "My uncle has a bigger flat than my grandmother."
+      ]
+    },
+    {
+      "sentence": "The second lecture was easier than the first.",
+      "sentenceUzbek": "Ikkinchi maʼruza birinchisidan osonroq edi.",
+      "acceptedSentences": [
+        "The second lecture was easier than the first one.",
+        "The second lecture was easier to understand than the first."
+      ]
+    },
+    {
+      "sentence": "Breakfast at the airport is more expensive than in the city.",
+      "sentenceUzbek": "Aeroportda nonushta shahardagidan qimmatroq.",
+      "acceptedSentences": [
+        "Breakfast is more expensive at the airport than in the city.",
+        "At the airport breakfast is more expensive than in the city."
+      ]
+    },
+    {
+      "sentence": "It was the worst headache of my life.",
+      "sentenceUzbek": "Bu hayotimdagi eng yomon bosh ogʻrigʻi edi.",
+      "acceptedSentences": [
+        "That was the worst headache of my life.",
+        "It was the worst headache in my life.",
+        "This was the worst headache of my life."
+      ]
+    }
+  ]
+}

@@ -2,10 +2,13 @@ import { complete, type Question } from "@/lib/lesson-file";
 import { AM_IS_ARE } from "./AmIsAre";
 import { EVERY_DAY_NOW } from "./EveryDayNow";
 import { FINISHED_TIME } from "./FinishedTime";
+import { HAVE_LIVED } from "./HaveLived";
 import { IN_ON_AT } from "./InOnAt";
+import { NOW_OR_PLANNED } from "./NowOrPlanned";
 import { ONE_OF_MANY } from "./OneOfMany";
 import { Canvas, type Drawing } from "./parts";
 import { SHE_WORKS } from "./SheWorks";
+import { THREE_HOUSES } from "./ThreeHouses";
 
 /** The drawings by the name in “learn”. */
 export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
@@ -15,6 +18,9 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["in-on-at", IN_ON_AT],
   ["finished-time", FINISHED_TIME],
   ["every-day-now", EVERY_DAY_NOW],
+  ["have-lived", HAVE_LIVED],
+  ["three-houses", THREE_HOUSES],
+  ["now-or-planned", NOW_OR_PLANNED],
 ]);
 
 /** Draws nothing when it does not know the name. With a question, it marks the parts that explain the answer. */
