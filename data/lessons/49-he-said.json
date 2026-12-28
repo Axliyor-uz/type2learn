@@ -1,0 +1,228 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "he-said",
+  "title": "He said he was tired",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "What did he say then?",
+    "picture": "into-the-past",
+    "examples": [
+      {
+        "english": "“I am tired.” He **said he was** tired.",
+        "uzbek": "“Charchadim.” U charchaganini aytdi."
+      },
+      {
+        "english": "Lola **told me** she **would** come.",
+        "uzbek": "Lola menga kelishini aytdi."
+      },
+      {
+        "english": "The teacher **asked where** I lived.",
+        "uzbek": "Oʻqituvchi qayerda yashashimni soʻradi."
+      },
+      {
+        "english": "He **said**, “I am hungry,” and sat down.",
+        "uzbek": "U “Qornim och”, dedi va oʻtirdi."
+      }
+    ],
+    "table": [
+      ["direct speech: exact words", "he **said**, “I am tired”"],
+      ["reported speech: am, was", "he **said he was** tired"],
+      ["lost, had lost", "she **said she had lost** it"],
+      ["will, would", "they **said they would** come"],
+      ["to a person", "he **told me**"],
+      ["question: yes or no", "he **asked if** I was free"],
+      ["reported question: what, where", "she **asked where** I lived"]
+    ],
+    "choose": [
+      {
+        "sentence": "Yesterday he said he ___ tired.",
+        "options": ["is", "was"],
+        "right": "was"
+      },
+      {
+        "sentence": "She ___ me that she was busy.",
+        "options": ["said", "told"],
+        "right": "told"
+      },
+      {
+        "sentence": "He asked me where ___.",
+        "options": ["I lived", "did I live"],
+        "right": "I lived"
+      },
+      {
+        "sentence": "They said they ___ call me later.",
+        "options": ["will", "would"],
+        "right": "would"
+      },
+      {
+        "sentence": "He said, ___",
+        "options": ["“I am tired.”", "I am tired."],
+        "right": "“I am tired.”"
+      },
+      {
+        "sentence": "My aunt asked ___ I was hungry.",
+        "options": ["that", "if"],
+        "right": "if"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "said he was",
+      "partOfSpeech": "reported speech, am or is",
+      "ipa": "/ˌsed hi ˈwɒz/",
+      "uzbek": "… ekanligini aytdi (u)",
+      "sentence": "My brother said he was hungry.",
+      "sentenceUzbek": "Akam qorni ochligini aytdi.",
+      "formInSentence": "said he was",
+      "note": "“Aytdi” does not change the time in Uzbek. In English “I am” goes one step back: he was.",
+      "acceptedSentences": [
+        "My brother said that he was hungry.",
+        "My brother told me he was hungry.",
+        "My brother told me that he was hungry."
+      ]
+    },
+    {
+      "word": "said she had lost",
+      "partOfSpeech": "reported speech, past",
+      "ipa": "/ˌsed ʃi həd ˈlɒst/",
+      "uzbek": "yoʻqotib qoʻyganini aytdi",
+      "sentence": "Madina said she had lost her phone.",
+      "sentenceUzbek": "Madina telefonini yoʻqotib qoʻyganini aytdi.",
+      "formInSentence": "said she had lost",
+      "note": "Her words were “I lost my phone”. One step back in time, it is “she had lost her phone”.",
+      "acceptedSentences": [
+        "Madina said that she had lost her phone.",
+        "Madina told me she had lost her phone.",
+        "Madina told me that she had lost her phone.",
+        "Madina said she had lost her mobile."
+      ]
+    },
+    {
+      "word": "said they would",
+      "partOfSpeech": "reported speech, will",
+      "ipa": "/ˌsed ðeɪ ˈwʊd/",
+      "uzbek": "(kelajakda) …ishlarini aytishdi",
+      "sentence": "My friends said they would help us.",
+      "sentenceUzbek": "Doʻstlarim bizga yordam berishlarini aytishdi.",
+      "formInSentence": "said they would",
+      "note": "Their words were “We will help you”. One step back, “will” is “would”: they would help us.",
+      "acceptedSentences": [
+        "My friends said that they would help us.",
+        "My friends told me they would help us.",
+        "My friends told me that they would help us.",
+        "My friends told us they would help us.",
+        "My friends told us that they would help us."
+      ]
+    },
+    {
+      "word": "told me",
+      "partOfSpeech": "tell + person",
+      "ipa": "/ˈtəʊld mi/",
+      "uzbek": "menga aytdi, menga gapirib berdi",
+      "sentence": "She told me about her new school.",
+      "sentenceUzbek": "U menga yangi maktabi haqida gapirib berdi.",
+      "formInSentence": "told",
+      "note": "After “tell” comes the person, without “to”: she told me, not “she told to me” or “she said me”.",
+      "acceptedSentences": [
+        "He told me about his new school.",
+        "She told me about the new school.",
+        "She told me all about her new school."
+      ]
+    },
+    {
+      "word": "asked if",
+      "partOfSpeech": "reported question, yes or no",
+      "ipa": "/ˈɑːskt ɪf/",
+      "uzbek": "…mi, deb soʻradi",
+      "sentence": "The waiter asked if we were ready to order.",
+      "sentenceUzbek": "Ofitsiant buyurtma berishga tayyormizmi, deb soʻradi.",
+      "formInSentence": "asked if",
+      "note": "The Uzbek “-mi” is “if” here. After it comes a normal sentence: if we were, not “if were we”.",
+      "acceptedSentences": [
+        "The waiter asked us if we were ready to order.",
+        "The waitress asked if we were ready to order.",
+        "The waiter asked whether we were ready to order.",
+        "The waiter asked us whether we were ready to order."
+      ]
+    },
+    {
+      "word": "asked where",
+      "partOfSpeech": "reported question, where",
+      "ipa": "/ˈɑːskt weə/",
+      "uzbek": "qayerda …ligini soʻradi",
+      "sentence": "A tourist asked where the museum was.",
+      "sentenceUzbek": "Bir sayyoh muzey qayerda ekanligini soʻradi.",
+      "formInSentence": "asked where",
+      "note": "It is not a real question now, so “was” goes to the end: where the museum was.",
+      "acceptedSentences": [
+        "A tourist asked me where the museum was.",
+        "One tourist asked where the museum was.",
+        "A tourist asked us where the museum was."
+      ]
+    },
+    {
+      "word": "asked me what",
+      "partOfSpeech": "reported question, what",
+      "ipa": "/ˈɑːskt mi wɒt/",
+      "uzbek": "mendan nima …ni soʻradi",
+      "sentence": "My mother asked me what I wanted for dinner.",
+      "sentenceUzbek": "Onam mendan kechki ovqatga nima xohlashimni soʻradi.",
+      "formInSentence": "asked",
+      "note": "“Mendan soʻradi” is “asked me”, without “from”. And there is no “did”: what I wanted.",
+      "acceptedSentences": [
+        "My mum asked me what I wanted for dinner.",
+        "My mother asked what I wanted for dinner.",
+        "My mother asked me what I would like for dinner.",
+        "My mother asked me what I wanted to eat for dinner."
+      ]
+    },
+    {
+      "word": "he said",
+      "partOfSpeech": "direct speech",
+      "ipa": "/hi ˈsed/",
+      "uzbek": "“…”, dedi (u)",
+      "sentence": "He said, “I am late,” and ran out.",
+      "sentenceUzbek": "U “Kech qoldim”, dedi va yugurib chiqib ketdi.",
+      "formInSentence": "he said",
+      "note": "In Uzbek “dedi” comes after the words. In English “he said” is often before them, with a comma.",
+      "acceptedSentences": [
+        "I am late, he said, and ran out.",
+        "He said, “I am late,” and he ran out.",
+        "He said, “I am late,” and ran outside."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My uncle said he was worried.",
+      "sentenceUzbek": "Amakim xavotirda ekanligini aytdi.",
+      "acceptedSentences": [
+        "My uncle said that he was worried.",
+        "My uncle told me he was worried.",
+        "My uncle told me that he was worried."
+      ]
+    },
+    {
+      "sentence": "The doctor asked if I had a headache.",
+      "sentenceUzbek": "Shifokor boshim ogʻriydimi, deb soʻradi.",
+      "acceptedSentences": [
+        "The doctor asked me if I had a headache.",
+        "The doctor asked whether I had a headache.",
+        "The doctor asked if my head hurt.",
+        "The doctor asked me if my head hurt."
+      ]
+    },
+    {
+      "sentence": "She told me that she had missed the lecture.",
+      "sentenceUzbek": "U menga maʼruzani oʻtkazib yuborganini aytdi.",
+      "acceptedSentences": [
+        "She told me she had missed the lecture.",
+        "He told me that he had missed the lecture.",
+        "He told me he had missed the lecture."
+      ]
+    }
+  ]
+}

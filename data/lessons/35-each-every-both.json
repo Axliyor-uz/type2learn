@@ -1,0 +1,231 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "each-every-both",
+  "title": "each, every, both",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "One by one, all, or none?",
+    "picture": "dot-groups",
+    "examples": [
+      {
+        "english": "**Each** room **has** a number.",
+        "uzbek": "Har bir xonaning raqami bor."
+      },
+      {
+        "english": "**One of** my sisters **is** a nurse.",
+        "uzbek": "Opalarimdan biri hamshira."
+      },
+      {
+        "english": "**Both** Ali **and** Lola are here.",
+        "uzbek": "Ali ham, Lola ham shu yerda."
+      },
+      {
+        "english": "We have **neither** time **nor** money.",
+        "uzbek": "Bizda na vaqt, na pul bor."
+      }
+    ],
+    "table": [
+      ["one by one", "**each** student has"],
+      ["singular verb", "**every** child **has**"],
+      ["the whole group", "**all** the students have"],
+      ["each + plural noun", "**each of** the rooms **has**"],
+      ["one + plural noun", "**one of the** rooms **has**"],
+      ["two of two", "**both** tea **and** coffee"],
+      ["one of two", "**either** tea **or** coffee"],
+      ["none of two", "**neither** tea **nor** coffee"]
+    ],
+    "choose": [
+      {
+        "sentence": "One of my cousins ___ in Germany.",
+        "options": ["live", "lives"],
+        "right": "lives"
+      },
+      {
+        "sentence": "Every ___ has a name.",
+        "options": ["street", "streets"],
+        "right": "street"
+      },
+      {
+        "sentence": "You can have ___ tea or juice.",
+        "options": ["both", "either"],
+        "right": "either"
+      },
+      {
+        "sentence": "Neither my aunt ___ my uncle drives.",
+        "options": ["nor", "or"],
+        "right": "nor"
+      },
+      {
+        "sentence": "All the shops ___ closed today.",
+        "options": ["is", "are"],
+        "right": "are"
+      },
+      {
+        "sentence": "I ___ neither salt nor sugar.",
+        "options": ["have", "do not have"],
+        "right": "have"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "each student",
+      "partOfSpeech": "each + singular noun",
+      "ipa": "/iːtʃ ˈstjuːdnt/",
+      "uzbek": "har bir talaba",
+      "sentence": "Each student has a locker.",
+      "sentenceUzbek": "Har bir talabaning shkafchasi bor.",
+      "formInSentence": "each",
+      "note": "After “each” come one noun and a verb with “-s”: each student has, not “each students have”.",
+      "acceptedSentences": [
+        "Every student has a locker.",
+        "Each student has got a locker.",
+        "Every student has got a locker.",
+        "Each of the students has a locker."
+      ]
+    },
+    {
+      "word": "every child",
+      "partOfSpeech": "every + singular noun",
+      "ipa": "/ˈevri tʃaɪld/",
+      "uzbek": "har bir bola",
+      "sentence": "Every child needs love.",
+      "sentenceUzbek": "Har bir bolaga mehr kerak.",
+      "formInSentence": "every",
+      "note": "“Every” is about all children, but the noun and the verb are singular: every child needs.",
+      "acceptedSentences": [
+        "Each child needs love.",
+        "Every kid needs love.",
+        "Each and every child needs love."
+      ]
+    },
+    {
+      "word": "all the students",
+      "partOfSpeech": "all + plural noun",
+      "ipa": "/ɔːl ðə ˈstjuːdnts/",
+      "uzbek": "hamma talabalar",
+      "sentence": "All the students passed the exam.",
+      "sentenceUzbek": "Hamma talabalar imtihondan oʻtdi.",
+      "formInSentence": "all",
+      "note": "With “all” the noun is plural: all the students. You “pass an exam”, without “from”.",
+      "acceptedSentences": [
+        "All of the students passed the exam.",
+        "All students passed the exam.",
+        "The students all passed the exam.",
+        "Every student passed the exam.",
+        "All the students have passed the exam."
+      ]
+    },
+    {
+      "word": "each of",
+      "partOfSpeech": "each of + plural noun",
+      "ipa": "/ˈiːtʃ əv/",
+      "uzbek": "…ning har biri",
+      "sentence": "Each of the rooms has a TV.",
+      "sentenceUzbek": "Xonalarning har birida televizor bor.",
+      "formInSentence": "each of",
+      "note": "After “each of” comes a plural noun, but the verb is for one: each of the rooms has, not “have”.",
+      "acceptedSentences": [
+        "Each of the rooms has a television.",
+        "Each room has a TV.",
+        "Every room has a TV.",
+        "There is a TV in each of the rooms.",
+        "There is a TV in each room.",
+        "There is a TV in every room."
+      ]
+    },
+    {
+      "word": "one of my friends",
+      "partOfSpeech": "one of + plural noun",
+      "ipa": "/ˌwʌn əv maɪ ˈfrendz/",
+      "uzbek": "doʻstlarimdan biri",
+      "sentence": "One of my friends plays the piano.",
+      "sentenceUzbek": "Doʻstlarimdan biri pianino chaladi.",
+      "formInSentence": "one of my friends",
+      "note": "“Friends” is plural, but the verb is for one person: one of my friends plays, not “play”.",
+      "acceptedSentences": [
+        "One of my friends can play the piano.",
+        "One of my friends plays piano.",
+        "One of my friends is playing the piano."
+      ]
+    },
+    {
+      "word": "both … and",
+      "partOfSpeech": "pair of words",
+      "ipa": "/ˈbəʊθ ənd/",
+      "uzbek": "… ham, … ham",
+      "sentence": "She speaks both English and French.",
+      "sentenceUzbek": "U ingliz tilida ham, fransuz tilida ham gapiradi.",
+      "formInSentence": "both English and French",
+      "note": "“… ham, … ham” is “both … and”. The word “both” stands before the first thing.",
+      "acceptedSentences": [
+        "He speaks both English and French.",
+        "She speaks both French and English.",
+        "She can speak both English and French.",
+        "He can speak both English and French."
+      ]
+    },
+    {
+      "word": "either … or",
+      "partOfSpeech": "pair of words",
+      "ipa": "/ˈaɪðə ɔː/",
+      "uzbek": "yo …, yo …",
+      "sentence": "We can meet either today or tomorrow.",
+      "sentenceUzbek": "Yo bugun, yo ertaga uchrashishimiz mumkin.",
+      "formInSentence": "either today or tomorrow",
+      "note": "“Yo …, yo …” has one word two times, but English has two words: either today or tomorrow.",
+      "acceptedSentences": [
+        "We could meet either today or tomorrow.",
+        "We may meet either today or tomorrow.",
+        "Either today or tomorrow we can meet."
+      ]
+    },
+    {
+      "word": "neither … nor",
+      "partOfSpeech": "pair of words",
+      "ipa": "/ˈnaɪðə nɔː/",
+      "uzbek": "na …, na …",
+      "sentence": "I drink neither tea nor coffee.",
+      "sentenceUzbek": "Men na choy, na kofe ichaman.",
+      "formInSentence": "neither tea nor coffee",
+      "note": "The “not” is in “neither” already: I drink neither tea nor coffee, not “I do not drink neither”.",
+      "acceptedSentences": [
+        "I drink neither coffee nor tea.",
+        "I do not drink either tea or coffee.",
+        "I do not drink either coffee or tea."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Every user has a password.",
+      "sentenceUzbek": "Har bir foydalanuvchining paroli bor.",
+      "acceptedSentences": [
+        "Each user has a password.",
+        "Every user has got a password.",
+        "Each of the users has a password."
+      ]
+    },
+    {
+      "sentence": "I am neither angry nor afraid.",
+      "sentenceUzbek": "Na jahlim chiqqan, na qoʻrqyapman.",
+      "acceptedSentences": [
+        "I am neither afraid nor angry.",
+        "I am neither angry nor scared.",
+        "I feel neither angry nor afraid."
+      ]
+    },
+    {
+      "sentence": "One of my friends missed the deadline.",
+      "sentenceUzbek": "Doʻstlarimdan biri topshirish muddatini oʻtkazib yubordi.",
+      "acceptedSentences": [
+        "One of my friends has missed the deadline.",
+        "One of my friends did not meet the deadline.",
+        "One of my friends missed his deadline.",
+        "One of my friends missed her deadline."
+      ]
+    }
+  ]
+}

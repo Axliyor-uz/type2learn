@@ -1,0 +1,232 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "always-hardly-still",
+  "title": "always, hardly, still",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Where does this word go?",
+    "picture": "adverb-places",
+    "examples": [
+      {
+        "english": "He **always** reads in the evening.",
+        "uzbek": "U kechqurunlari doim kitob oʻqiydi."
+      },
+      {
+        "english": "This street **is always** busy.",
+        "uzbek": "Bu koʻcha doim gavjum."
+      },
+      {
+        "english": "I **hardly** know him.",
+        "uzbek": "Men uni deyarli tanimayman."
+      },
+      {
+        "english": "You work **hard**, and you sing **well**.",
+        "uzbek": "Siz koʻp mehnat qilasiz va yaxshi kuylaysiz."
+      }
+    ],
+    "table": [
+      ["adverb of frequency", "**usually**, **often**, **never**"],
+      ["adverb position", "**always** reads, **is always** busy"],
+      ["almost not", "**hardly**, not **hard**"],
+      ["with a verb", "a **good** song, sing **well**"],
+      ["like “quickly”", "a **fast** car, drive **fast**"],
+      ["in the last weeks", "**lately**, not **late**"],
+      ["it has not stopped", "I **still** live here"],
+      ["before you expect it", "he has **already** left"]
+    ],
+    "choose": [
+      {
+        "sentence": "She ___ tea in the morning.",
+        "options": ["drinks always", "always drinks"],
+        "right": "always drinks"
+      },
+      {
+        "sentence": "Our teacher ___ kind.",
+        "options": ["is always", "always is"],
+        "right": "is always"
+      },
+      {
+        "sentence": "My aunt cooks very ___.",
+        "options": ["good", "well"],
+        "right": "well"
+      },
+      {
+        "sentence": "My son is ill, and he ___ eats.",
+        "options": ["hardly", "hard"],
+        "right": "hardly"
+      },
+      {
+        "sentence": "That boy runs very ___.",
+        "options": ["fastly", "fast"],
+        "right": "fast"
+      },
+      {
+        "sentence": "You are late. The bus has ___ gone.",
+        "options": ["already", "still"],
+        "right": "already"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "usually",
+      "partOfSpeech": "adverb of frequency",
+      "ipa": "/ˈjuːʒuəli/",
+      "uzbek": "odatda",
+      "sentence": "I usually walk to work.",
+      "sentenceUzbek": "Men odatda ishga piyoda boraman.",
+      "formInSentence": "usually",
+      "note": "The best place for “usually” is before the verb: I usually walk, not “I walk usually to work”.",
+      "acceptedSentences": [
+        "Usually I walk to work.",
+        "I usually go to work on foot.",
+        "Usually I go to work on foot."
+      ]
+    },
+    {
+      "word": "is always",
+      "partOfSpeech": "adverb after “be”",
+      "ipa": "/ɪz ˈɔːlweɪz/",
+      "uzbek": "(u) doim …",
+      "sentence": "The library is always quiet.",
+      "sentenceUzbek": "Kutubxona doim tinch.",
+      "formInSentence": "is always",
+      "note": "“Always” comes after “is”: it is always quiet. With other verbs it comes before them: he always reads.",
+      "acceptedSentences": [
+        "It is always quiet in the library.",
+        "The library is always calm.",
+        "The library is always a quiet place."
+      ]
+    },
+    {
+      "word": "hardly",
+      "partOfSpeech": "adverb",
+      "ipa": "/ˈhɑːdli/",
+      "uzbek": "deyarli …maydi",
+      "sentence": "My grandfather hardly speaks Russian.",
+      "sentenceUzbek": "Bobom rus tilida deyarli gapirmaydi.",
+      "formInSentence": "hardly",
+      "note": "The “not” is in “hardly” already: he hardly speaks, not “he does not hardly speak”.",
+      "acceptedSentences": [
+        "My grandfather hardly speaks any Russian.",
+        "My grandfather speaks hardly any Russian.",
+        "My grandfather can hardly speak Russian.",
+        "My grandpa hardly speaks Russian."
+      ]
+    },
+    {
+      "word": "well",
+      "partOfSpeech": "adverb",
+      "ipa": "/wel/",
+      "uzbek": "yaxshi (feʼl bilan)",
+      "sentence": "My father drives very well.",
+      "sentenceUzbek": "Otam mashinani juda yaxshi haydaydi.",
+      "formInSentence": "well",
+      "note": "“Yaxshi” is “good” before a noun and “well” with a verb: a good driver, but he drives well.",
+      "acceptedSentences": [
+        "My dad drives very well.",
+        "My father drives a car very well.",
+        "My father drives really well.",
+        "My father drives the car very well."
+      ]
+    },
+    {
+      "word": "fast",
+      "partOfSpeech": "adverb and adjective",
+      "ipa": "/fɑːst/",
+      "uzbek": "tez",
+      "sentence": "Please do not drive so fast.",
+      "sentenceUzbek": "Iltimos, mashinani bunchalik tez haydamang.",
+      "formInSentence": "fast",
+      "note": "“Fast” never changes: a fast car, and he drives fast. The word “fastly” does not exist.",
+      "acceptedSentences": [
+        "Do not drive so fast, please.",
+        "Please do not drive that fast.",
+        "Please do not drive the car so fast.",
+        "Please do not drive this fast."
+      ]
+    },
+    {
+      "word": "lately",
+      "partOfSpeech": "adverb of time",
+      "ipa": "/ˈleɪtli/",
+      "uzbek": "soʻnggi paytlarda",
+      "sentence": "I have not slept well lately.",
+      "sentenceUzbek": "Soʻnggi paytlarda yaxshi uxlamayapman.",
+      "formInSentence": "lately",
+      "note": "“Lately” is not “kech”. He came late is “kech keldi”, and “lately” is “soʻnggi paytlarda”.",
+      "acceptedSentences": [
+        "Lately I have not slept well.",
+        "I have not been sleeping well lately.",
+        "Lately I have not been sleeping well.",
+        "I have not slept well recently.",
+        "I have not been sleeping well recently."
+      ]
+    },
+    {
+      "word": "still",
+      "partOfSpeech": "adverb of time",
+      "ipa": "/stɪl/",
+      "uzbek": "hali ham",
+      "sentence": "My parents still live in the village.",
+      "sentenceUzbek": "Ota-onam hali ham qishloqda yashaydi.",
+      "formInSentence": "still",
+      "note": "“Hali ham” is “still”. But “hali kelgani yoʻq” is “not yet”: he has not come yet.",
+      "acceptedSentences": [
+        "My parents still live in a village.",
+        "My parents are still living in the village.",
+        "My parents still live in their village.",
+        "My mother and father still live in the village."
+      ]
+    },
+    {
+      "word": "already",
+      "partOfSpeech": "adverb of time",
+      "ipa": "/ɔːlˈredi/",
+      "uzbek": "allaqachon",
+      "sentence": "We have already had lunch.",
+      "sentenceUzbek": "Biz allaqachon tushlik qildik.",
+      "formInSentence": "already",
+      "note": "With “allaqachon” use “have”: we have already had lunch. The place of “already” is after “have”.",
+      "acceptedSentences": [
+        "We have already eaten lunch.",
+        "We have had lunch already.",
+        "We already had lunch.",
+        "We already ate lunch."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I usually wake up early on weekdays.",
+      "sentenceUzbek": "Ish kunlari odatda erta uygʻonaman.",
+      "acceptedSentences": [
+        "On weekdays I usually wake up early.",
+        "I usually get up early on weekdays.",
+        "On weekdays I usually get up early.",
+        "Usually I wake up early on weekdays."
+      ]
+    },
+    {
+      "sentence": "The baby is still asleep.",
+      "sentenceUzbek": "Chaqaloq hali ham uxlayapti.",
+      "acceptedSentences": [
+        "The baby is still sleeping.",
+        "Our baby is still asleep.",
+        "Our baby is still sleeping."
+      ]
+    },
+    {
+      "sentence": "I have already handed in my essay.",
+      "sentenceUzbek": "Men essemni allaqachon topshirdim.",
+      "acceptedSentences": [
+        "I have handed in my essay already.",
+        "I already handed in my essay.",
+        "I have already submitted my essay.",
+        "I have already handed my essay in."
+      ]
+    }
+  ]
+}

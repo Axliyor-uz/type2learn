@@ -1,0 +1,227 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "the-man-who-called",
+  "title": "the man who called",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Which one?",
+    "picture": "ring-around-one",
+    "examples": [
+      {
+        "english": "The girl **who** won the race is my sister.",
+        "uzbek": "Poygada gʻolib boʻlgan qiz mening singlim."
+      },
+      {
+        "english": "This is the hotel **where** we stayed.",
+        "uzbek": "Bu biz tunagan mehmonxona."
+      },
+      {
+        "english": "I know a man **whose** son is a pilot.",
+        "uzbek": "Oʻgʻli uchuvchi boʻlgan bir kishini taniyman."
+      },
+      {
+        "english": "My aunt, **who lives** in Rome, is a singer.",
+        "uzbek": "Xolam (u Rimda yashaydi) qoʻshiqchi."
+      }
+    ],
+    "table": [
+      ["relative clause: a person", "the man **who called**"],
+      ["a thing", "the book **which I bought**"],
+      ["a person or thing", "the film **that we saw**"],
+      ["a place", "the village **where I grew up**"],
+      ["somebody has it", "the boy **whose** bike is red"],
+      ["defining clause: no commas", "people **who work hard**"],
+      ["non-defining clause: commas", "my aunt, **who lives** in Rome, sings"]
+    ],
+    "choose": [
+      {
+        "sentence": "The man ___ is my teacher.",
+        "options": ["who he called", "who called"],
+        "right": "who called"
+      },
+      {
+        "sentence": "The shoes ___ I bought are too small.",
+        "options": ["which", "who"],
+        "right": "which"
+      },
+      {
+        "sentence": "I know a girl ___ father is a pilot.",
+        "options": ["who", "whose"],
+        "right": "whose"
+      },
+      {
+        "sentence": "This is the school ___ I studied.",
+        "options": ["where", "which"],
+        "right": "where"
+      },
+      {
+        "sentence": "Students ___ pass the exam.",
+        "options": ["who study hard", ", who study hard,"],
+        "right": "who study hard"
+      },
+      {
+        "sentence": "My brother___ is a doctor.",
+        "options": ["who lives in Khiva", ", who lives in Khiva,"],
+        "right": ", who lives in Khiva,"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "who called",
+      "partOfSpeech": "relative clause, person",
+      "ipa": "/huː ˈkɔːld/",
+      "uzbek": "qoʻngʻiroq qilgan (odam)",
+      "sentence": "The man who called is my uncle.",
+      "sentenceUzbek": "Qoʻngʻiroq qilgan odam mening amakim.",
+      "formInSentence": "who",
+      "note": "In Uzbek it goes before “odam”, but in English after “man”: the man who called, not “who he called”.",
+      "acceptedSentences": [
+        "The man that called is my uncle.",
+        "The person who called is my uncle.",
+        "The man who phoned is my uncle.",
+        "The man who rang is my uncle."
+      ]
+    },
+    {
+      "word": "which I bought",
+      "partOfSpeech": "relative clause, thing",
+      "ipa": "/wɪtʃ aɪ ˈbɔːt/",
+      "uzbek": "men sotib olgan (narsa)",
+      "sentence": "The phone which I bought does not work.",
+      "sentenceUzbek": "Men sotib olgan telefon ishlamayapti.",
+      "formInSentence": "which",
+      "note": "There is no “it” after the verb: the phone which I bought, not “the phone which I bought it”.",
+      "acceptedSentences": [
+        "The phone that I bought does not work.",
+        "The phone which I bought is not working.",
+        "The phone that I bought is not working."
+      ]
+    },
+    {
+      "word": "that we saw",
+      "partOfSpeech": "relative clause, person or thing",
+      "ipa": "/ðət wi ˈsɔː/",
+      "uzbek": "biz koʻrgan",
+      "sentence": "The film that we saw was great.",
+      "sentenceUzbek": "Biz koʻrgan film zoʻr edi.",
+      "formInSentence": "that",
+      "note": "You can use “that” for a person or a thing, but never between commas.",
+      "acceptedSentences": [
+        "The film which we saw was great.",
+        "The film that we watched was great.",
+        "The movie that we saw was great.",
+        "The film which we watched was great."
+      ]
+    },
+    {
+      "word": "where I grew up",
+      "partOfSpeech": "relative clause, place",
+      "ipa": "/weər aɪ ˌɡruː ˈʌp/",
+      "uzbek": "men ulgʻaygan (joy)",
+      "sentence": "This is the village where I grew up.",
+      "sentenceUzbek": "Bu men ulgʻaygan qishloq.",
+      "formInSentence": "where I grew up",
+      "note": "“Where” is “in which”, so there is no “in” after it: where I grew up, not “where I grew up in”.",
+      "acceptedSentences": [
+        "It is the village where I grew up.",
+        "This is the village that I grew up in.",
+        "This is the village in which I grew up.",
+        "This is the village which I grew up in."
+      ]
+    },
+    {
+      "word": "whose",
+      "partOfSpeech": "relative pronoun",
+      "ipa": "/huːz/",
+      "uzbek": "…si/…i … boʻlgan (kimning?)",
+      "sentence": "The boy whose bike was stolen is crying.",
+      "sentenceUzbek": "Velosipedi oʻgʻirlangan bola yigʻlayapti.",
+      "formInSentence": "whose",
+      "note": "The “-i” in “velosipedi” is “whose”: whose bike, not “who his bike”. “Who’s” is “who is”.",
+      "acceptedSentences": [
+        "The boy whose bicycle was stolen is crying.",
+        "The child whose bike was stolen is crying.",
+        "The child whose bicycle was stolen is crying."
+      ]
+    },
+    {
+      "word": "who work hard",
+      "partOfSpeech": "defining clause",
+      "ipa": "/huː ˌwɜːk ˈhɑːd/",
+      "uzbek": "koʻp mehnat qiladigan",
+      "sentence": "Students who work hard pass their exams.",
+      "sentenceUzbek": "Koʻp mehnat qiladigan talabalar imtihonlardan oʻtadi.",
+      "formInSentence": "who work hard",
+      "note": "Not all students pass, only these ones. So it is important, and there are no commas.",
+      "acceptedSentences": [
+        "Students who work hard pass the exams.",
+        "Students that work hard pass their exams.",
+        "Students who study hard pass their exams.",
+        "Students who work hard pass exams.",
+        "The students who work hard pass their exams."
+      ]
+    },
+    {
+      "word": "who lives",
+      "partOfSpeech": "non-defining clause",
+      "ipa": "/huː ˈlɪvz/",
+      "uzbek": "(u … yashaydi)",
+      "sentence": "My uncle, who lives in Khiva, is a baker.",
+      "sentenceUzbek": "Amakim (u Xivada yashaydi) novvoy.",
+      "formInSentence": "who lives",
+      "note": "The brackets in Uzbek are commas in English. It is only extra, and “that” is wrong here.",
+      "acceptedSentences": [
+        "My uncle, who is a baker, lives in Khiva.",
+        "My uncle, who lives in Khiva, works as a baker.",
+        "My uncle, who lives in the city of Khiva, is a baker."
+      ]
+    },
+    {
+      "word": "which is",
+      "partOfSpeech": "non-defining clause",
+      "ipa": "/wɪtʃ ˈɪz/",
+      "uzbek": "(u …dir)",
+      "sentence": "My car, which is very old, never breaks down.",
+      "sentenceUzbek": "Mashinam (u juda eski) hech qachon buzilmaydi.",
+      "formInSentence": "which is",
+      "note": "Between commas say “which” for a thing, not “that”: my car, which is very old, …",
+      "acceptedSentences": [
+        "My car, which is really old, never breaks down.",
+        "My car, which is very old, never breaks.",
+        "My car, which never breaks down, is very old."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "The woman who called is my neighbour.",
+      "sentenceUzbek": "Qoʻngʻiroq qilgan ayol mening qoʻshnim.",
+      "acceptedSentences": [
+        "The woman that called is my neighbour.",
+        "The woman who phoned is my neighbour.",
+        "The lady who called is my neighbour."
+      ]
+    },
+    {
+      "sentence": "The trainers which I bought are too small.",
+      "sentenceUzbek": "Men sotib olgan krossovka menga kichiklik qiladi.",
+      "acceptedSentences": [
+        "The trainers that I bought are too small.",
+        "The trainers which I bought are too small for me.",
+        "The trainers that I bought are too small for me."
+      ]
+    },
+    {
+      "sentence": "I have a friend whose grandmother speaks five languages.",
+      "sentenceUzbek": "Buvisi besh tilda gapiradigan doʻstim bor.",
+      "acceptedSentences": [
+        "I have a friend whose grandmother can speak five languages.",
+        "I have a friend whose grandma speaks five languages.",
+        "I have a friend whose grandmother knows five languages."
+      ]
+    }
+  ]
+}

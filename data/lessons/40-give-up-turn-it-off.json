@@ -1,0 +1,218 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "give-up-turn-it-off",
+  "title": "give up, turn it off",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Can “it” go in the middle?",
+    "picture": "lamp-blocks",
+    "examples": [
+      {
+        "english": "The light is on. Please **turn it off**.",
+        "uzbek": "Chiroq yoniq. Iltimos, uni oʻchiring."
+      },
+      {
+        "english": "**Turn off** the light, or **turn** the light **off**.",
+        "uzbek": "Chiroqni oʻchiring."
+      },
+      {
+        "english": "I **look after** my little brother.",
+        "uzbek": "Men ukamga qarayman."
+      },
+      {
+        "english": "We **ran out of** sugar yesterday.",
+        "uzbek": "Kecha shakarimiz tugab qoldi."
+      }
+    ],
+    "table": [
+      ["phrasal verb", "**give up**, **find out**"],
+      ["separable", "turn **it** off, pick **me** up"],
+      ["inseparable", "look after **it**, look for **it**"],
+      ["three words", "run out of **it**"]
+    ],
+    "choose": [
+      {
+        "sentence": "The radio is loud. Please ___.",
+        "options": ["turn off it", "turn it off"],
+        "right": "turn it off"
+      },
+      {
+        "sentence": "I lost my ring. Can you help me look ___ it?",
+        "options": ["after", "for"],
+        "right": "for"
+      },
+      {
+        "sentence": "My aunt is a nurse. She looks ___ sick people.",
+        "options": ["after", "for"],
+        "right": "after"
+      },
+      {
+        "sentence": "These shoes are old. I will ___.",
+        "options": ["throw them away", "throw away them"],
+        "right": "throw them away"
+      },
+      {
+        "sentence": "We have run ___ bread.",
+        "options": ["out", "out of"],
+        "right": "out of"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "give up",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/ɡɪv ˈʌp/",
+      "uzbek": "taslim boʻlmoq, tashlamoq",
+      "sentence": "It is difficult, but do not give up.",
+      "sentenceUzbek": "Bu qiyin, lekin taslim boʻlmang.",
+      "formInSentence": "give up",
+      "note": "“Give” is “bermoq”, but “give up” is “taslim boʻlmoq”, or “tashlamoq”: give up smoking.",
+      "acceptedSentences": [
+        "It is hard, but do not give up.",
+        "It is not easy, but do not give up.",
+        "Do not give up, although it is difficult.",
+        "This is difficult, but do not give up."
+      ]
+    },
+    {
+      "word": "find out",
+      "partOfSpeech": "phrasal verb",
+      "ipa": "/faɪnd ˈaʊt/",
+      "uzbek": "bilib olmoq",
+      "sentence": "We need to find out the truth.",
+      "sentenceUzbek": "Haqiqatni bilib olishimiz kerak.",
+      "formInSentence": "find out",
+      "note": "“Find” is “topmoq” for a thing, and “find out” is “bilib olmoq” for a fact or an answer.",
+      "acceptedSentences": [
+        "We have to find out the truth.",
+        "We must find out the truth.",
+        "We need to find the truth out."
+      ]
+    },
+    {
+      "word": "turn it off",
+      "partOfSpeech": "separable phrasal verb",
+      "ipa": "/ˌtɜːn ɪt ˈɒf/",
+      "uzbek": "uni oʻchirmoq",
+      "sentence": "The TV is too loud. Please turn it off.",
+      "sentenceUzbek": "Televizor haddan tashqari baland. Iltimos, uni oʻchiring.",
+      "formInSentence": "turn it off",
+      "note": "“Uni” goes in the middle: turn it off, not “turn off it”. But “turn off the TV” is right.",
+      "acceptedSentences": [
+        "The television is too loud. Please turn it off.",
+        "The TV is too loud. Turn it off, please.",
+        "The TV is too loud, so please turn it off.",
+        "Please turn it off. The TV is too loud."
+      ]
+    },
+    {
+      "word": "pick me up",
+      "partOfSpeech": "separable phrasal verb",
+      "ipa": "/ˌpɪk mi ˈʌp/",
+      "uzbek": "meni (mashinada) olib ketmoq",
+      "sentence": "Can you pick me up at six?",
+      "sentenceUzbek": "Meni soat oltida olib keta olasizmi?",
+      "formInSentence": "pick me up",
+      "note": "“Me”, “him” and “them” go in the middle: pick me up, not “pick up me”.",
+      "acceptedSentences": [
+        "Could you pick me up at six?",
+        "Can you pick me up at six o’clock?",
+        "Could you pick me up at six o’clock?",
+        "Can you come and pick me up at six?"
+      ]
+    },
+    {
+      "word": "throw it away",
+      "partOfSpeech": "separable phrasal verb",
+      "ipa": "/ˌθrəʊ ɪt əˈweɪ/",
+      "uzbek": "uni tashlab yubormoq",
+      "sentence": "This milk is old. Throw it away.",
+      "sentenceUzbek": "Bu sut eskirgan. Uni tashlab yuboring.",
+      "formInSentence": "throw it away",
+      "note": "“Throw” is “otmoq”, and “throw away” is “tashlab yubormoq”: you do not need it anymore.",
+      "acceptedSentences": [
+        "This milk is old, so throw it away.",
+        "This milk has gone bad. Throw it away.",
+        "This milk is bad. Throw it away.",
+        "This milk is old. Please throw it away."
+      ]
+    },
+    {
+      "word": "look after",
+      "partOfSpeech": "inseparable phrasal verb",
+      "ipa": "/ˌlʊk ˈɑːftə/",
+      "uzbek": "qaramoq (bolaga, mushukka)",
+      "sentence": "Can you look after my cat this weekend?",
+      "sentenceUzbek": "Shu dam olish kunlari mushugimga qarab tura olasizmi?",
+      "formInSentence": "look after",
+      "note": "“Qaramoq” has two meanings: look at a picture (you see it), and look after a child (you help it).",
+      "acceptedSentences": [
+        "Could you look after my cat this weekend?",
+        "This weekend, can you look after my cat?",
+        "Can you look after the cat this weekend?"
+      ]
+    },
+    {
+      "word": "look for",
+      "partOfSpeech": "inseparable phrasal verb",
+      "ipa": "/ˈlʊk fə/",
+      "uzbek": "qidirmoq",
+      "sentence": "I will help you look for your keys.",
+      "sentenceUzbek": "Kalitlaringizni qidirishga yordam beraman.",
+      "formInSentence": "look for",
+      "note": "“Look for” is “qidirmoq”, and “find” is “topmoq”: I looked for it, but I did not find it.",
+      "acceptedSentences": [
+        "I will help you to look for your keys.",
+        "Let me help you look for your keys.",
+        "I will help you look for the keys.",
+        "I can help you look for your keys."
+      ]
+    },
+    {
+      "word": "run out of",
+      "partOfSpeech": "inseparable phrasal verb",
+      "ipa": "/ˌrʌn ˈaʊt əv/",
+      "uzbek": "tugab qolmoq",
+      "sentence": "We will soon run out of milk.",
+      "sentenceUzbek": "Tez orada sutimiz tugab qoladi.",
+      "formInSentence": "run out of",
+      "note": "In Uzbek the milk is first: “sut tugaydi”. In English the person is first: we run out of milk.",
+      "acceptedSentences": [
+        "Soon we will run out of milk.",
+        "We will run out of milk soon.",
+        "We are going to run out of milk soon."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Did you find out the result?",
+      "sentenceUzbek": "Natijani bilib oldingizmi?",
+      "acceptedSentences": [
+        "Did you find out the results?",
+        "Did you find out what the result was?",
+        "Did you find out what the result is?"
+      ]
+    },
+    {
+      "sentence": "If you do not need the receipt, throw it away.",
+      "sentenceUzbek": "Chek kerak boʻlmasa, uni tashlab yuboring.",
+      "acceptedSentences": [
+        "If you do not need this receipt, throw it away.",
+        "If you do not want the receipt, throw it away.",
+        "If you do not need your receipt, throw it away."
+      ]
+    },
+    {
+      "sentence": "My cousin and I look after our grandmother.",
+      "sentenceUzbek": "Amakivachcham bilan buvimizga qaraymiz.",
+      "acceptedSentences": [
+        "I look after our grandmother with my cousin.",
+        "My cousin and I look after our grandma."
+      ]
+    }
+  ]
+}

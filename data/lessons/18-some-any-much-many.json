@@ -1,0 +1,238 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "some-any-much-many",
+  "title": "some, any, much, many",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "How much, or how many?",
+    "picture": "how-much",
+    "examples": [
+      {
+        "english": "There is **some** bread, but there are not **any** eggs.",
+        "uzbek": "Non bor, lekin tuxum yoʻq."
+      },
+      {
+        "english": "We do not have **much** money or **many** things.",
+        "uzbek": "Pulimiz ham, narsalarimiz ham koʻp emas."
+      },
+      {
+        "english": "**Few** buses come here, so I walk.",
+        "uzbek": "Bu yerga kam avtobus keladi, shuning uchun piyoda yuraman."
+      },
+      {
+        "english": "I have **a little** time and **a few** ideas.",
+        "uzbek": "Ozgina vaqtim va bir nechta fikrim bor."
+      }
+    ],
+    "table": [
+      ["not all, but not zero", "**some** water"],
+      ["with ? and “not”", "**any** questions"],
+      ["a lot, no number", "**much** time"],
+      ["a lot, you count", "**many** books"],
+      ["almost nobody", "**few** people"],
+      ["two, three, four", "**a few** friends"],
+      ["almost nothing", "**little** milk"],
+      ["not much, but OK", "**a little** sugar"]
+    ],
+    "choose": [
+      {
+        "sentence": "How ___ money do you have?",
+        "options": ["many", "much"],
+        "right": "much"
+      },
+      {
+        "sentence": "There are not ___ shops in our village.",
+        "options": ["many", "much"],
+        "right": "many"
+      },
+      {
+        "sentence": "Is there ___ water in the bottle?",
+        "options": ["many", "any"],
+        "right": "any"
+      },
+      {
+        "sentence": "I have ___ milk. We can make tea.",
+        "options": ["little", "a little"],
+        "right": "a little"
+      },
+      {
+        "sentence": "He has ___ friends, so he is often alone.",
+        "options": ["few", "a few"],
+        "right": "few"
+      },
+      {
+        "sentence": "I bought ___ apples for you.",
+        "options": ["some", "any"],
+        "right": "some"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "some water",
+      "partOfSpeech": "some",
+      "ipa": "/səm ˈwɔːtə/",
+      "uzbek": "biroz suv",
+      "sentence": "There is some water in the bottle.",
+      "sentenceUzbek": "Shishada biroz suv bor.",
+      "formInSentence": "some",
+      "note": "“Suv” has no number, so do not say “a water”. Say “some water”, or “a glass of water”.",
+      "acceptedSentences": [
+        "There is a little water in the bottle.",
+        "The bottle has some water in it.",
+        "There is some water in this bottle."
+      ]
+    },
+    {
+      "word": "any questions",
+      "partOfSpeech": "any",
+      "ipa": "/ˌeni ˈkwestʃənz/",
+      "uzbek": "savollar (soʻroqda)",
+      "sentence": "Do you have any questions?",
+      "sentenceUzbek": "Savollaringiz bormi?",
+      "formInSentence": "any",
+      "note": "In most questions, “some” becomes “any”: I have some questions. Do you have any questions?",
+      "acceptedSentences": [
+        "Have you got any questions?",
+        "Are there any questions?",
+        "Do you have any questions for me?"
+      ]
+    },
+    {
+      "word": "much time",
+      "partOfSpeech": "much",
+      "ipa": "/mʌtʃ ˈtaɪm/",
+      "uzbek": "koʻp vaqt",
+      "sentence": "How much time do we have?",
+      "sentenceUzbek": "Qancha vaqtimiz bor?",
+      "formInSentence": "much",
+      "note": "“Koʻp” and “qancha” have two words in English. With “time”, “money” and “water” it is “much”.",
+      "acceptedSentences": [
+        "How much time have we got?",
+        "How much time do we have left?",
+        "How much time is there?"
+      ]
+    },
+    {
+      "word": "many books",
+      "partOfSpeech": "many",
+      "ipa": "/ˌmeni ˈbʊks/",
+      "uzbek": "koʻp kitob",
+      "sentence": "How many books do you read every year?",
+      "sentenceUzbek": "Har yili nechta kitob oʻqiysiz?",
+      "formInSentence": "many",
+      "note": "“Nechta kitob” has no “-lar”, but English needs the plural: how many books, not “how many book”.",
+      "acceptedSentences": [
+        "How many books do you read each year?",
+        "How many books do you read a year?",
+        "How many books do you read in a year?",
+        "Every year, how many books do you read?"
+      ]
+    },
+    {
+      "word": "few people",
+      "partOfSpeech": "few",
+      "ipa": "/fjuː ˈpiːpl/",
+      "uzbek": "kam odam",
+      "sentence": "Few people know this place.",
+      "sentenceUzbek": "Bu joyni kam odam biladi.",
+      "formInSentence": "few",
+      "note": "“Few” means “not many”. “People” is a plural already, so say “few people know”, not “knows”.",
+      "acceptedSentences": [
+        "Few people know about this place.",
+        "Not many people know this place.",
+        "Not many people know about this place.",
+        "Very few people know this place."
+      ]
+    },
+    {
+      "word": "a few friends",
+      "partOfSpeech": "a few",
+      "ipa": "/ə fjuː ˈfrendz/",
+      "uzbek": "bir nechta doʻst",
+      "sentence": "I met a few friends in the park yesterday.",
+      "sentenceUzbek": "Kecha parkda bir nechta doʻstimni uchratdim.",
+      "formInSentence": "a few",
+      "note": "“A few friends” is “bir nechta doʻst”, and “few friends” is “kam doʻst”. The small “a” changes a lot.",
+      "acceptedSentences": [
+        "Yesterday I met a few friends in the park.",
+        "I met a few of my friends in the park yesterday.",
+        "I met some friends in the park yesterday.",
+        "Yesterday I met some friends in the park.",
+        "I saw a few friends in the park yesterday."
+      ]
+    },
+    {
+      "word": "little milk",
+      "partOfSpeech": "little",
+      "ipa": "/ˌlɪtl ˈmɪlk/",
+      "uzbek": "kam sut",
+      "sentence": "There is little milk in the fridge.",
+      "sentenceUzbek": "Muzlatgichda sut kam.",
+      "formInSentence": "little",
+      "note": "“Kam” is “little” with milk, water and time, but “few” with people and books.",
+      "acceptedSentences": [
+        "There is very little milk in the fridge.",
+        "There is not much milk in the fridge.",
+        "We have little milk in the fridge.",
+        "There is little milk left in the fridge."
+      ]
+    },
+    {
+      "word": "a little sugar",
+      "partOfSpeech": "a little",
+      "ipa": "/ə ˌlɪtl ˈʃʊɡə/",
+      "uzbek": "ozgina shakar",
+      "sentence": "I drink my tea with a little sugar.",
+      "sentenceUzbek": "Men choyni ozgina shakar bilan ichaman.",
+      "formInSentence": "a little",
+      "note": "“Ozgina” is “a little”, and it is enough for you. “Little sugar” means that you want more.",
+      "acceptedSentences": [
+        "I drink tea with a little sugar.",
+        "I have my tea with a little sugar.",
+        "I take a little sugar in my tea.",
+        "I drink my tea with some sugar."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "There is some soup in the kitchen.",
+      "sentenceUzbek": "Oshxonada biroz shoʻrva bor.",
+      "acceptedSentences": [
+        "There is a little soup in the kitchen.",
+        "We have some soup in the kitchen.",
+        "There is some soup for you in the kitchen."
+      ]
+    },
+    {
+      "sentence": "How many guests do you have today?",
+      "sentenceUzbek": "Bugun nechta mehmoningiz bor?",
+      "acceptedSentences": [
+        "How many guests have you got today?",
+        "Today, how many guests do you have?",
+        "How many guests are you having today?"
+      ]
+    },
+    {
+      "sentence": "I have a few questions about the lecture.",
+      "sentenceUzbek": "Maʼruza haqida bir nechta savolim bor.",
+      "acceptedSentences": [
+        "I have got a few questions about the lecture.",
+        "I have some questions about the lecture.",
+        "I have a few questions on the lecture."
+      ]
+    },
+    {
+      "sentence": "My cousin has little cash.",
+      "sentenceUzbek": "Amakivachchamda naqd pul kam.",
+      "acceptedSentences": [
+        "My cousin has very little cash.",
+        "My cousin does not have much cash.",
+        "My cousin has not got much cash."
+      ]
+    }
+  ]
+}

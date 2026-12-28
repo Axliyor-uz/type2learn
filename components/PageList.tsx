@@ -26,6 +26,7 @@ export const PAGES: readonly Page[] = [
   { href: "/settings", label: "Settings" },
   // At the end, so the numbers of the other pages stay.
   { href: "/movies", label: "Movies" },
+  { href: "/rules", label: "Grammar rules" },
 ];
 
 /** How many words and sentences wait in Review today. */

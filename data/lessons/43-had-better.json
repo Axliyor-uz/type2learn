@@ -1,0 +1,231 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "had-better",
+  "title": "had better, would rather",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Advice, a wish, or a plan?",
+    "picture": "three-cards",
+    "examples": [
+      {
+        "english": "You **had better** take a coat.",
+        "uzbek": "Yaxshisi, palto olib oling."
+      },
+      {
+        "english": "I **would rather** stay at home.",
+        "uzbek": "Uyda qolganim yaxshi."
+      },
+      {
+        "english": "She **was able to** repair the car.",
+        "uzbek": "U mashinani tuzata oldi."
+      },
+      {
+        "english": "We **are supposed to** wait here.",
+        "uzbek": "Kelishuvga koʻra, shu yerda kutishimiz kerak."
+      }
+    ],
+    "table": [
+      ["strong advice", "you **had better** go"],
+      ["I like it more", "I **would rather** go"],
+      ["I like it more, polite", "I **would prefer** to go"],
+      ["“can” in every tense", "to **be able to** go"],
+      ["other people expect it", "to **be supposed to** go"],
+      ["in a moment", "to **be about to** go"]
+    ],
+    "choose": [
+      {
+        "sentence": "You had better ___ a doctor.",
+        "options": ["to see", "see"],
+        "right": "see"
+      },
+      {
+        "sentence": "I would rather ___ tea than coffee.",
+        "options": ["drink", "to drink"],
+        "right": "drink"
+      },
+      {
+        "sentence": "We would prefer ___ here.",
+        "options": ["stay", "to stay"],
+        "right": "to stay"
+      },
+      {
+        "sentence": "You will ___ see the sea from your room.",
+        "options": ["can", "be able to"],
+        "right": "be able to"
+      },
+      {
+        "sentence": "Be quiet. The baby ___ sleep.",
+        "options": ["is about to", "is about"],
+        "right": "is about to"
+      },
+      {
+        "sentence": "You had ___ be late tomorrow.",
+        "options": ["better not", "not better"],
+        "right": "better not"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "had better",
+      "partOfSpeech": "advice, no “to”",
+      "ipa": "/həd ˈbetə/",
+      "uzbek": "yaxshisi, …ing",
+      "sentence": "It is late. You had better take a taxi.",
+      "sentenceUzbek": "Kech boʻldi. Yaxshisi, taksida keting.",
+      "formInSentence": "had better",
+      "note": "There is no “to” after “had better”: you had better go. It is about now, and not about the past.",
+      "acceptedSentences": [
+        "It is late, so you had better take a taxi.",
+        "It is late. You had better go by taxi.",
+        "You had better take a taxi because it is late.",
+        "It is late. You had better get a taxi."
+      ]
+    },
+    {
+      "word": "had better not",
+      "partOfSpeech": "advice, negative",
+      "ipa": "/həd ˌbetə ˈnɒt/",
+      "uzbek": "yaxshisi, …mang",
+      "sentence": "You had better not drive tonight.",
+      "sentenceUzbek": "Yaxshisi, bugun kechqurun mashina haydamang.",
+      "formInSentence": "had better not",
+      "note": "“Not” comes after “better”: you had better not drive, not “you had not better drive”.",
+      "acceptedSentences": [
+        "You had better not drive this evening.",
+        "Tonight you had better not drive.",
+        "You had better not drive a car tonight.",
+        "You had better not drive the car tonight."
+      ]
+    },
+    {
+      "word": "would rather",
+      "partOfSpeech": "wish, no “to”",
+      "ipa": "/wʊd ˈrɑːðə/",
+      "uzbek": "(men) …ganim yaxshi",
+      "sentence": "I would rather walk than wait for the bus.",
+      "sentenceUzbek": "Avtobus kutgandan koʻra piyoda yurganim yaxshi.",
+      "formInSentence": "would rather",
+      "note": "There is no “to” here: I would rather walk than wait, not “I would rather to walk”.",
+      "acceptedSentences": [
+        "I would rather walk than wait for a bus.",
+        "I would rather go on foot than wait for the bus.",
+        "I would prefer to walk rather than wait for the bus.",
+        "I would rather walk than wait for the bus to come."
+      ]
+    },
+    {
+      "word": "would prefer to",
+      "partOfSpeech": "wish, with “to”",
+      "ipa": "/wʊd prɪˈfɜː tə/",
+      "uzbek": "…ishni afzal koʻrardik",
+      "sentence": "We would prefer to sit near the window.",
+      "sentenceUzbek": "Biz deraza yonida oʻtirishni afzal koʻrardik.",
+      "formInSentence": "would prefer to",
+      "note": "After “would prefer” there is “to”, but after “would rather” there is no “to”.",
+      "acceptedSentences": [
+        "We would prefer to sit by the window.",
+        "We would rather sit near the window.",
+        "We would rather sit by the window.",
+        "We would prefer to sit next to the window.",
+        "We would prefer to sit at the window."
+      ]
+    },
+    {
+      "word": "will be able to",
+      "partOfSpeech": "“can” in the future",
+      "ipa": "/wɪl bi ˈeɪbl tə/",
+      "uzbek": "…a olasiz (kelajakda)",
+      "sentence": "After this course you will be able to speak English well.",
+      "sentenceUzbek": "Bu kursdan keyin inglizcha yaxshi gapira olasiz.",
+      "formInSentence": "will be able to",
+      "note": "“Can” has no future form, so say “you will be able to speak”, not “you will can speak”.",
+      "acceptedSentences": [
+        "You will be able to speak English well after this course.",
+        "After this course you will be able to speak good English.",
+        "After the course you will be able to speak English well."
+      ]
+    },
+    {
+      "word": "was not able to",
+      "partOfSpeech": "“can” in the past",
+      "ipa": "/wəz nɒt ˈeɪbl tə/",
+      "uzbek": "…a olmadi (oʻtgan zamon)",
+      "sentence": "She was not able to come. You had better call her.",
+      "sentenceUzbek": "U kela olmadi. Yaxshisi, unga qoʻngʻiroq qiling.",
+      "formInSentence": "was not able to",
+      "note": "“Kela olmadi” is “was not able to come”, or shorter “could not come”. Both are right.",
+      "acceptedSentences": [
+        "She could not come. You had better call her.",
+        "He was not able to come. You had better call him.",
+        "He could not come. You had better call him.",
+        "She was unable to come. You had better call her.",
+        "She was not able to come, so you had better call her.",
+        "She was not able to come. You had better phone her."
+      ]
+    },
+    {
+      "word": "am supposed to",
+      "partOfSpeech": "be supposed to",
+      "ipa": "/əm səˈpəʊzd tə/",
+      "uzbek": "…ishim kerak (shunday kelishilgan)",
+      "sentence": "I am supposed to be at work at nine.",
+      "sentenceUzbek": "Kelishuvga koʻra, soat toʻqqizda ishda boʻlishim kerak.",
+      "formInSentence": "am supposed to",
+      "note": "Do not forget “am” and “-d”: I am supposed to be there, not “I suppose to be there”.",
+      "acceptedSentences": [
+        "I am supposed to be at work by nine.",
+        "At nine I am supposed to be at work.",
+        "I am supposed to be at work at nine o’clock."
+      ]
+    },
+    {
+      "word": "is about to",
+      "partOfSpeech": "be about to",
+      "ipa": "/ɪz əˈbaʊt tə/",
+      "uzbek": "hozir …ay deb turibdi",
+      "sentence": "The film is about to start.",
+      "sentenceUzbek": "Film hozir boshlanay deb turibdi.",
+      "formInSentence": "is about to",
+      "note": "“About” is not “haqida” here. “It is about to start” means that it starts in a moment.",
+      "acceptedSentences": [
+        "The movie is about to start.",
+        "The film is about to begin.",
+        "The movie is about to begin.",
+        "The film is just about to start."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "You had better charge your laptop.",
+      "sentenceUzbek": "Yaxshisi, noutbukingizni zaryadlab oling.",
+      "acceptedSentences": [
+        "You had better charge your laptop now.",
+        "You had better charge the laptop."
+      ]
+    },
+    {
+      "sentence": "I would rather pay in cash.",
+      "sentenceUzbek": "Naqd pul bilan toʻlaganim yaxshi.",
+      "acceptedSentences": [
+        "I would prefer to pay in cash.",
+        "I would rather pay with cash.",
+        "I would rather pay cash.",
+        "I would prefer to pay with cash."
+      ]
+    },
+    {
+      "sentence": "I am supposed to hand in the essay today.",
+      "sentenceUzbek": "Kelishuvga koʻra, esseni bugun topshirishim kerak.",
+      "acceptedSentences": [
+        "I am supposed to hand in my essay today.",
+        "Today I am supposed to hand in the essay.",
+        "I am supposed to submit the essay today.",
+        "I am supposed to hand the essay in today."
+      ]
+    }
+  ]
+}

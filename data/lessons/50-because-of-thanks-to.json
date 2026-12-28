@@ -1,0 +1,244 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "because-of-thanks-to",
+  "title": "because of, thanks to",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Before a noun, or before a sentence?",
+    "picture": "two-ways",
+    "examples": [
+      {
+        "english": "The game stopped **because of** the rain.",
+        "uzbek": "Oʻyin yomgʻir tufayli toʻxtadi."
+      },
+      {
+        "english": "The game stopped **because** it rained.",
+        "uzbek": "Oʻyin toʻxtadi, chunki yomgʻir yogʻdi."
+      },
+      {
+        "english": "**Thanks to** this map, we found the hotel.",
+        "uzbek": "Shu xarita sharofati bilan mehmonxonani topdik."
+      },
+      {
+        "english": "Drink water **instead of** cola.",
+        "uzbek": "Kola oʻrniga suv iching."
+      }
+    ],
+    "table": [
+      ["before a sentence", "**because** it rained"],
+      ["before a noun", "**because of** the rain"],
+      ["noun, formal", "**due to** the rain"],
+      ["noun, very formal", "**owing to** the rain"],
+      ["a good reason", "**thanks to** your help"],
+      ["a cause", "**as a result of** the storm"],
+      ["you think and decide", "**in view of** the danger"],
+      ["“although”, formal", "**in spite of the fact that** it rained"],
+      ["noun or -ing", "**instead of** waiting"]
+    ],
+    "choose": [
+      {
+        "sentence": "We were late ___ the traffic.",
+        "options": ["because", "because of"],
+        "right": "because of"
+      },
+      {
+        "sentence": "The shop is closed ___ it is Sunday.",
+        "options": ["because of", "because"],
+        "right": "because"
+      },
+      {
+        "sentence": "___ you, I passed my exam!",
+        "options": ["Thanks to", "Thanks for"],
+        "right": "Thanks to"
+      },
+      {
+        "sentence": "The train was late ___ snow.",
+        "options": ["due of", "due to"],
+        "right": "due to"
+      },
+      {
+        "sentence": "Let’s cook instead of ___ out.",
+        "options": ["going", "go"],
+        "right": "going"
+      },
+      {
+        "sentence": "He went out in spite of ___ it rained.",
+        "options": ["the fact that", "that"],
+        "right": "the fact that"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "due to",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/ˈdjuː tə/",
+      "uzbek": "… tufayli (d…)",
+      "sentence": "The flight was late due to fog.",
+      "sentenceUzbek": "Samolyot tuman tufayli (d…) kechikdi.",
+      "formInSentence": "due to",
+      "note": "“Tufayli” comes after the noun, but “due to” comes before it: due to fog, not “fog due to”.",
+      "acceptedSentences": [
+        "Due to fog, the flight was late.",
+        "The plane was late due to fog.",
+        "The flight was late due to the fog.",
+        "The plane was late due to the fog.",
+        "The flight was delayed due to fog.",
+        "The flight was late because of fog.",
+        "The flight was late because of the fog.",
+        "The flight was late owing to fog."
+      ]
+    },
+    {
+      "word": "because of",
+      "partOfSpeech": "preposition",
+      "ipa": "/bɪˈkɒz əv/",
+      "uzbek": "… tufayli (b…)",
+      "sentence": "We stayed at home because of the rain.",
+      "sentenceUzbek": "Biz yomgʻir tufayli (b…) uyda qoldik.",
+      "formInSentence": "because of",
+      "note": "“Chunki” is “because”, and then comes a sentence. “Tufayli” is “because of”, with only a noun.",
+      "acceptedSentences": [
+        "Because of the rain, we stayed at home.",
+        "We stayed home because of the rain.",
+        "Because of the rain, we stayed home.",
+        "We stayed at home due to the rain.",
+        "Due to the rain, we stayed at home.",
+        "We stayed at home owing to the rain."
+      ]
+    },
+    {
+      "word": "owing to",
+      "partOfSpeech": "preposition, very formal",
+      "ipa": "/ˈəʊɪŋ tə/",
+      "uzbek": "… tufayli (o…)",
+      "sentence": "The match was cancelled owing to bad weather.",
+      "sentenceUzbek": "Oʻyin yomon ob-havo tufayli (o…) bekor qilindi.",
+      "formInSentence": "owing to",
+      "note": "It is for formal texts, for example at an airport. To a friend, say “because of”.",
+      "acceptedSentences": [
+        "Owing to bad weather, the match was cancelled.",
+        "The match was cancelled owing to the bad weather.",
+        "The game was cancelled owing to bad weather.",
+        "The match was cancelled because of bad weather.",
+        "The match was cancelled because of the bad weather.",
+        "The match was cancelled due to bad weather.",
+        "The match was cancelled due to the bad weather."
+      ]
+    },
+    {
+      "word": "thanks to",
+      "partOfSpeech": "preposition",
+      "ipa": "/ˈθæŋks tə/",
+      "uzbek": "… sharofati bilan",
+      "sentence": "Thanks to your help, we finished early.",
+      "sentenceUzbek": "Yordamingiz sharofati bilan biz erta tugatdik.",
+      "formInSentence": "thanks to",
+      "note": "It is for a good result. “Rahmat” is “thanks for”, but “sharofati bilan” is “thanks to”.",
+      "acceptedSentences": [
+        "We finished early thanks to your help.",
+        "Thanks to your help, we finished it early.",
+        "Thanks to your help, we finished the work early."
+      ]
+    },
+    {
+      "word": "as a result of",
+      "partOfSpeech": "preposition",
+      "ipa": "/əz ə rɪˈzʌlt əv/",
+      "uzbek": "… natijasida",
+      "sentence": "Many people lost their homes as a result of the flood.",
+      "sentenceUzbek": "Suv toshqini natijasida koʻp odamlar uyidan ayrildi.",
+      "formInSentence": "as a result of",
+      "note": "“Natijasida” comes after the noun, but “as a result of” comes before it. Do not forget “a”.",
+      "acceptedSentences": [
+        "As a result of the flood, many people lost their homes.",
+        "Many people lost their houses as a result of the flood.",
+        "As a result of the flood, many people lost their houses.",
+        "As a result of the floods, many people lost their homes."
+      ]
+    },
+    {
+      "word": "in view of",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/ɪn ˈvjuː əv/",
+      "uzbek": "…ni hisobga olib",
+      "sentence": "In view of the danger, they closed the road.",
+      "sentenceUzbek": "Xavfni hisobga olib, ular yoʻlni yopishdi.",
+      "formInSentence": "in view of",
+      "note": "It is not about what you see from a window. You think about a fact, and then you decide.",
+      "acceptedSentences": [
+        "They closed the road in view of the danger.",
+        "In view of the danger, they have closed the road.",
+        "In view of the risk, they closed the road."
+      ]
+    },
+    {
+      "word": "in spite of the fact that",
+      "partOfSpeech": "conjunction, formal",
+      "ipa": "/ɪn ˌspaɪt əv ðə ˈfækt ðət/",
+      "uzbek": "…ganiga qaramay",
+      "sentence": "In spite of the fact that he was ill, he worked.",
+      "sentenceUzbek": "U kasal boʻlganiga qaramay, ishladi.",
+      "formInSentence": "in spite of the fact that",
+      "note": "After “in spite of” comes a noun: in spite of the rain. Before a sentence, add “the fact that”.",
+      "acceptedSentences": [
+        "He worked in spite of the fact that he was ill.",
+        "In spite of the fact that he was sick, he worked.",
+        "He worked in spite of the fact that he was sick.",
+        "In spite of the fact that she was ill, she worked.",
+        "She worked in spite of the fact that she was ill."
+      ]
+    },
+    {
+      "word": "instead of",
+      "partOfSpeech": "preposition",
+      "ipa": "/ɪnˈsted əv/",
+      "uzbek": "… oʻrniga",
+      "sentence": "Let’s walk instead of taking the bus.",
+      "sentenceUzbek": "Keling, avtobusda ketish oʻrniga piyoda yuramiz.",
+      "formInSentence": "instead of",
+      "note": "“Ketish oʻrniga” is “instead of” with “-ing”: instead of taking, not “instead of to take”.",
+      "acceptedSentences": [
+        "Let’s walk instead of going by bus.",
+        "Let’s go on foot instead of taking the bus.",
+        "Let’s go on foot instead of going by bus.",
+        "Instead of taking the bus, let’s walk.",
+        "Let’s walk instead of taking a bus."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "We missed the lecture because of the traffic.",
+      "sentenceUzbek": "Biz tirbandlik tufayli (b…) maʼruzaga kira olmadik.",
+      "acceptedSentences": [
+        "Because of the traffic, we missed the lecture.",
+        "We missed the lecture because of a traffic jam.",
+        "We missed the lecture due to the traffic.",
+        "We could not go to the lecture because of the traffic.",
+        "We missed the lecture because of traffic."
+      ]
+    },
+    {
+      "sentence": "Thanks to these pills, my headache has gone.",
+      "sentenceUzbek": "Shu dorilar sharofati bilan bosh ogʻrigʻim oʻtib ketdi.",
+      "acceptedSentences": [
+        "My headache has gone thanks to these pills.",
+        "Thanks to these pills, my headache went away.",
+        "Thanks to these pills, my headache has gone away.",
+        "Thanks to these pills, my headache is gone."
+      ]
+    },
+    {
+      "sentence": "I will have soup instead of rice.",
+      "sentenceUzbek": "Men guruch oʻrniga shoʻrva olaman.",
+      "acceptedSentences": [
+        "Instead of rice, I will have soup.",
+        "I will take soup instead of rice.",
+        "I will have the soup instead of the rice."
+      ]
+    }
+  ]
+}

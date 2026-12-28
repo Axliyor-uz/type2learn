@@ -1,0 +1,230 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "if-i-had-time",
+  "title": "If I had time",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "True, a dream, or too late?",
+    "picture": "ice-sea-exam",
+    "examples": [
+      {
+        "english": "**If** you **mix** blue and yellow, you **get** green.",
+        "uzbek": "Koʻk bilan sariqni aralashtirsangiz, yashil rang chiqadi."
+      },
+      {
+        "english": "**If I had** time now, I **would** help you.",
+        "uzbek": "Hozir vaqtim boʻlganida, sizga yordam berardim."
+      },
+      {
+        "english": "**If I had had** time yesterday, I **would have** helped you.",
+        "uzbek": "Kecha vaqtim boʻlganida, sizga yordam bergan boʻlardim."
+      },
+      {
+        "english": "You can go **as long as** you come back early.",
+        "uzbek": "Erta qaytsangiz boʻldi, borishingiz mumkin."
+      }
+    ],
+    "table": [
+      ["zero conditional: always true", "**if you heat** ice, it melts"],
+      ["second conditional: a dream", "**if I had** a car, I **would** go"],
+      ["second, with “be”", "**if I were** you"],
+      ["third conditional: too late", "**if I had studied**, I **would have** passed"],
+      ["maybe later", "take it **in case** it rains"],
+      ["only if", "**provided that** you pay"],
+      ["only if, all the time", "**as long as** you are quiet"]
+    ],
+    "choose": [
+      {
+        "sentence": "If I ___ rich, I would travel.",
+        "options": ["would be", "were"],
+        "right": "were"
+      },
+      {
+        "sentence": "If you ___ water, it gets hot.",
+        "options": ["heat", "will heat"],
+        "right": "heat"
+      },
+      {
+        "sentence": "If I ___ yesterday, I would have told you.",
+        "options": ["knew", "had known"],
+        "right": "had known"
+      },
+      {
+        "sentence": "If she had called, I would ___.",
+        "options": ["have come", "came"],
+        "right": "have come"
+      },
+      {
+        "sentence": "Take an umbrella ___ it rains.",
+        "options": ["in case of", "in case"],
+        "right": "in case"
+      },
+      {
+        "sentence": "You can use my car ___ you drive slowly.",
+        "options": ["as long as", "as long"],
+        "right": "as long as"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "if you heat",
+      "partOfSpeech": "zero conditional",
+      "ipa": "/ɪf ju ˈhiːt/",
+      "uzbek": "isitsangiz (har doim shunday)",
+      "sentence": "If you heat ice, it turns into water.",
+      "sentenceUzbek": "Muzni isitsangiz, u suvga aylanadi.",
+      "formInSentence": "if you heat",
+      "note": "This is always true, so both verbs are in the present: if you heat, it turns.",
+      "acceptedSentences": [
+        "Ice turns into water if you heat it.",
+        "If you heat ice, it becomes water.",
+        "If you heat ice, it turns to water.",
+        "If you heat ice, it will turn into water."
+      ]
+    },
+    {
+      "word": "if I had",
+      "partOfSpeech": "second conditional",
+      "ipa": "/ɪf aɪ ˈhæd/",
+      "uzbek": "hozir menda … boʻlganida",
+      "sentence": "If I had a car now, I would take you home.",
+      "sentenceUzbek": "Hozir mashinam boʻlganida, sizni uyingizga olib borib qoʻyardim.",
+      "formInSentence": "if I had",
+      "note": "It is a dream about now, but the verb is in the past: if I had. There is no “would” after “if”.",
+      "acceptedSentences": [
+        "I would take you home if I had a car now.",
+        "If I had a car now, I would drive you home.",
+        "I would drive you home if I had a car now."
+      ]
+    },
+    {
+      "word": "if I were",
+      "partOfSpeech": "second conditional with “be”",
+      "ipa": "/ɪf aɪ ˈwɜː/",
+      "uzbek": "men … boʻlganimda",
+      "sentence": "If I were you, I would say sorry.",
+      "sentenceUzbek": "Oʻrningizda boʻlganimda, kechirim soʻrardim.",
+      "formInSentence": "if I were",
+      "note": "“Oʻrningizda boʻlganimda” is “if I were you”. Here it is “were” with “I” too.",
+      "acceptedSentences": [
+        "I would say sorry if I were you.",
+        "If I were you, I would apologise.",
+        "I would apologise if I were you.",
+        "If I were you, I would apologize.",
+        "If I were in your place, I would say sorry."
+      ]
+    },
+    {
+      "word": "if I had studied",
+      "partOfSpeech": "third conditional",
+      "ipa": "/ɪf aɪ həd ˈstʌdid/",
+      "uzbek": "(oʻshanda) oʻqiganimda",
+      "sentence": "If I had studied more, I would have passed the exam.",
+      "sentenceUzbek": "Koʻproq oʻqiganimda, imtihondan oʻtgan boʻlardim.",
+      "formInSentence": "if I had studied",
+      "note": "The exam is over, so it is too late: “had studied” after “if”, and “would have” in the other part.",
+      "acceptedSentences": [
+        "I would have passed the exam if I had studied more.",
+        "If I had studied harder, I would have passed the exam.",
+        "I would have passed the exam if I had studied harder.",
+        "If I had studied more, I would have passed the test."
+      ]
+    },
+    {
+      "word": "would have",
+      "partOfSpeech": "third conditional, result",
+      "ipa": "/ˈwʊd həv/",
+      "uzbek": "…gan boʻlardim",
+      "sentence": "I would have called, but I lost my phone.",
+      "sentenceUzbek": "Qoʻngʻiroq qilgan boʻlardim, lekin telefonimni yoʻqotib qoʻydim.",
+      "formInSentence": "would have",
+      "note": "“Qilardim” is “would do”, and “qilgan boʻlardim” is “would have done”. It did not happen.",
+      "acceptedSentences": [
+        "I would have called you, but I lost my phone.",
+        "I would have phoned, but I lost my phone.",
+        "I would have called, but I had lost my phone.",
+        "I would have rung, but I lost my phone."
+      ]
+    },
+    {
+      "word": "in case",
+      "partOfSpeech": "conjunction",
+      "ipa": "/ɪn ˈkeɪs/",
+      "uzbek": "har ehtimolga qarshi, … mumkin",
+      "sentence": "Take a coat in case it gets cold.",
+      "sentenceUzbek": "Har ehtimolga qarshi palto olib oling, sovuq boʻlib qolishi mumkin.",
+      "formInSentence": "in case",
+      "note": "You take it now, because it can get cold later. After “in case” there is no “will”.",
+      "acceptedSentences": [
+        "Take a coat with you in case it gets cold.",
+        "Take your coat in case it gets cold.",
+        "Bring a coat in case it gets cold.",
+        "Take a coat in case it becomes cold."
+      ]
+    },
+    {
+      "word": "provided that",
+      "partOfSpeech": "conjunction, formal",
+      "ipa": "/prəˈvaɪdɪd ðət/",
+      "uzbek": "… sharti bilan",
+      "sentence": "You can go out provided that you finish your homework.",
+      "sentenceUzbek": "Uy vazifangizni tugatish sharti bilan koʻchaga chiqishingiz mumkin.",
+      "formInSentence": "provided that",
+      "note": "It is a strong and formal “if”. There is no “will” after it: provided that you finish.",
+      "acceptedSentences": [
+        "Provided that you finish your homework, you can go out.",
+        "You may go out provided that you finish your homework.",
+        "You can go outside provided that you finish your homework.",
+        "You can go out as long as you finish your homework."
+      ]
+    },
+    {
+      "word": "as long as",
+      "partOfSpeech": "conjunction",
+      "ipa": "/əz ˈlɒŋ əz/",
+      "uzbek": "…ar ekan, …sa boʻldi",
+      "sentence": "You can stay here as long as you are quiet.",
+      "sentenceUzbek": "Jim oʻtirsangiz boʻldi, shu yerda qolishingiz mumkin.",
+      "formInSentence": "as long as",
+      "note": "It is not about long things here. It is “if”, and it must be true all the time.",
+      "acceptedSentences": [
+        "As long as you are quiet, you can stay here.",
+        "You may stay here as long as you are quiet.",
+        "You can stay here as long as you sit quietly.",
+        "You can stay here provided that you are quiet."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "If I were you, I would apply for this job.",
+      "sentenceUzbek": "Oʻrningizda boʻlganimda, shu ishga ariza berardim.",
+      "acceptedSentences": [
+        "I would apply for this job if I were you.",
+        "If I were you, I would apply for that job.",
+        "If I were in your place, I would apply for this job."
+      ]
+    },
+    {
+      "sentence": "Take some cash in case you need it.",
+      "sentenceUzbek": "Har ehtimolga qarshi naqd pul olib oling, kerak boʻlib qolishi mumkin.",
+      "acceptedSentences": [
+        "Take cash in case you need it.",
+        "Take some cash with you in case you need it.",
+        "Bring some cash in case you need it."
+      ]
+    },
+    {
+      "sentence": "Without your help we would have missed the deadline.",
+      "sentenceUzbek": "Yordamingizsiz topshirish muddatini oʻtkazib yuborgan boʻlardik.",
+      "acceptedSentences": [
+        "We would have missed the deadline without your help.",
+        "If you had not helped us, we would have missed the deadline.",
+        "We would have missed the deadline if you had not helped us."
+      ]
+    }
+  ]
+}

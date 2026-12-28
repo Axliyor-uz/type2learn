@@ -1,0 +1,235 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "too-hot-old-enough",
+  "title": "too hot, old enough",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Too much, or just enough?",
+    "picture": "ball-and-box",
+    "examples": [
+      {
+        "english": "This bag is **too heavy**. I cannot carry it.",
+        "uzbek": "Bu sumka haddan tashqari ogʻir. Uni koʻtara olmayman."
+      },
+      {
+        "english": "He is **tall enough** for basketball.",
+        "uzbek": "Uning boʻyi basketbol uchun yetarli."
+      },
+      {
+        "english": "Khiva is **not as big as** Bukhara.",
+        "uzbek": "Xiva Buxorodek katta emas."
+      },
+      {
+        "english": "She has **less** money and **fewer** problems.",
+        "uzbek": "Uning puli ham, muammolari ham kamroq."
+      }
+    ],
+    "table": [
+      ["a problem", "**too** hot"],
+      ["it is fine", "old **enough**"],
+      ["strong", "**very** old"],
+      ["not so strong", "**quite** old"],
+      ["not equal", "**not as** easy **as**"],
+      ["adjective order", "**beautiful old Uzbek**"],
+      ["no number", "**less** time"],
+      ["you count them", "**fewer** cars"]
+    ],
+    "choose": [
+      {
+        "sentence": "My brother is not ___ to drive.",
+        "options": ["enough old", "old enough"],
+        "right": "old enough"
+      },
+      {
+        "sentence": "This coffee is ___ hot to drink.",
+        "options": ["too", "very"],
+        "right": "too"
+      },
+      {
+        "sentence": "We need ___ sugar.",
+        "options": ["fewer", "less"],
+        "right": "less"
+      },
+      {
+        "sentence": "I have ___ books than you.",
+        "options": ["fewer", "less"],
+        "right": "fewer"
+      },
+      {
+        "sentence": "She bought a ___ bag.",
+        "options": ["nice small Italian", "Italian small nice"],
+        "right": "nice small Italian"
+      },
+      {
+        "sentence": "These shoes are not ___ for me.",
+        "options": ["enough big", "big enough"],
+        "right": "big enough"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "too hot",
+      "partOfSpeech": "too + adjective",
+      "ipa": "/tuː ˈhɒt/",
+      "uzbek": "haddan tashqari issiq",
+      "sentence": "This tea is too hot to drink.",
+      "sentenceUzbek": "Bu choy ichib boʻlmaydigan darajada issiq.",
+      "formInSentence": "too",
+      "note": "“Juda issiq” is “very hot”. “Too hot” means that there is a problem: you cannot drink it.",
+      "acceptedSentences": [
+        "The tea is too hot to drink.",
+        "This tea is too hot for drinking.",
+        "This tea is too hot for me to drink."
+      ]
+    },
+    {
+      "word": "old enough",
+      "partOfSpeech": "adjective + enough",
+      "ipa": "/ˌəʊld ɪˈnʌf/",
+      "uzbek": "yoshi yetadigan",
+      "sentence": "My son is old enough to go to school.",
+      "sentenceUzbek": "Oʻgʻlimning maktabga borishga yoshi yetadi.",
+      "formInSentence": "enough",
+      "note": "“Enough” comes after the adjective: old enough, not “enough old”. But it is “enough money”.",
+      "acceptedSentences": [
+        "My son is old enough for school.",
+        "My son is old enough to start school.",
+        "My son is old enough to attend school."
+      ]
+    },
+    {
+      "word": "very",
+      "partOfSpeech": "adverb",
+      "ipa": "/ˈveri/",
+      "uzbek": "juda",
+      "sentence": "The film was very long, but quite interesting.",
+      "sentenceUzbek": "Film juda uzun, lekin ancha qiziq edi.",
+      "formInSentence": "very",
+      "note": "“Juda” is “very”, and there is no problem. If there is a problem, say “too”: it is too long for me.",
+      "acceptedSentences": [
+        "The movie was very long, but quite interesting.",
+        "The film was very long, but it was quite interesting.",
+        "The film was really long, but quite interesting.",
+        "The film was very long, but pretty interesting."
+      ]
+    },
+    {
+      "word": "quite",
+      "partOfSpeech": "adverb",
+      "ipa": "/kwaɪt/",
+      "uzbek": "ancha, anchagina",
+      "sentence": "The exam was quite difficult.",
+      "sentenceUzbek": "Imtihon ancha qiyin edi.",
+      "formInSentence": "quite",
+      "note": "“Quite” is less than “very”. Do not mix it with “quiet”: that word is “tinch”.",
+      "acceptedSentences": [
+        "The exam was quite hard.",
+        "The test was quite difficult.",
+        "The test was quite hard.",
+        "It was quite a difficult exam."
+      ]
+    },
+    {
+      "word": "not as easy as",
+      "partOfSpeech": "not as + adjective + as",
+      "ipa": "/nɒt əz ˈiːzi əz/",
+      "uzbek": "…dek oson emas",
+      "sentence": "This exercise is not as easy as the first one.",
+      "sentenceUzbek": "Bu mashq birinchisidek oson emas.",
+      "formInSentence": "not as easy as",
+      "note": "“…dek” is two words in English, one on each side: as easy as. Not “not easy as the first one”.",
+      "acceptedSentences": [
+        "This exercise is not as easy as the first.",
+        "This task is not as easy as the first one.",
+        "This exercise is not as easy as the first exercise."
+      ]
+    },
+    {
+      "word": "beautiful old Uzbek",
+      "partOfSpeech": "adjective order",
+      "ipa": "/ˌbjuːtɪfl əʊld ˈʊzbek/",
+      "uzbek": "chiroyli, eski, oʻzbek(cha)",
+      "sentence": "They live in a beautiful old Uzbek house.",
+      "sentenceUzbek": "Ular chiroyli, eski oʻzbek uyida yashaydi.",
+      "formInSentence": "beautiful old Uzbek",
+      "note": "The order is: what you think, the age, the country. Not “an Uzbek old beautiful house”.",
+      "acceptedSentences": [
+        "They live in a beautiful old Uzbek home.",
+        "They are living in a beautiful old Uzbek house.",
+        "Their home is a beautiful old Uzbek house."
+      ]
+    },
+    {
+      "word": "less time",
+      "partOfSpeech": "less + uncountable noun",
+      "ipa": "/les ˈtaɪm/",
+      "uzbek": "kamroq vaqt",
+      "sentence": "I have less time than you.",
+      "sentenceUzbek": "Mening vaqtim siznikidan kamroq.",
+      "formInSentence": "less",
+      "note": "“Kamroq” is “less” with time, money and water, but “fewer” with cars, books and people.",
+      "acceptedSentences": [
+        "I have less time than you do.",
+        "I have less time than you have.",
+        "I have got less time than you."
+      ]
+    },
+    {
+      "word": "fewer cars",
+      "partOfSpeech": "fewer + plural noun",
+      "ipa": "/ˌfjuːə ˈkɑːz/",
+      "uzbek": "kamroq mashina",
+      "sentence": "There are fewer cars on Sunday.",
+      "sentenceUzbek": "Yakshanba kuni mashinalar kamroq boʻladi.",
+      "formInSentence": "fewer",
+      "note": "“Fewer” needs a plural: fewer cars, not “fewer car”. And “less cars” is a mistake in an exam.",
+      "acceptedSentences": [
+        "There are fewer cars on Sundays.",
+        "On Sunday there are fewer cars.",
+        "On Sundays there are fewer cars."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "This coat is too expensive for me.",
+      "sentenceUzbek": "Bu palto men uchun haddan tashqari qimmat.",
+      "acceptedSentences": [
+        "The coat is too expensive for me.",
+        "This coat costs too much for me.",
+        "For me this coat is too expensive."
+      ]
+    },
+    {
+      "sentence": "The soup is not hot enough.",
+      "sentenceUzbek": "Shoʻrva yetarlicha issiq emas.",
+      "acceptedSentences": [
+        "This soup is not hot enough.",
+        "The soup is not warm enough."
+      ]
+    },
+    {
+      "sentence": "We had fewer lectures this week.",
+      "sentenceUzbek": "Bu hafta maʼruzalarimiz kamroq boʻldi.",
+      "acceptedSentences": [
+        "This week we had fewer lectures.",
+        "There were fewer lectures this week.",
+        "We have had fewer lectures this week.",
+        "This week there were fewer lectures."
+      ]
+    },
+    {
+      "sentence": "It takes less time to pay in cash.",
+      "sentenceUzbek": "Naqd pul bilan toʻlash kamroq vaqt oladi.",
+      "acceptedSentences": [
+        "Paying in cash takes less time.",
+        "It takes less time to pay with cash.",
+        "Paying with cash takes less time.",
+        "It takes less time to pay cash."
+      ]
+    }
+  ]
+}

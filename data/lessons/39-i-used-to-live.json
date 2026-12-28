@@ -1,0 +1,225 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-used-to-live",
+  "title": "I used to live in a village",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Only in the past, or normal now?",
+    "picture": "village-and-snow",
+    "examples": [
+      {
+        "english": "We **used to have** a cow.",
+        "uzbek": "Ilgari sigirimiz bor edi."
+      },
+      {
+        "english": "I **am used to** the noise.",
+        "uzbek": "Men shovqinga oʻrganib qolganman."
+      },
+      {
+        "english": "It is hard to **get used to** a new city.",
+        "uzbek": "Yangi shaharga oʻrganish qiyin."
+      },
+      {
+        "english": "She is **no longer** a child.",
+        "uzbek": "U endi bola emas."
+      }
+    ],
+    "table": [
+      ["true only in the past", "I **used to live** there"],
+      ["a habit in the past", "we **would** play there"],
+      ["be: it is normal", "I **am used to** snow"],
+      ["get: it becomes normal", "I **get used to** snow"],
+      ["not now", "he **no longer** drives"],
+      ["not now, at the end", "he does **not** drive **anymore**"]
+    ],
+    "choose": [
+      {
+        "sentence": "I ___ have long hair.",
+        "options": ["am used to", "used to"],
+        "right": "used to"
+      },
+      {
+        "sentence": "Did you ___ work in a bank?",
+        "options": ["used to", "use to"],
+        "right": "use to"
+      },
+      {
+        "sentence": "My father is used to ___ up early.",
+        "options": ["get", "getting"],
+        "right": "getting"
+      },
+      {
+        "sentence": "He ___ lives in our street.",
+        "options": ["no longer", "not longer"],
+        "right": "no longer"
+      },
+      {
+        "sentence": "They are not at school ___.",
+        "options": ["no longer", "anymore"],
+        "right": "anymore"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "used to live",
+      "partOfSpeech": "used to + verb",
+      "ipa": "/ˌjuːst tə ˈlɪv/",
+      "uzbek": "ilgari yashardim",
+      "sentence": "I used to live in a small village.",
+      "sentenceUzbek": "Ilgari kichik qishloqda yashardim.",
+      "formInSentence": "used to",
+      "note": "“Ilgari yashardim” is “I used to live”. It means that you do not live there now.",
+      "acceptedSentences": [
+        "I used to live in a little village.",
+        "In the past I used to live in a small village.",
+        "Before, I used to live in a small village."
+      ]
+    },
+    {
+      "word": "did not use to",
+      "partOfSpeech": "used to, negative",
+      "ipa": "/dɪd nɒt ˈjuːs tə/",
+      "uzbek": "ilgari …mas edi",
+      "sentence": "She did not use to like fish.",
+      "sentenceUzbek": "Ilgari u baliqni yoqtirmas edi.",
+      "formInSentence": "did not use to",
+      "note": "The past is in “did”, so “use” has no “-d”: she did not use to like it.",
+      "acceptedSentences": [
+        "He did not use to like fish.",
+        "She never used to like fish.",
+        "He never used to like fish."
+      ]
+    },
+    {
+      "word": "did you use to",
+      "partOfSpeech": "used to, question",
+      "ipa": "/dɪd ju ˈjuːs tə/",
+      "uzbek": "ilgari …rmidingiz?",
+      "sentence": "Did you use to play chess?",
+      "sentenceUzbek": "Ilgari shaxmat oʻynarmidingiz?",
+      "formInSentence": "did you use to",
+      "note": "After “did” it is “use to”, without “-d”: Did you use to play? Not “Did you used to play?”",
+      "acceptedSentences": [
+        "Did you use to play chess before?",
+        "Did you use to play chess in the past?"
+      ]
+    },
+    {
+      "word": "would",
+      "partOfSpeech": "modal verb, past habit",
+      "ipa": "/wʊd/",
+      "uzbek": "…ardik, …ardi (har safar)",
+      "sentence": "Every summer we would swim in the river.",
+      "sentenceUzbek": "Har yozda daryoda choʻmilardik.",
+      "formInSentence": "would",
+      "note": "“Would” is for something that you did again and again. With “live” or “have” say “used to”.",
+      "acceptedSentences": [
+        "We would swim in the river every summer.",
+        "Each summer we would swim in the river.",
+        "Every summer we would go swimming in the river.",
+        "Every summer we used to swim in the river.",
+        "We used to swim in the river every summer."
+      ]
+    },
+    {
+      "word": "am used to",
+      "partOfSpeech": "be used to + noun",
+      "ipa": "/əm ˈjuːst tə/",
+      "uzbek": "…ga oʻrganib qolganman",
+      "sentence": "I am used to cold weather.",
+      "sentenceUzbek": "Men sovuq havoga oʻrganib qolganman.",
+      "formInSentence": "am used to",
+      "note": "After “am used to” comes a noun or “-ing”: I am used to getting up early, not “to get up”.",
+      "acceptedSentences": [
+        "I am used to the cold weather.",
+        "I am used to the cold.",
+        "I have got used to cold weather.",
+        "I have got used to the cold weather."
+      ]
+    },
+    {
+      "word": "get used to",
+      "partOfSpeech": "get used to + noun",
+      "ipa": "/ɡet ˈjuːst tə/",
+      "uzbek": "…ga oʻrganib qolmoq",
+      "sentence": "You will soon get used to your new school.",
+      "sentenceUzbek": "Yangi maktabingizga tez orada oʻrganib qolasiz.",
+      "formInSentence": "get used to",
+      "note": "“Get used to” is the way: it is new now. “Be used to” is the end of the way: it is normal.",
+      "acceptedSentences": [
+        "You will get used to your new school soon.",
+        "Soon you will get used to your new school.",
+        "You will soon get used to the new school.",
+        "You will get used to the new school soon."
+      ]
+    },
+    {
+      "word": "no longer",
+      "partOfSpeech": "adverb",
+      "ipa": "/nəʊ ˈlɒŋɡə/",
+      "uzbek": "endi …maydi (feʼldan oldin)",
+      "sentence": "My uncle used to teach, but he no longer works.",
+      "sentenceUzbek": "Amakim ilgari dars berardi, lekin endi ishlamaydi.",
+      "formInSentence": "no longer",
+      "note": "The “not” is in “no longer” already: he no longer works, not “he does not no longer work”.",
+      "acceptedSentences": [
+        "My uncle used to teach, but he does not work anymore.",
+        "My uncle used to teach, but he does not work any more.",
+        "My uncle used to teach, but now he does not work.",
+        "My uncle used to teach, but he does not work now.",
+        "My uncle used to teach, but he no longer has a job."
+      ]
+    },
+    {
+      "word": "not … anymore",
+      "partOfSpeech": "negative + adverb",
+      "ipa": "/nɒt ˌeniˈmɔː/",
+      "uzbek": "endi …maydi (gap oxirida)",
+      "sentence": "I used to smoke, but I do not smoke anymore.",
+      "sentenceUzbek": "Ilgari chekardim, lekin endi chekmayman.",
+      "formInSentence": "not smoke anymore",
+      "note": "“Endi” is before the verb, but “anymore” is at the end, and the verb has “not”: I do not smoke anymore.",
+      "acceptedSentences": [
+        "I used to smoke, but I do not smoke any more.",
+        "I used to smoke, but I do not smoke now.",
+        "I used to smoke, but I no longer smoke.",
+        "I used to smoke, but I do not anymore.",
+        "I used to smoke, but I do not any more.",
+        "I used to smoke, but now I do not.",
+        "I used to smoke, but now I do not smoke."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I used to be afraid of dogs.",
+      "sentenceUzbek": "Ilgari itlardan qoʻrqardim.",
+      "acceptedSentences": [
+        "I used to be scared of dogs.",
+        "In the past I used to be afraid of dogs.",
+        "I used to fear dogs."
+      ]
+    },
+    {
+      "sentence": "I am used to part-time work.",
+      "sentenceUzbek": "Men yarim kunlik ishga oʻrganib qolganman.",
+      "acceptedSentences": [
+        "I am used to working part-time.",
+        "I am used to a part-time job.",
+        "I am used to doing part-time work."
+      ]
+    },
+    {
+      "sentence": "My grandmother used to wake up early.",
+      "sentenceUzbek": "Buvim ilgari erta uygʻonardi.",
+      "acceptedSentences": [
+        "My grandmother used to get up early.",
+        "In the past my grandmother used to wake up early.",
+        "My grandma used to wake up early."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "by-until-between",
+  "title": "by, until, between",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Before this day, or all the time until this day?",
+    "picture": "days-line",
+    "examples": [
+      {
+        "english": "The shop is open **until** nine.",
+        "uzbek": "Doʻkon toʻqqizgacha ochiq."
+      },
+      {
+        "english": "Please come home **by** nine.",
+        "uzbek": "Iltimos, uyga kechi bilan soat toʻqqizda keling."
+      },
+      {
+        "english": "I lived in Khiva ten years **ago**.",
+        "uzbek": "Men oʻn yil oldin Xivada yashaganman."
+      },
+      {
+        "english": "**Besides** tea, we have coffee.",
+        "uzbek": "Choydan tashqari, kofemiz ham bor."
+      }
+    ],
+    "table": [
+      ["not later", "**by** Monday"],
+      ["how you go", "**by** bus"],
+      ["all the time", "**until** Monday, **till** Monday"],
+      ["past simple", "**yesterday**, **last** week, a year **ago**"],
+      ["two sides", "**between** two trees"],
+      ["in a group", "**among** my friends"],
+      ["next to", "**beside** me"],
+      ["and also", "**besides** English"]
+    ],
+    "choose": [
+      {
+        "sentence": "The library is open ___ eight o’clock.",
+        "options": ["by", "until"],
+        "right": "until"
+      },
+      {
+        "sentence": "I came here two years ___.",
+        "options": ["ago", "before"],
+        "right": "ago"
+      },
+      {
+        "sentence": "I ___ this phone a week ago.",
+        "options": ["have bought", "bought"],
+        "right": "bought"
+      },
+      {
+        "sentence": "Ali sits ___ Lola and Sardor.",
+        "options": ["between", "among"],
+        "right": "between"
+      },
+      {
+        "sentence": "Read this book ___ Friday. We will talk about it then.",
+        "options": ["until", "by"],
+        "right": "by"
+      },
+      {
+        "sentence": "___ Uzbek, he speaks Russian.",
+        "options": ["Beside", "Besides"],
+        "right": "Besides"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "by Monday",
+      "partOfSpeech": "by + time",
+      "ipa": "/baɪ ˈmʌndeɪ/",
+      "uzbek": "kechi bilan dushanbagacha",
+      "sentence": "Please send me the letter by Monday.",
+      "sentenceUzbek": "Iltimos, xatni menga kechi bilan dushanbagacha yuboring.",
+      "formInSentence": "by Monday",
+      "note": "“Dushanbagacha” has two meanings. By Monday: one time, not later. Until Monday: every day before it.",
+      "acceptedSentences": [
+        "Please send the letter to me by Monday.",
+        "Send me the letter by Monday, please.",
+        "Send the letter to me by Monday, please."
+      ]
+    },
+    {
+      "word": "by bus",
+      "partOfSpeech": "by + transport",
+      "ipa": "/baɪ ˈbʌs/",
+      "uzbek": "avtobusda (nima bilan?)",
+      "sentence": "We went to Samarkand by bus.",
+      "sentenceUzbek": "Biz Samarqandga avtobusda bordik.",
+      "formInSentence": "by bus",
+      "note": "There is no “the” here: by bus, by train, by car. But “piyoda” is “on foot”.",
+      "acceptedSentences": [
+        "We travelled to Samarkand by bus.",
+        "We went by bus to Samarkand.",
+        "We got to Samarkand by bus."
+      ]
+    },
+    {
+      "word": "until",
+      "partOfSpeech": "preposition of time",
+      "ipa": "/ənˈtɪl/",
+      "uzbek": "…gacha (butun vaqt)",
+      "sentence": "Two days ago I worked until midnight.",
+      "sentenceUzbek": "Ikki kun oldin yarim tungacha ishladim.",
+      "formInSentence": "until",
+      "note": "The work goes on all the time up to midnight, so it is “until”. “Till” is the same word, but shorter.",
+      "acceptedSentences": [
+        "I worked until midnight two days ago.",
+        "Two days ago I worked till midnight.",
+        "I worked till midnight two days ago.",
+        "Two days ago I was working until midnight."
+      ]
+    },
+    {
+      "word": "ago",
+      "partOfSpeech": "adverb of time",
+      "ipa": "/əˈɡəʊ/",
+      "uzbek": "oldin, avval",
+      "sentence": "My brother got married a year ago.",
+      "sentenceUzbek": "Akam bir yil oldin uylandi.",
+      "formInSentence": "ago",
+      "note": "“Ago” needs the past simple: he got married a year ago, not “he has got married a year ago”.",
+      "acceptedSentences": [
+        "My brother got married one year ago.",
+        "A year ago my brother got married.",
+        "My older brother got married a year ago.",
+        "My brother married a year ago."
+      ]
+    },
+    {
+      "word": "between",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/bɪˈtwiːn/",
+      "uzbek": "oʻrtasida, orasida (ikkita)",
+      "sentence": "The bank is between the school and the park.",
+      "sentenceUzbek": "Bank maktab bilan park oʻrtasida.",
+      "formInSentence": "between",
+      "note": "“Orasida” is “between” for two things, and “among” for a group.",
+      "acceptedSentences": [
+        "The bank is between the park and the school.",
+        "The bank stands between the school and the park.",
+        "The bank is located between the school and the park."
+      ]
+    },
+    {
+      "word": "among",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/əˈmʌŋ/",
+      "uzbek": "orasida (koʻpchilik)",
+      "sentence": "There was a doctor among the passengers.",
+      "sentenceUzbek": "Yoʻlovchilar orasida bitta shifokor bor edi.",
+      "formInSentence": "among",
+      "note": "“Yoʻlovchilar orasida” has the small word at the end. English has it first: among the passengers.",
+      "acceptedSentences": [
+        "Among the passengers there was a doctor.",
+        "There was one doctor among the passengers.",
+        "A doctor was among the passengers."
+      ]
+    },
+    {
+      "word": "beside",
+      "partOfSpeech": "preposition of place",
+      "ipa": "/bɪˈsaɪd/",
+      "uzbek": "yonida",
+      "sentence": "The dog sat beside me until evening.",
+      "sentenceUzbek": "It kechgacha yonimda oʻtirdi.",
+      "formInSentence": "beside",
+      "note": "“Beside” is “next to”. With “-s” it is another word: “besides” is “…dan tashqari”.",
+      "acceptedSentences": [
+        "The dog sat next to me until evening.",
+        "The dog sat beside me until the evening.",
+        "The dog sat next to me until the evening.",
+        "The dog was sitting beside me until evening.",
+        "The dog sat beside me till evening.",
+        "Until evening the dog sat beside me."
+      ]
+    },
+    {
+      "word": "besides",
+      "partOfSpeech": "preposition",
+      "ipa": "/bɪˈsaɪdz/",
+      "uzbek": "…dan tashqari (bu ham bor)",
+      "sentence": "Besides English, I speak Russian.",
+      "sentenceUzbek": "Ingliz tilidan tashqari, rus tilida ham gapiraman.",
+      "formInSentence": "besides",
+      "note": "“Besides English” means English and Russian. “Except English” is also “…dan tashqari”, but it means not English.",
+      "acceptedSentences": [
+        "Besides English, I also speak Russian.",
+        "I speak Russian besides English.",
+        "I also speak Russian besides English.",
+        "Besides English, I can speak Russian."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Please hand in your essay by Monday.",
+      "sentenceUzbek": "Iltimos, essengizni kechi bilan dushanbagacha topshiring.",
+      "acceptedSentences": [
+        "Hand in your essay by Monday, please.",
+        "Please hand in the essay by Monday.",
+        "Please submit your essay by Monday.",
+        "Please hand your essay in by Monday."
+      ]
+    },
+    {
+      "sentence": "The bus stop is between the hospital and the park.",
+      "sentenceUzbek": "Avtobus bekati shifoxona bilan park oʻrtasida.",
+      "acceptedSentences": [
+        "The bus stop is between the park and the hospital.",
+        "The bus stop is located between the hospital and the park."
+      ]
+    },
+    {
+      "sentence": "I took this pill an hour ago.",
+      "sentenceUzbek": "Men bu tabletkani bir soat oldin ichdim.",
+      "acceptedSentences": [
+        "An hour ago I took this pill.",
+        "I took this pill one hour ago.",
+        "I took this tablet an hour ago."
+      ]
+    },
+    {
+      "sentence": "Our guests went to the airport by bus.",
+      "sentenceUzbek": "Mehmonlarimiz aeroportga avtobusda ketishdi.",
+      "acceptedSentences": [
+        "Our guests left for the airport by bus.",
+        "Our guests travelled to the airport by bus.",
+        "The guests went to the airport by bus."
+      ]
+    }
+  ]
+}

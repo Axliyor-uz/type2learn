@@ -3,8 +3,11 @@
 Learn English by typing and writing: **listen, type, recall, write**. The app is made for Uzbek speakers at
 about B1 level. It works on a computer with a keyboard, and [on a phone](#on-a-phone) with one hand.
 
-- 6 lessons with 6 items each. Every item is one word and one sentence with this word
+- 52 lessons, from A2 to B2: 13 with words and 39 with grammar. Every item is one word or form, and one sentence
+  with it
+- [Learn](#learn): the first page of a lesson, with pictures and a few questions
 - 5 modes: Level 1, Level 2, Level 3, Translate and Write
+- [Grammar rules](#grammar-rules): find one of 200 rules, and open the lesson that teaches it
 - Every word and sentence is read 3 times
 - [Practise your own new words](#import-an-exercise): an AI makes an exercise from 40 or 100 words, and you
   import it
@@ -47,6 +50,29 @@ can still play. Level 3 then shows the Uzbek text, because there is nothing to h
 On Windows and Mac, add an English voice in the speech settings of the computer. On an Android phone, search for
 “text to speech” in the Settings and add English. On an iPhone, search for “Voices” there.
 
+## Lessons
+
+The lessons get harder, and their numbers show the order. At the top of the **Lessons** page you choose **All**,
+**Words** or **Grammar**.
+
+### Learn
+
+Learn is the first page of every lesson. It has no points, and you can open it again at any time.
+
+- **A lesson with words** shows every word with its picture, its pronunciation and the Uzbek word. Click a card, or
+  press its number, to hear the word.
+- **A lesson with grammar** shows the rule: a drawing, examples and a small table. Then come 4 to 6 questions. After an
+  answer, the drawing shows the part that explains it.
+
+### Grammar rules
+
+Open **Grammar rules** in the menu, or press 9. The 200 rules are in 10 groups of 20. A rule shows its number, its name,
+a short explanation and one sentence with the Uzbek text. Click it to open Learn of its lesson. When you finished this
+Learn, the rule has a tick.
+
+The search finds a number, a name, a form or words from the sentence, for example `57`, `passive` or `used to`. On a
+phone the groups are closed at first. Tap a group to open it.
+
 ## Practise
 
 Every item gives two steps: first you type the word, then the sentence. An exercise can also have mixed
@@ -74,7 +100,7 @@ In **Settings** you choose the voice, the speed (0.6x to 1.2x) and how many time
 | S                | Save the word, when the card with the answer is open                |
 | Esc              | Pause. Press it again to go on                                      |
 | 1, 2, 3          | In Write: rate your sentence                                        |
-| 1 to 8           | Open a page from the menu                                           |
+| 1 to 9           | Open a page from the menu                                           |
 
 ### Points
 
@@ -220,8 +246,8 @@ this address in Firebase, in **Authentication, Settings, Authorized domains**. W
 A bar at the bottom has **Home**, **Lessons**, **Movies**, **Review** and **More**. The number at Review says how many
 words and sentences wait today. **More** opens the other pages. The bar goes away while you write in a text field.
 
-Every lesson is one short card with a button for the next step, for example **Go on: Level 2**. Tap the card to see all
-five modes.
+Every lesson is one short card with a button for the next step, for example **Go on: Level 2**. Tap the card to see
+Learn and all five modes.
 
 ### Practise with your thumb
 
@@ -323,6 +349,8 @@ This is a complete exercise. You can copy it and import it:
 | `level`          | The English level: `A2`, `B1` or `B2`                              |
 | `items`          | A list of 1 to 100 items                                           |
 | `mixedSentences` | **Not required.** A list of sentences that mix the words           |
+| `topic`          | **Not required.** `words` or `grammar`. Without it, it is `words`  |
+| `learn`          | **Not required.** The first page of a grammar lesson, see below    |
 
 Every item has these fields:
 
@@ -337,6 +365,7 @@ Every item has these fields:
 | `formInSentence`    | The word as it is in the sentence, for example `launched` for `launch`                        |
 | `note`              | One short tip                                                                                 |
 | `acceptedSentences` | **Not required.** Other right answers in Translate: `["First sentence.", "Second sentence."]` |
+| `picture`           | **Not required.** The name of a picture in `public/pictures`, for example `carrot`            |
 
 A mixed sentence has only `sentence`, `sentenceUzbek` and, if you want, `acceptedSentences`:
 
@@ -354,6 +383,37 @@ order of the file.
 
 In `acceptedSentences` you do not need other capital letters, punctuation or short forms (`I'm` = `I am`), because
 they are never a mistake.
+
+### A grammar lesson
+
+With `"topic": "grammar"`, every `word` is a form, for example `has lived`. In Write and in the colours of a sentence,
+only this exact form counts, and not `lives` or `lived`. The field `learn` is the first page of the lesson:
+
+```json
+"topic": "grammar",
+"learn": {
+  "question": "Finished, or still true?",
+  "picture": "have-lived",
+  "examples": [
+    { "english": "I **have lived** here since May.", "uzbek": "May oyidan beri shu yerda yashayman." }
+  ],
+  "table": [
+    ["I, you, we, they", "**have** lived"],
+    ["he, she, it", "**has** lived"]
+  ],
+  "choose": [
+    { "sentence": "She ___ here for ten years.", "options": ["lives", "has lived"], "right": "has lived" }
+  ]
+}
+```
+
+| Field of `learn` | What it is                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `question`       | The question that the grammar answers                                                        |
+| `picture`        | **Not required.** The name of a drawing in `components/pictures`                             |
+| `examples`       | Sentences with their Uzbek text. The words between `**` have a colour                        |
+| `table`          | **Not required.** The forms, row by row                                                      |
+| `choose`         | Questions with 2 to 4 answers. `___` is the place of the answer, and `right` is the right one |
 
 ### If something is wrong
 
@@ -385,10 +445,11 @@ you can send it to a friend or open it in another browser. After **Delete** you 
 An imported exercise is only in your browser. A lesson in `data/lessons` is there for everybody who opens the app.
 The format is the same.
 
-1. Put the `.json` file in `data/lessons`, for example `07-university-words.json`. The number is the place in the
+1. Put the `.json` file in `data/lessons`, for example `53-university-words.json`. The number is the place in the
    list. Every exercise needs its own file. A file from **Export** works as it is.
 2. The `id` is part of the address of the lesson, so use only a-z, 0-9 and `-`.
 3. Reload the page. If something is wrong in the file, the app shows the file name and a list of what to fix.
+4. Add the name of the file to the list in `tests/course.test.ts`, because the tests know every lesson.
 
 If you add `"$schema": "../lesson.schema.json",` after the first `{`, your code editor also shows mistakes while
 you type.
@@ -506,8 +567,8 @@ npm test        # only the tests
 | Folder         | What is inside                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------ |
 | `app/`         | The pages. `(main)` has the menu, `practice` is full screen, `api/mcp` is the MCP server         |
-| `components/`  | The screen parts. `practice/` is the game, `pages/` are the other pages                          |
-| `data/lessons` | The lessons of the app                                                                           |
+| `components/`  | The screen parts. `practice/` is the game, `learn/` is Learn, `pages/` are the other pages       |
+| `data/`        | The lessons of the app in `lessons/`, and the list of the 200 grammar rules                      |
 | `lib/`         | The rules: checking answers, points, review, lesson format, stats. Almost all are pure functions |
 | `store/`       | Saved progress, settings, exercises and movies (Zustand, localStorage), and who is signed in     |
 | `theme/`       | The colours and sizes for the Astryx components                                                  |
@@ -531,6 +592,12 @@ narrow screen, or a low one with touch, and `pointer-coarse:` means every touch 
 The lines of a movie use the same rules as a lesson. `lib/subtitles.ts` reads the subtitles. `lib/movies.ts` chooses
 the lines of a round, and says where the movie waits and what happens when you go to another time.
 `lib/movie-progress.ts` knows the finished lines, and `hooks/useMoviePlayer.ts` plays and stops the movie.
+
+The lessons are not inside the pages. Every page gets them from one address, `/lessons.json`, which `npm run build`
+makes from the files in `data/lessons` (`app/lessons.json/route.ts`). The browser loads them one time for each visit.
+`data/grammar-rules.json` has the number, the name and the unit of every rule. Only the page **Grammar rules** loads
+it. The drawings of the grammar lessons are in `components/pictures/`: each one is a file, and they use the same parts
+from `parts.tsx`.
 
 The lesson format is in `lib/lesson-file.ts`. The file `data/lesson.schema.json` is made from it, so do not edit
 it by hand. After a change of the format, run `npx vitest run -u` to make it again.

@@ -1,0 +1,226 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-agree",
+  "title": "I agree, the news is good",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Which word is too much?",
+    "picture": "wrong-words",
+    "examples": [
+      {
+        "english": "I **agree**. Your plan is good.",
+        "uzbek": "Roziman. Rejangiz yaxshi."
+      },
+      {
+        "english": "They **discussed** the price for an hour.",
+        "uzbek": "Ular narxni bir soat muhokama qilishdi."
+      },
+      {
+        "english": "The **information is** on the website.",
+        "uzbek": "Maʼlumotlar veb-saytda."
+      },
+      {
+        "english": "She **returned** at ten o’clock.",
+        "uzbek": "U soat oʻnda qaytib keldi."
+      }
+    ],
+    "table": [
+      ["no “am”", "I **agree**"],
+      ["no “about”", "**discuss** the plan"],
+      ["no “back”", "**return** the book"],
+      ["one, not many", "the **news is** good"],
+      ["no “an”, no “-s”", "**information**, some **advice**"],
+      ["no “a”, no “-s”", "a piece of **furniture**, **luggage**"],
+      ["no double superlative", "**the best**"]
+    ],
+    "choose": [
+      {
+        "sentence": "I ___ with my brother.",
+        "options": ["am agree", "agree"],
+        "right": "agree"
+      },
+      {
+        "sentence": "We need to ___ the problem.",
+        "options": ["discuss", "discuss about"],
+        "right": "discuss"
+      },
+      {
+        "sentence": "The news ___ very sad.",
+        "options": ["are", "is"],
+        "right": "is"
+      },
+      {
+        "sentence": "He gave me ___.",
+        "options": ["an advice", "some advice", "advices"],
+        "right": "some advice"
+      },
+      {
+        "sentence": "It was ___ day of my life.",
+        "options": ["the best", "the most best"],
+        "right": "the best"
+      },
+      {
+        "sentence": "I will ___ on Monday.",
+        "options": ["return back", "return"],
+        "right": "return"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "agree",
+      "partOfSpeech": "verb",
+      "ipa": "/əˈɡriː/",
+      "uzbek": "qoʻshilmoq, rozi boʻlmoq",
+      "sentence": "I agree with you.",
+      "sentenceUzbek": "Men sizning fikringizga qoʻshilaman.",
+      "formInSentence": "agree",
+      "note": "“Roziman” is “I agree”. “Agree” is a verb, so there is no “am” before it: not “I am agree”.",
+      "acceptedSentences": [
+        "I agree with your opinion.",
+        "I agree with your idea.",
+        "I agree with what you say."
+      ]
+    },
+    {
+      "word": "do not agree",
+      "partOfSpeech": "verb, negative",
+      "ipa": "/du nɒt əˈɡriː/",
+      "uzbek": "qoʻshilmaymiz, qoʻshilmaydi",
+      "sentence": "My parents do not agree with me.",
+      "sentenceUzbek": "Ota-onam mening fikrimga qoʻshilmaydi.",
+      "formInSentence": "do not agree",
+      "note": "“Rozi emas” has “emas”, but English has “do not”: they do not agree, not “they are not agree”.",
+      "acceptedSentences": [
+        "My parents do not agree with my opinion.",
+        "My mother and father do not agree with me.",
+        "My parents do not agree with my idea."
+      ]
+    },
+    {
+      "word": "discuss",
+      "partOfSpeech": "verb",
+      "ipa": "/dɪˈskʌs/",
+      "uzbek": "muhokama qilmoq",
+      "sentence": "Let’s discuss the plan tomorrow.",
+      "sentenceUzbek": "Keling, rejani ertaga muhokama qilamiz.",
+      "formInSentence": "discuss",
+      "note": "There is no “about” after “discuss”: discuss the plan. But “talk about the plan” is right.",
+      "acceptedSentences": [
+        "Let’s discuss our plan tomorrow.",
+        "Tomorrow let’s discuss the plan.",
+        "We can discuss the plan tomorrow."
+      ]
+    },
+    {
+      "word": "return",
+      "partOfSpeech": "verb",
+      "ipa": "/rɪˈtɜːn/",
+      "uzbek": "qaytmoq, qaytarmoq",
+      "sentence": "I have to return this book to the library.",
+      "sentenceUzbek": "Bu kitobni kutubxonaga qaytarishim kerak.",
+      "formInSentence": "return",
+      "note": "“Return” has “back” in it already, so “return back” is wrong. Say “return it”, or “give it back”.",
+      "acceptedSentences": [
+        "I need to return this book to the library.",
+        "I must return this book to the library.",
+        "I have to return this library book."
+      ]
+    },
+    {
+      "word": "the news is",
+      "partOfSpeech": "singular noun with “-s”",
+      "ipa": "/ðə ˈnjuːz ɪz/",
+      "uzbek": "xabarlar … (birlikda)",
+      "sentence": "The news is very good today.",
+      "sentenceUzbek": "Bugun xabarlar juda yaxshi.",
+      "formInSentence": "the news is",
+      "note": "“Xabarlar” is plural, but “news” is singular: the news is good, not “the news are good”.",
+      "acceptedSentences": [
+        "Today the news is very good.",
+        "The news is really good today.",
+        "The news today is very good.",
+        "The news is great today."
+      ]
+    },
+    {
+      "word": "some advice",
+      "partOfSpeech": "uncountable noun",
+      "ipa": "/səm ədˈvaɪs/",
+      "uzbek": "bir-ikkita maslahat",
+      "sentence": "Can you give me some advice?",
+      "sentenceUzbek": "Menga bir-ikkita maslahat bera olasizmi?",
+      "formInSentence": "some advice",
+      "note": "“Maslahatlar” is “advice”, without “-s”. You can also say “a piece of advice”, but not “an advice”.",
+      "acceptedSentences": [
+        "Could you give me some advice?",
+        "Can you give some advice to me?",
+        "Would you give me some advice?",
+        "Can you please give me some advice?"
+      ]
+    },
+    {
+      "word": "a piece of furniture",
+      "partOfSpeech": "uncountable noun",
+      "ipa": "/ə ˌpiːs əv ˈfɜːnɪtʃə/",
+      "uzbek": "bitta mebel",
+      "sentence": "This old table is a beautiful piece of furniture.",
+      "sentenceUzbek": "Bu eski stol chiroyli mebel.",
+      "formInSentence": "a beautiful piece of furniture",
+      "note": "“Furniture” and “luggage” have no “-s”: a piece of furniture, two pieces of luggage.",
+      "acceptedSentences": [
+        "This old table is a lovely piece of furniture.",
+        "This old table is a nice piece of furniture.",
+        "This old desk is a beautiful piece of furniture."
+      ]
+    },
+    {
+      "word": "the best",
+      "partOfSpeech": "superlative",
+      "ipa": "/ðə ˈbest/",
+      "uzbek": "eng yaxshi",
+      "sentence": "This is the best restaurant in the city.",
+      "sentenceUzbek": "Bu shahardagi eng yaxshi restoran.",
+      "formInSentence": "the best",
+      "note": "The “eng” is in “best” already, so there is no “most”: the best, not “the most best”.",
+      "acceptedSentences": [
+        "This is the best restaurant in town.",
+        "It is the best restaurant in the city.",
+        "This restaurant is the best in the city.",
+        "This is the best restaurant in the town."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "The news is bad, so I am worried.",
+      "sentenceUzbek": "Xabarlar yomon, shuning uchun xavotirdaman.",
+      "acceptedSentences": [
+        "I am worried because the news is bad.",
+        "The news is bad, and I am worried.",
+        "The news is not good, so I am worried.",
+        "Because the news is bad, I am worried."
+      ]
+    },
+    {
+      "sentence": "I need some advice about my essay.",
+      "sentenceUzbek": "Essem boʻyicha menga bir-ikkita maslahat kerak.",
+      "acceptedSentences": [
+        "I need some advice on my essay.",
+        "I need some advice for my essay.",
+        "I need some advice with my essay."
+      ]
+    },
+    {
+      "sentence": "Let’s discuss the price with the team.",
+      "sentenceUzbek": "Keling, narxni jamoa bilan muhokama qilaylik.",
+      "acceptedSentences": [
+        "Let’s discuss the price with our team.",
+        "We should discuss the price with the team.",
+        "We need to discuss the price with the team."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "it-has-been-raining",
+  "title": "It has been raining",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Until when does it go on?",
+    "picture": "three-time-lines",
+    "examples": [
+      {
+        "english": "The baby **has been sleeping** for two hours.",
+        "uzbek": "Chaqaloq ikki soatdan beri uxlayapti."
+      },
+      {
+        "english": "At nine tonight I **will be watching** the match.",
+        "uzbek": "Bugun kechqurun soat toʻqqizda oʻyinni tomosha qilayotgan boʻlaman."
+      },
+      {
+        "english": "By June they **will have built** the school.",
+        "uzbek": "Iyungacha ular maktabni qurib bitirgan boʻladi."
+      }
+    ],
+    "table": [
+      ["present perfect continuous: until now", "it **has been raining**"],
+      ["a question about it", "**have** you **been waiting**?"],
+      ["future continuous: at that moment", "I **will be flying**"],
+      ["future perfect: before that moment", "I **will have finished**"]
+    ],
+    "choose": [
+      {
+        "sentence": "It ___ since Monday.",
+        "options": ["is raining", "has been raining"],
+        "right": "has been raining"
+      },
+      {
+        "sentence": "How long ___ here?",
+        "options": ["have you been waiting", "are you waiting"],
+        "right": "have you been waiting"
+      },
+      {
+        "sentence": "This time tomorrow I ___ on the beach.",
+        "options": ["will be lie", "will be lying"],
+        "right": "will be lying"
+      },
+      {
+        "sentence": "She ___ the book by Friday.",
+        "options": ["will have finished", "will has finished"],
+        "right": "will have finished"
+      },
+      {
+        "sentence": "I ___ him for ten years.",
+        "options": ["have been knowing", "have known"],
+        "right": "have known"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "has been raining",
+      "partOfSpeech": "present perfect continuous",
+      "ipa": "/həz bɪn ˈreɪnɪŋ/",
+      "uzbek": "(… beri) yomgʻir yogʻyapti",
+      "sentence": "It has been raining since this morning.",
+      "sentenceUzbek": "Ertalabdan beri yomgʻir yogʻyapti.",
+      "formInSentence": "has been raining",
+      "note": "“Yogʻyapti” is “is raining”, but with “-dan beri” it is “has been raining”: not “it is raining since”.",
+      "acceptedSentences": [
+        "It has been raining since the morning.",
+        "It has been raining since morning.",
+        "Since this morning it has been raining."
+      ]
+    },
+    {
+      "word": "have been learning",
+      "partOfSpeech": "present perfect continuous",
+      "ipa": "/həv bɪn ˈlɜːnɪŋ/",
+      "uzbek": "(… beri) oʻrganyapman",
+      "sentence": "I have been learning English for three years.",
+      "sentenceUzbek": "Uch yildan beri ingliz tilini oʻrganyapman.",
+      "formInSentence": "have been",
+      "note": "“Uch yildan beri” is how long, so it is “for three years”. With “since” you say when it started.",
+      "acceptedSentences": [
+        "I have been studying English for three years.",
+        "For three years I have been learning English.",
+        "I have been learning English for the last three years."
+      ]
+    },
+    {
+      "word": "have you been waiting",
+      "partOfSpeech": "present perfect continuous, question",
+      "ipa": "/həv ju bɪn ˈweɪtɪŋ/",
+      "uzbek": "(koʻpdan beri) kutyapsizmi?",
+      "sentence": "Have you been waiting long?",
+      "sentenceUzbek": "Koʻpdan beri kutyapsizmi?",
+      "formInSentence": "have you been waiting",
+      "note": "“Have” goes before “you”, and “been” stays after it: Have you been waiting?",
+      "acceptedSentences": [
+        "Have you been waiting for a long time?",
+        "Have you been waiting for long?",
+        "Have you been waiting a long time?"
+      ]
+    },
+    {
+      "word": "will be flying",
+      "partOfSpeech": "future continuous",
+      "ipa": "/wɪl bi ˈflaɪɪŋ/",
+      "uzbek": "(shu payt) uchayotgan boʻlaman",
+      "sentence": "This time tomorrow I will be flying to London.",
+      "sentenceUzbek": "Ertaga shu payt men Londonga uchayotgan boʻlaman.",
+      "formInSentence": "will be flying",
+      "note": "“Uchayotgan boʻlaman” is “will be flying”: at that moment you are in the plane.",
+      "acceptedSentences": [
+        "I will be flying to London this time tomorrow.",
+        "At this time tomorrow I will be flying to London.",
+        "I will be flying to London at this time tomorrow.",
+        "Tomorrow at this time I will be flying to London."
+      ]
+    },
+    {
+      "word": "will be working",
+      "partOfSpeech": "future continuous",
+      "ipa": "/wɪl bi ˈwɜːkɪŋ/",
+      "uzbek": "(shu payt) ishlayotgan boʻlaman",
+      "sentence": "Do not call at ten. I will be working.",
+      "sentenceUzbek": "Soat oʻnda qoʻngʻiroq qilmang. Men ishlayotgan boʻlaman.",
+      "formInSentence": "will be working",
+      "note": "After “will” comes “be”, and then “-ing”: I will be working, not “I will working”.",
+      "acceptedSentences": [
+        "Do not call me at ten. I will be working.",
+        "Do not phone at ten. I will be working.",
+        "Do not phone me at ten. I will be working.",
+        "Do not call at ten because I will be working.",
+        "Do not call at ten o’clock. I will be working."
+      ]
+    },
+    {
+      "word": "will you be using",
+      "partOfSpeech": "future continuous, question",
+      "ipa": "/wɪl ju bi ˈjuːzɪŋ/",
+      "uzbek": "(shu payt) foydalanayotgan boʻlasizmi?",
+      "sentence": "Will you be using the car at eight tonight?",
+      "sentenceUzbek": "Bugun kechqurun soat sakkizda mashinadan foydalanayotgan boʻlasizmi?",
+      "formInSentence": "will you be using",
+      "note": "“Mashinadan foydalanmoq” has “-dan”, but English has no “from”: use the car.",
+      "acceptedSentences": [
+        "Will you be using the car at eight this evening?",
+        "Will you be using the car tonight at eight?",
+        "At eight tonight, will you be using the car?",
+        "Will you be using your car at eight tonight?"
+      ]
+    },
+    {
+      "word": "will have finished",
+      "partOfSpeech": "future perfect",
+      "ipa": "/wɪl həv ˈfɪnɪʃt/",
+      "uzbek": "(…gacha) tugatgan boʻlaman",
+      "sentence": "I will have finished the report by Friday.",
+      "sentenceUzbek": "Juma kunigacha hisobotni tugatgan boʻlaman.",
+      "formInSentence": "will have finished",
+      "note": "“Jumagacha” is “by Friday” here: the report is ready then, or before it. “Until” is wrong here.",
+      "acceptedSentences": [
+        "By Friday I will have finished the report.",
+        "I will have finished my report by Friday.",
+        "By Friday I will have finished my report.",
+        "I will have completed the report by Friday.",
+        "By Friday I will have completed the report."
+      ]
+    },
+    {
+      "word": "will have graduated",
+      "partOfSpeech": "future perfect",
+      "ipa": "/wɪl həv ˈɡrædʒueɪtɪd/",
+      "uzbek": "(…gacha) oʻqishni bitirgan boʻladi",
+      "sentence": "By next summer my sister will have graduated.",
+      "sentenceUzbek": "Kelasi yozgacha opam oʻqishni bitirgan boʻladi.",
+      "formInSentence": "will have",
+      "note": "“Will have” is the same for all persons: she will have graduated, not “she will has graduated”.",
+      "acceptedSentences": [
+        "My sister will have graduated by next summer.",
+        "By next summer my sister will have graduated from university.",
+        "By next summer my sister will have finished university.",
+        "By next summer my sister will have finished her studies."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My cousin and I have been learning to drive for a year.",
+      "sentenceUzbek": "Amakivachcham bilan bir yildan beri mashina haydashni oʻrganyapmiz.",
+      "acceptedSentences": [
+        "My cousin and I have been learning to drive for one year.",
+        "For a year my cousin and I have been learning to drive."
+      ]
+    },
+    {
+      "sentence": "I will have finished my essay by the deadline.",
+      "sentenceUzbek": "Topshirish muddatigacha essemni tugatgan boʻlaman.",
+      "acceptedSentences": [
+        "By the deadline I will have finished my essay.",
+        "I will have finished the essay by the deadline.",
+        "I will have finished my essay before the deadline."
+      ]
+    },
+    {
+      "sentence": "Do not call my uncle at nine. He will be working.",
+      "sentenceUzbek": "Soat toʻqqizda amakimga qoʻngʻiroq qilmang. U ishlayotgan boʻladi.",
+      "acceptedSentences": [
+        "Do not phone my uncle at nine. He will be working.",
+        "Do not call my uncle at nine because he will be working.",
+        "Do not call my uncle at nine o’clock. He will be working."
+      ]
+    }
+  ]
+}

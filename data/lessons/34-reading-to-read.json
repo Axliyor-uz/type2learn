@@ -1,0 +1,225 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "reading-to-read",
+  "title": "reading, to read",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "-ing, or “to”?",
+    "picture": "two-baskets",
+    "examples": [
+      {
+        "english": "I **finished writing** the letter.",
+        "uzbek": "Xatni yozib tugatdim."
+      },
+      {
+        "english": "I **hope to see** you soon.",
+        "uzbek": "Siz bilan tez orada koʻrishishga umid qilaman."
+      },
+      {
+        "english": "He **stopped smoking** last year.",
+        "uzbek": "U oʻtgan yili chekishni tashlagan."
+      },
+      {
+        "english": "He was tired, so he **stopped to rest**.",
+        "uzbek": "U charchagan edi, shuning uchun dam olish uchun toʻxtadi."
+      }
+    ],
+    "table": [
+      ["gerund", "**swimming** is fun"],
+      ["infinitive", "I want **to swim**"],
+      ["enjoy, avoid, finish", "enjoy **swimming**"],
+      ["decide, hope, promise", "hope **to swim**"],
+      ["stop: it ends", "stop **talking**"],
+      ["stop for something else", "stop **to talk**"],
+      ["remember the past", "remember **meeting** her"],
+      ["remember: do not forget", "remember **to call** her"]
+    ],
+    "choose": [
+      {
+        "sentence": "I enjoy ___ to music.",
+        "options": ["to listen", "listening"],
+        "right": "listening"
+      },
+      {
+        "sentence": "She promised ___ me.",
+        "options": ["to help", "helping"],
+        "right": "to help"
+      },
+      {
+        "sentence": "Please avoid ___ late.",
+        "options": ["coming", "to come"],
+        "right": "coming"
+      },
+      {
+        "sentence": "It is midnight. Stop ___ and go to bed.",
+        "options": ["to work", "working"],
+        "right": "working"
+      },
+      {
+        "sentence": "Remember ___ your keys. You will need them.",
+        "options": ["taking", "to take"],
+        "right": "to take"
+      },
+      {
+        "sentence": "___ is good for you.",
+        "options": ["Walking", "Walk"],
+        "right": "Walking"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "swimming",
+      "partOfSpeech": "gerund",
+      "ipa": "/ˈswɪmɪŋ/",
+      "uzbek": "suzish",
+      "sentence": "Swimming is good for your back.",
+      "sentenceUzbek": "Suzish bel uchun foydali.",
+      "formInSentence": "swimming",
+      "note": "“Suzish” at the start of a sentence is “swimming”, and then comes “is”: swimming is good.",
+      "acceptedSentences": [
+        "Swimming is good for the back.",
+        "Swimming is very good for your back."
+      ]
+    },
+    {
+      "word": "enjoy reading",
+      "partOfSpeech": "enjoy + gerund",
+      "ipa": "/ɪnˈdʒɔɪ ˈriːdɪŋ/",
+      "uzbek": "oʻqishdan zavqlanmoq",
+      "sentence": "I enjoy reading before bed.",
+      "sentenceUzbek": "Uxlashdan oldin kitob oʻqishdan zavqlanaman.",
+      "formInSentence": "enjoy reading",
+      "note": "“Oʻqishdan zavqlanaman” is “I enjoy reading”, and “oʻqishni xohlayman” is “I want to read”.",
+      "acceptedSentences": [
+        "Before bed I enjoy reading.",
+        "I enjoy reading a book before bed.",
+        "I enjoy reading books before bed.",
+        "I enjoy reading before I go to bed.",
+        "I enjoy reading before I sleep."
+      ]
+    },
+    {
+      "word": "want to learn",
+      "partOfSpeech": "want + infinitive",
+      "ipa": "/ˈwɒnt tə ˈlɜːn/",
+      "uzbek": "oʻrganishni xohlamoq",
+      "sentence": "I want to learn Korean.",
+      "sentenceUzbek": "Men koreys tilini oʻrganishni xohlayman.",
+      "formInSentence": "want to learn",
+      "note": "“-ishni xohlayman” is “want to”: I want to learn, not “I want learning” or “I want learn”.",
+      "acceptedSentences": [
+        "I want to learn the Korean language.",
+        "I want to learn to speak Korean.",
+        "I want to learn how to speak Korean."
+      ]
+    },
+    {
+      "word": "decided to",
+      "partOfSpeech": "decide + infinitive",
+      "ipa": "/dɪˈsaɪdɪd tə/",
+      "uzbek": "…ishga qaror qildi",
+      "sentence": "We decided to stay at home.",
+      "sentenceUzbek": "Biz uyda qolishga qaror qildik.",
+      "formInSentence": "decided to",
+      "note": "After “decide”, “hope” and “promise” comes “to”: we decided to stay, not “we decided staying”.",
+      "acceptedSentences": [
+        "We decided to stay home.",
+        "We have decided to stay at home.",
+        "We have decided to stay home."
+      ]
+    },
+    {
+      "word": "stopped working",
+      "partOfSpeech": "stop + gerund",
+      "ipa": "/stɒpt ˈwɜːkɪŋ/",
+      "uzbek": "ishlamay qoldi",
+      "sentence": "My phone stopped working yesterday.",
+      "sentenceUzbek": "Kecha telefonim ishlamay qoldi.",
+      "formInSentence": "stopped working",
+      "note": "“Stop” with “-ing” means that it ended: it worked before, but it does not work now.",
+      "acceptedSentences": [
+        "Yesterday my phone stopped working.",
+        "My telephone stopped working yesterday.",
+        "My mobile stopped working yesterday."
+      ]
+    },
+    {
+      "word": "stopped to",
+      "partOfSpeech": "stop + infinitive",
+      "ipa": "/ˈstɒpt tə/",
+      "uzbek": "…ish uchun toʻxtadi",
+      "sentence": "We stopped to buy some water.",
+      "sentenceUzbek": "Suv sotib olish uchun toʻxtadik.",
+      "formInSentence": "stopped to",
+      "note": "“Stopped to buy” is “olish uchun toʻxtadik”, but “stopped buying” is “olmay qoʻydik”.",
+      "acceptedSentences": [
+        "We stopped to buy water.",
+        "We stopped to get some water.",
+        "We stopped to get water.",
+        "We stopped in order to buy some water."
+      ]
+    },
+    {
+      "word": "remember locking",
+      "partOfSpeech": "remember + gerund",
+      "ipa": "/rɪˌmembə ˈlɒkɪŋ/",
+      "uzbek": "qulflaganim esimda",
+      "sentence": "I remember locking the door this morning.",
+      "sentenceUzbek": "Bugun ertalab eshikni qulflaganim esimda.",
+      "formInSentence": "remember locking",
+      "note": "This is about the past, so it is “-ing”: “qulflaganim esimda” is “I remember locking”.",
+      "acceptedSentences": [
+        "I remember locking the door in the morning.",
+        "I can remember locking the door this morning.",
+        "I do remember locking the door this morning."
+      ]
+    },
+    {
+      "word": "remember to",
+      "partOfSpeech": "remember + infinitive",
+      "ipa": "/rɪˈmembə tə/",
+      "uzbek": "…ish yodingizda boʻlsin",
+      "sentence": "Please remember to lock the door.",
+      "sentenceUzbek": "Iltimos, eshikni qulflash yodingizda boʻlsin.",
+      "formInSentence": "remember to",
+      "note": "This is about later, so it has “to”: remember to lock it. It is the same as “do not forget to”.",
+      "acceptedSentences": [
+        "Remember to lock the door, please.",
+        "Please always remember to lock the door.",
+        "Please remember to lock your door."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I enjoy reading the news at breakfast.",
+      "sentenceUzbek": "Nonushta paytida yangiliklarni oʻqishdan zavqlanaman.",
+      "acceptedSentences": [
+        "I enjoy reading the news during breakfast.",
+        "I enjoy reading the news over breakfast.",
+        "At breakfast I enjoy reading the news.",
+        "I enjoy reading the news when I have breakfast."
+      ]
+    },
+    {
+      "sentence": "My uncle decided to buy a new laptop.",
+      "sentenceUzbek": "Amakim yangi noutbuk sotib olishga qaror qildi.",
+      "acceptedSentences": [
+        "My uncle has decided to buy a new laptop.",
+        "My uncle decided to get a new laptop."
+      ]
+    },
+    {
+      "sentence": "Remember to charge your laptop tonight.",
+      "sentenceUzbek": "Bugun kechqurun noutbukingizni zaryadlash yodingizda boʻlsin.",
+      "acceptedSentences": [
+        "Please remember to charge your laptop tonight.",
+        "Remember to charge your laptop this evening.",
+        "Tonight, remember to charge your laptop."
+      ]
+    }
+  ]
+}

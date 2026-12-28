@@ -1,0 +1,225 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "eight-kinds-of-words",
+  "title": "Eight kinds of words",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "What does this word do?",
+    "picture": "eight-kinds",
+    "examples": [
+      {
+        "english": "My **sister** has a **small** bag.",
+        "uzbek": "Singlimning kichkina sumkasi bor."
+      },
+      {
+        "english": "He **reads** very **slowly**.",
+        "uzbek": "U juda sekin oʻqiydi."
+      },
+      {
+        "english": "The ball is **under** the chair.",
+        "uzbek": "Toʻp stulning ostida."
+      },
+      {
+        "english": "**Wow**, it is cold, **but** I like **it**.",
+        "uzbek": "Voy, havo sovuq ekan, lekin menga yoqyapti."
+      }
+    ],
+    "table": [
+      ["noun", "person, thing", "**friend**"],
+      ["pronoun", "in place of a noun", "**them**"],
+      ["adjective", "what it is like", "**beautiful**"],
+      ["verb", "what you do", "**cooks**"],
+      ["adverb", "how you do it", "**slowly**"],
+      ["preposition", "where, when", "**under**"],
+      ["conjunction", "joins two parts", "**but**"],
+      ["interjection", "sudden feeling", "**wow**"]
+    ],
+    "choose": [
+      {
+        "sentence": "The old bus goes very ___.",
+        "options": ["slow", "slowly"],
+        "right": "slowly"
+      },
+      {
+        "sentence": "My shoes are ___.",
+        "options": ["under the bed", "the bed under"],
+        "right": "under the bed"
+      },
+      {
+        "sentence": "They are my neighbours. I see ___ every day.",
+        "options": ["they", "them"],
+        "right": "them"
+      },
+      {
+        "sentence": "This is a ___ garden.",
+        "options": ["beautiful", "beautifully"],
+        "right": "beautiful"
+      },
+      {
+        "sentence": "My mother ___ every evening.",
+        "options": ["dinner cooks", "cooks dinner"],
+        "right": "cooks dinner"
+      },
+      {
+        "sentence": "The house is small, ___ I like it.",
+        "options": ["but", "under"],
+        "right": "but"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "friend",
+      "partOfSpeech": "noun",
+      "ipa": "/frend/",
+      "uzbek": "doʻst",
+      "sentence": "My friend lives in Tashkent.",
+      "sentenceUzbek": "Doʻstim Toshkentda yashaydi.",
+      "formInSentence": "friend",
+      "note": "“Doʻstim” is one word in Uzbek, but two words in English: “my friend”. Do not forget “my”.",
+      "acceptedSentences": [
+        "A friend of mine lives in Tashkent.",
+        "My friend lives in the city of Tashkent."
+      ]
+    },
+    {
+      "word": "them",
+      "partOfSpeech": "pronoun",
+      "ipa": "/ðem/",
+      "uzbek": "ularni, ularga",
+      "sentence": "I call them every evening.",
+      "sentenceUzbek": "Men ularga har kuni kechqurun qoʻngʻiroq qilaman.",
+      "formInSentence": "them",
+      "note": "“Ularga qoʻngʻiroq qilaman” is “I call them”, not “I call to they”.",
+      "acceptedSentences": [
+        "Every evening I call them.",
+        "I phone them every evening.",
+        "I ring them every evening.",
+        "Every evening I phone them."
+      ]
+    },
+    {
+      "word": "beautiful",
+      "partOfSpeech": "adjective",
+      "ipa": "/ˈbjuːtɪfl/",
+      "uzbek": "chiroyli",
+      "sentence": "We live in a beautiful city.",
+      "sentenceUzbek": "Biz chiroyli shaharda yashaymiz.",
+      "formInSentence": "beautiful",
+      "note": "Uzbek has no “a”, but English needs it here: a beautiful city, not “in beautiful city”.",
+      "acceptedSentences": [
+        "We live in a beautiful town.",
+        "The city we live in is beautiful."
+      ]
+    },
+    {
+      "word": "cooks",
+      "partOfSpeech": "verb",
+      "ipa": "/kʊks/",
+      "uzbek": "(u) pishiradi",
+      "sentence": "My father cooks dinner every Sunday.",
+      "sentenceUzbek": "Otam har yakshanba kechki ovqat pishiradi.",
+      "formInSentence": "cooks",
+      "note": "The verb is not at the end in English: my father cooks dinner, not “my father dinner cooks”.",
+      "acceptedSentences": [
+        "Every Sunday my father cooks dinner.",
+        "My dad cooks dinner every Sunday.",
+        "My father cooks dinner on Sundays.",
+        "On Sundays my father cooks dinner."
+      ]
+    },
+    {
+      "word": "slowly",
+      "partOfSpeech": "adverb",
+      "ipa": "/ˈsləʊli/",
+      "uzbek": "sekin, asta",
+      "sentence": "Please speak slowly.",
+      "sentenceUzbek": "Iltimos, sekin gapiring.",
+      "formInSentence": "slowly",
+      "note": "“Sekin” is “slow” before a noun and “slowly” with a verb: a slow bus, speak slowly.",
+      "acceptedSentences": [
+        "Speak slowly, please.",
+        "Please talk slowly.",
+        "Talk slowly, please.",
+        "Please speak more slowly."
+      ]
+    },
+    {
+      "word": "under",
+      "partOfSpeech": "preposition",
+      "ipa": "/ˈʌndə/",
+      "uzbek": "ostida, tagida",
+      "sentence": "Your bag is under the table.",
+      "sentenceUzbek": "Sumkangiz stol ostida.",
+      "formInSentence": "under",
+      "note": "“Stol ostida” has the small word after the noun. English has it before the noun: under the table.",
+      "acceptedSentences": [
+        "Your bag is under the desk.",
+        "Your handbag is under the table."
+      ]
+    },
+    {
+      "word": "but",
+      "partOfSpeech": "conjunction",
+      "ipa": "/bʌt/",
+      "uzbek": "lekin, ammo",
+      "sentence": "I am tired, but I am happy.",
+      "sentenceUzbek": "Men charchaganman, lekin xursandman.",
+      "formInSentence": "but",
+      "note": "Uzbek has no word for “am” here, but English needs it: I am tired, not “I tired”.",
+      "acceptedSentences": [
+        "I am tired but happy.",
+        "I feel tired, but I am happy.",
+        "I am tired, but I feel happy."
+      ]
+    },
+    {
+      "word": "wow",
+      "partOfSpeech": "interjection",
+      "ipa": "/waʊ/",
+      "uzbek": "voy! (qoyil qolganda)",
+      "sentence": "Wow, this soup is very good.",
+      "sentenceUzbek": "Voy, bu shoʻrva juda mazali ekan.",
+      "formInSentence": "wow",
+      "note": "“Voy” is also for pain, but “wow” is only for a surprise that you like. For pain, English says “ow”.",
+      "acceptedSentences": [
+        "Wow, this soup is really good.",
+        "Wow, this soup is delicious.",
+        "Wow, this soup is very tasty.",
+        "Wow, this soup is so good.",
+        "Wow, this is very good soup."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "My friend cooks breakfast every weekday.",
+      "sentenceUzbek": "Doʻstim har ish kuni nonushta tayyorlaydi.",
+      "acceptedSentences": [
+        "Every weekday my friend cooks breakfast.",
+        "My friend makes breakfast every weekday.",
+        "My friend cooks breakfast on weekdays.",
+        "On weekdays my friend cooks breakfast."
+      ]
+    },
+    {
+      "sentence": "I wake up early, but I get up slowly.",
+      "sentenceUzbek": "Men erta uygʻonaman, lekin sekin turaman.",
+      "acceptedSentences": [
+        "I wake up early but get up slowly.",
+        "I wake up early, but I slowly get up."
+      ]
+    },
+    {
+      "sentence": "I have good news for them.",
+      "sentenceUzbek": "Ularga yaxshi xabarim bor.",
+      "acceptedSentences": [
+        "I have some good news for them.",
+        "I have got good news for them.",
+        "I have got some good news for them."
+      ]
+    }
+  ]
+}

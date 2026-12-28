@@ -1,0 +1,231 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "could-may-might",
+  "title": "could, may, might",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "How sure, and how polite?",
+    "picture": "sure-line",
+    "examples": [
+      {
+        "english": "It **may** rain today. Take an umbrella.",
+        "uzbek": "Bugun yomgʻir yogʻishi mumkin. Soyabon oling."
+      },
+      {
+        "english": "I **could** swim when I was five.",
+        "uzbek": "Besh yoshimda suza olardim."
+      },
+      {
+        "english": "**Could you** close the door, please?",
+        "uzbek": "Iltimos, eshikni yopib yubora olasizmi?"
+      },
+      {
+        "english": "We **have to** wear a uniform at work.",
+        "uzbek": "Ishda forma kiyishimiz kerak."
+      }
+    ],
+    "table": [
+      ["“can” in the past", "I **could** swim"],
+      ["a polite question", "**could you**, **would you** help?"],
+      ["perhaps", "it **may** rain"],
+      ["perhaps, less sure", "it **might** rain"],
+      ["others want it", "I **have to** pay"],
+      ["it is necessary", "I **need to** sleep"],
+      ["the right thing", "you **ought to** call her"]
+    ],
+    "choose": [
+      {
+        "sentence": "She may ___ late tonight.",
+        "options": ["be", "to be", "is"],
+        "right": "be"
+      },
+      {
+        "sentence": "When I was young, I ___ run fast.",
+        "options": ["can", "could"],
+        "right": "could"
+      },
+      {
+        "sentence": "My father ___ work on Saturdays.",
+        "options": ["has to", "have to"],
+        "right": "has to"
+      },
+      {
+        "sentence": "You ought ___ to your parents.",
+        "options": ["listen", "to listen"],
+        "right": "to listen"
+      },
+      {
+        "sentence": "I am not sure, but it ___ snow.",
+        "options": ["might", "must"],
+        "right": "might"
+      },
+      {
+        "sentence": "___ help me, please?",
+        "options": ["Could you", "You could to"],
+        "right": "Could you"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "could",
+      "partOfSpeech": "modal verb, past",
+      "ipa": "/kʊd/",
+      "uzbek": "…a olardim (…a olardi)",
+      "sentence": "My grandfather could speak four languages.",
+      "sentenceUzbek": "Bobom toʻrtta tilda gapira olardi.",
+      "formInSentence": "could",
+      "note": "“Gapira olardi” is “could speak”. There is no “to” after “could”: not “could to speak”.",
+      "acceptedSentences": [
+        "My grandpa could speak four languages.",
+        "My grandad could speak four languages."
+      ]
+    },
+    {
+      "word": "could you",
+      "partOfSpeech": "polite question",
+      "ipa": "/ˈkʊd ju/",
+      "uzbek": "…ib yubora olasizmi?",
+      "sentence": "Could you open the window, please?",
+      "sentenceUzbek": "Iltimos, derazani ochib yubora olasizmi?",
+      "formInSentence": "could you",
+      "note": "“Could” is not the past here. It is a polite “can”: Could you help me? is good for a stranger.",
+      "acceptedSentences": [
+        "Could you please open the window?",
+        "Would you open the window, please?",
+        "Would you please open the window?",
+        "Would you mind opening the window, please?"
+      ]
+    },
+    {
+      "word": "would you",
+      "partOfSpeech": "polite question",
+      "ipa": "/ˈwʊd ju/",
+      "uzbek": "…ishni xohlarmidingiz?",
+      "sentence": "Would you like to come with us?",
+      "sentenceUzbek": "Biz bilan borishni xohlarmidingiz?",
+      "formInSentence": "would you",
+      "note": "“Would you like” is a polite “do you want”. After it comes “to”: Would you like to come?",
+      "acceptedSentences": [
+        "Would you like to go with us?",
+        "Would you like to come along with us?",
+        "Would you like to join us?"
+      ]
+    },
+    {
+      "word": "may",
+      "partOfSpeech": "modal verb",
+      "ipa": "/meɪ/",
+      "uzbek": "…ishi mumkin (m…y)",
+      "sentence": "They may come late tonight.",
+      "sentenceUzbek": "Ular bugun kechqurun kech kelishi mumkin.",
+      "formInSentence": "may",
+      "note": "“Mumkin” is one word for everybody, and “may” is too: she may come, not “she mays come”.",
+      "acceptedSentences": [
+        "They might come late tonight.",
+        "Tonight they may come late.",
+        "They may be late tonight.",
+        "They might be late tonight.",
+        "They could come late tonight."
+      ]
+    },
+    {
+      "word": "might",
+      "partOfSpeech": "modal verb",
+      "ipa": "/maɪt/",
+      "uzbek": "…ishi mumkin, balki (m…t)",
+      "sentence": "I am not sure, but she might know the answer.",
+      "sentenceUzbek": "Aniq bilmayman, lekin u javobni bilishi mumkin.",
+      "formInSentence": "might",
+      "note": "“Might” is a little less sure than “may”. There is no “to” after it: she might know.",
+      "acceptedSentences": [
+        "I am not sure, but she may know the answer.",
+        "I am not sure, but he might know the answer.",
+        "I am not sure, but he may know the answer.",
+        "I am not sure, but she could know the answer."
+      ]
+    },
+    {
+      "word": "have to",
+      "partOfSpeech": "verb + to",
+      "ipa": "/ˈhæf tə/",
+      "uzbek": "…ishga majbur, …ishi kerak",
+      "sentence": "I have to get up at five tomorrow.",
+      "sentenceUzbek": "Ertaga soat beshda turishga majburman.",
+      "formInSentence": "have to",
+      "note": "“Have to” changes, and “must” does not: I have to go, he has to go, we had to go.",
+      "acceptedSentences": [
+        "Tomorrow I have to get up at five.",
+        "I have to wake up at five tomorrow.",
+        "I need to get up at five tomorrow.",
+        "I have to be up at five tomorrow."
+      ]
+    },
+    {
+      "word": "need to",
+      "partOfSpeech": "verb + to",
+      "ipa": "/ˈniːd tə/",
+      "uzbek": "…ishim kerak",
+      "sentence": "I need to buy some milk.",
+      "sentenceUzbek": "Sut sotib olishim kerak.",
+      "formInSentence": "need to",
+      "note": "“Menga … kerak” starts with “me” in Uzbek, but with “I” in English: I need to buy milk.",
+      "acceptedSentences": [
+        "I need to get some milk.",
+        "I need to buy milk.",
+        "I have to buy some milk.",
+        "I have to buy milk."
+      ]
+    },
+    {
+      "word": "ought to",
+      "partOfSpeech": "modal verb",
+      "ipa": "/ˈɔːt tə/",
+      "uzbek": "…ish lozim (toʻgʻri ish)",
+      "sentence": "You ought to visit your parents more often.",
+      "sentenceUzbek": "Ota-onangizni tez-tez yoʻqlab turishingiz lozim.",
+      "formInSentence": "ought to",
+      "note": "“Ought to” is like “should”, but it has “to”: you ought to go, you should go.",
+      "acceptedSentences": [
+        "You ought to visit your parents more.",
+        "You ought to go and see your parents more often.",
+        "You ought to see your parents more often.",
+        "You need to visit your parents more often."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Could you turn off your laptop, please?",
+      "sentenceUzbek": "Iltimos, noutbukingizni oʻchirib yubora olasizmi?",
+      "acceptedSentences": [
+        "Could you please turn off your laptop?",
+        "Would you turn off your laptop, please?",
+        "Could you turn your laptop off, please?",
+        "Would you please turn off your laptop?"
+      ]
+    },
+    {
+      "sentence": "It may be only a cough, but you need to rest.",
+      "sentenceUzbek": "Bu shunchaki yoʻtal boʻlishi mumkin, lekin dam olishingiz kerak.",
+      "acceptedSentences": [
+        "It might be only a cough, but you need to rest.",
+        "It may be just a cough, but you need to rest.",
+        "It might be just a cough, but you need to rest.",
+        "It may be only a cough, but you have to rest.",
+        "It could be only a cough, but you need to rest."
+      ]
+    },
+    {
+      "sentence": "We have to meet the deadline.",
+      "sentenceUzbek": "Muddatga ulgurishimiz kerak.",
+      "acceptedSentences": [
+        "We need to meet the deadline.",
+        "We have to meet our deadline.",
+        "We need to meet our deadline."
+      ]
+    }
+  ]
+}

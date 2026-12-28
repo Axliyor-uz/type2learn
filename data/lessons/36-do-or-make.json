@@ -1,0 +1,234 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "do-or-make",
+  "title": "do or make, say or tell",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Which verb is right?",
+    "picture": "borrow-lend",
+    "examples": [
+      {
+        "english": "I **do** the cleaning, and he **makes** lunch.",
+        "uzbek": "Men tozalik qilaman, u esa tushlik tayyorlaydi."
+      },
+      {
+        "english": "**Say** something. **Tell** me your name.",
+        "uzbek": "Biror narsa deng. Menga ismingizni ayting."
+      },
+      {
+        "english": "I **borrowed** this pen. Ali **lent** it to me.",
+        "uzbek": "Bu ruchkani olib turdim. Uni menga Ali berib turdi."
+      },
+      {
+        "english": "Rain **affects** the game. It has an **effect**.",
+        "uzbek": "Yomgʻir oʻyinga taʼsir qiladi. Uning taʼsiri bor."
+      }
+    ],
+    "table": [
+      ["a task", "**do** homework"],
+      ["something new", "**make** a cake, a mistake"],
+      ["what?", "**say** it, **say** hello"],
+      ["to a person", "**tell** me, **tell** him"],
+      ["it comes to me", "**borrow** a book"],
+      ["it goes from me", "**lend** a book"],
+      ["a verb", "it can **affect** you"],
+      ["a noun", "it has an **effect**"]
+    ],
+    "choose": [
+      {
+        "sentence": "I ___ a big mistake in the exam.",
+        "options": ["did", "made"],
+        "right": "made"
+      },
+      {
+        "sentence": "She ___ me about her new job.",
+        "options": ["told", "said"],
+        "right": "told"
+      },
+      {
+        "sentence": "Can I ___ your umbrella? I will bring it back.",
+        "options": ["borrow", "lend"],
+        "right": "borrow"
+      },
+      {
+        "sentence": "My brother and I ___ the washing on Sundays.",
+        "options": ["make", "do"],
+        "right": "do"
+      },
+      {
+        "sentence": "The cold weather ___ my health.",
+        "options": ["affects", "effects"],
+        "right": "affects"
+      },
+      {
+        "sentence": "He ___ that he was busy.",
+        "options": ["told", "said"],
+        "right": "said"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "do my homework",
+      "partOfSpeech": "do + task",
+      "ipa": "/ˌduː maɪ ˈhəʊmwɜːk/",
+      "uzbek": "uy vazifamni qilmoq",
+      "sentence": "I do my homework after dinner.",
+      "sentenceUzbek": "Uy vazifamni kechki ovqatdan keyin qilaman.",
+      "formInSentence": "do my homework",
+      "note": "“Vazifa qilmoq” is “do homework”, not “make homework”. The word “homework” has no plural.",
+      "acceptedSentences": [
+        "After dinner I do my homework.",
+        "I do my homework after supper.",
+        "I do all my homework after dinner."
+      ]
+    },
+    {
+      "word": "make a mistake",
+      "partOfSpeech": "make + something new",
+      "ipa": "/ˌmeɪk ə mɪˈsteɪk/",
+      "uzbek": "xato qilmoq",
+      "sentence": "Do not worry if you make a mistake.",
+      "sentenceUzbek": "Xato qilsangiz, xavotir olmang.",
+      "formInSentence": "make a mistake",
+      "note": "“Qilmoq” is “do” for a task, but “make” with a mistake, a plan and a noise.",
+      "acceptedSentences": [
+        "If you make a mistake, do not worry.",
+        "Do not worry when you make a mistake.",
+        "When you make a mistake, do not worry."
+      ]
+    },
+    {
+      "word": "say",
+      "partOfSpeech": "verb",
+      "ipa": "/seɪ/",
+      "uzbek": "aytmoq (nimani?)",
+      "sentence": "How do you say this word in English?",
+      "sentenceUzbek": "Bu soʻzni inglizchada qanday aytasiz?",
+      "formInSentence": "say",
+      "note": "After “say” comes the thing, and not the person: say a word, not “say me a word”.",
+      "acceptedSentences": [
+        "How do you say that word in English?",
+        "How do we say this word in English?",
+        "How can I say this word in English?",
+        "In English, how do you say this word?"
+      ]
+    },
+    {
+      "word": "tell",
+      "partOfSpeech": "verb",
+      "ipa": "/tel/",
+      "uzbek": "aytmoq (kimga?)",
+      "sentence": "Please tell me the truth.",
+      "sentenceUzbek": "Iltimos, menga rostini ayting.",
+      "formInSentence": "tell",
+      "note": "After “tell” comes the person, without “to”: tell me, not “tell to me” and not “say me”.",
+      "acceptedSentences": [
+        "Tell me the truth, please.",
+        "Please tell the truth to me.",
+        "Could you tell me the truth, please?"
+      ]
+    },
+    {
+      "word": "borrow",
+      "partOfSpeech": "verb",
+      "ipa": "/ˈbɒrəʊ/",
+      "uzbek": "olib turmoq, qarzga olmoq",
+      "sentence": "Can I borrow your pen?",
+      "sentenceUzbek": "Ruchkangizni olib tursam boʻladimi?",
+      "formInSentence": "borrow",
+      "note": "“Borrow” is “olib turmoq”: it comes to you. “Lend” is “berib turmoq”: it goes from you.",
+      "acceptedSentences": [
+        "May I borrow your pen?",
+        "Could I borrow your pen?",
+        "Can you lend me your pen?",
+        "Could you lend me your pen?",
+        "Can I borrow your pen for a moment?"
+      ]
+    },
+    {
+      "word": "lend",
+      "partOfSpeech": "verb",
+      "ipa": "/lend/",
+      "uzbek": "berib turmoq, qarzga bermoq",
+      "sentence": "Can you lend me some money?",
+      "sentenceUzbek": "Menga ozroq pul berib tura olasizmi?",
+      "formInSentence": "lend",
+      "note": "You “lend” money to somebody, and you “borrow” money from somebody.",
+      "acceptedSentences": [
+        "Could you lend me some money?",
+        "Can you lend me a little money?",
+        "Can you lend some money to me?",
+        "Could you lend me a little money?",
+        "Can I borrow some money from you?",
+        "Could I borrow some money from you?"
+      ]
+    },
+    {
+      "word": "affect",
+      "partOfSpeech": "verb",
+      "ipa": "/əˈfekt/",
+      "uzbek": "taʼsir qilmoq (feʼl)",
+      "sentence": "Stress can affect your sleep.",
+      "sentenceUzbek": "Stress uyquga taʼsir qilishi mumkin.",
+      "formInSentence": "affect",
+      "note": "“Uyquga taʼsir qilmoq” has “-ga”, but English has no “to” here: affect your sleep.",
+      "acceptedSentences": [
+        "Stress may affect your sleep.",
+        "Stress can affect sleep.",
+        "Stress might affect your sleep.",
+        "Stress can have an effect on your sleep.",
+        "Stress can have an effect on sleep."
+      ]
+    },
+    {
+      "word": "effect",
+      "partOfSpeech": "noun",
+      "ipa": "/ɪˈfekt/",
+      "uzbek": "taʼsir (ot)",
+      "sentence": "The medicine had no effect.",
+      "sentenceUzbek": "Dorining hech qanday taʼsiri boʻlmadi.",
+      "formInSentence": "effect",
+      "note": "“Affect” is the verb, and “effect” is the noun. Before “effect” there is often “an” or “no”.",
+      "acceptedSentences": [
+        "The medicine did not have any effect.",
+        "The medicine did not have an effect.",
+        "The medicine had no effect at all.",
+        "The medicine has had no effect."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Can I borrow your laptop for an hour?",
+      "sentenceUzbek": "Noutbukingizni bir soatga olib tursam boʻladimi?",
+      "acceptedSentences": [
+        "May I borrow your laptop for an hour?",
+        "Could I borrow your laptop for an hour?",
+        "Can you lend me your laptop for an hour?",
+        "Could you lend me your laptop for an hour?"
+      ]
+    },
+    {
+      "sentence": "Never tell anybody your password.",
+      "sentenceUzbek": "Parolingizni hech qachon hech kimga aytmang.",
+      "acceptedSentences": [
+        "Never tell anyone your password.",
+        "Never tell your password to anybody.",
+        "Never tell your password to anyone.",
+        "Do not ever tell anybody your password."
+      ]
+    },
+    {
+      "sentence": "The result will affect the whole team.",
+      "sentenceUzbek": "Natija butun jamoaga taʼsir qiladi.",
+      "acceptedSentences": [
+        "The results will affect the whole team.",
+        "The result will affect the entire team.",
+        "The result will have an effect on the whole team."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "do-you-like-tea",
+  "title": "Do you like tea?",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "What comes first?",
+    "picture": "question-blocks",
+    "examples": [
+      {
+        "english": "My friends **play football**.",
+        "uzbek": "Doʻstlarim futbol oʻynaydi."
+      },
+      {
+        "english": "**Do you** play football?",
+        "uzbek": "Siz futbol oʻynaysizmi?"
+      },
+      {
+        "english": "**Where does** she work?",
+        "uzbek": "U qayerda ishlaydi?"
+      },
+      {
+        "english": "You are tired, **aren’t you?**",
+        "uzbek": "Siz charchagansiz, shunday emasmi?"
+      }
+    ],
+    "table": [
+      ["subject", "**my brother** speaks English"],
+      ["predicate", "my brother **speaks English**"],
+      ["word order", "who, **verb**, what"],
+      ["yes/no question", "**do you like** tea?"],
+      ["wh-question", "**where do you** live?"],
+      ["question tag", "he works, **doesn’t he?**"],
+      ["negative sentence", "I **do not know**"],
+      ["imperative", "**sit down**"]
+    ],
+    "choose": [
+      {
+        "sentence": "___ coffee?",
+        "options": ["You like", "Do you like", "Like you"],
+        "right": "Do you like"
+      },
+      {
+        "sentence": "Where ___?",
+        "options": ["you work", "work you", "do you work"],
+        "right": "do you work"
+      },
+      {
+        "sentence": "My sister ___.",
+        "options": ["reads books", "books reads"],
+        "right": "reads books"
+      },
+      {
+        "sentence": "I ___ meat.",
+        "options": ["not eat", "do not eat"],
+        "right": "do not eat"
+      },
+      {
+        "sentence": "Your father lives here, ___?",
+        "options": ["doesn’t he", "isn’t he"],
+        "right": "doesn’t he"
+      },
+      {
+        "sentence": "___ the window, please.",
+        "options": ["Open", "You open"],
+        "right": "Open"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "speaks English",
+      "partOfSpeech": "subject and predicate",
+      "ipa": "/spiːks ˈɪŋɡlɪʃ/",
+      "uzbek": "(u) inglizcha gapiradi",
+      "sentence": "My brother speaks English very well.",
+      "sentenceUzbek": "Akam inglizcha juda yaxshi gapiradi.",
+      "formInSentence": "speaks English",
+      "note": "The verb comes before the language: he speaks English, not “he English speaks”.",
+      "acceptedSentences": [
+        "My brother speaks English really well.",
+        "My brother speaks very good English.",
+        "My older brother speaks English very well.",
+        "My big brother speaks English very well."
+      ]
+    },
+    {
+      "word": "do you like",
+      "partOfSpeech": "yes/no question",
+      "ipa": "/du ju ˈlaɪk/",
+      "uzbek": "(sizga) … yoqadimi?",
+      "sentence": "Do you like green tea?",
+      "sentenceUzbek": "Sizga koʻk choy yoqadimi?",
+      "formInSentence": "do you like",
+      "note": "Uzbek puts “-mi” at the end, but English puts “do” at the start: Do you like tea?",
+      "acceptedSentences": [
+        "Do you like drinking green tea?",
+        "Do you like to drink green tea?"
+      ]
+    },
+    {
+      "word": "is she",
+      "partOfSpeech": "yes/no question",
+      "ipa": "/ˈɪz ʃi/",
+      "uzbek": "u …mi? (ayol kishi)",
+      "sentence": "Is she your sister?",
+      "sentenceUzbek": "U sizning opangizmi?",
+      "formInSentence": "is she",
+      "note": "With “is” there is no “do”: Is she your sister? Not “Does she is your sister?”",
+      "acceptedSentences": [
+        "Is she your older sister?",
+        "Is she your big sister?",
+        "Is she a sister of yours?"
+      ]
+    },
+    {
+      "word": "where do you",
+      "partOfSpeech": "wh-question",
+      "ipa": "/ˈweə du ju/",
+      "uzbek": "(siz) qayerda, qayerdan …siz?",
+      "sentence": "Where do you buy your bread?",
+      "sentenceUzbek": "Nonni qayerdan sotib olasiz?",
+      "formInSentence": "where do you",
+      "note": "First “where”, then “do”, then the person: Where do you buy it? Not “Where you buy it?”",
+      "acceptedSentences": [
+        "Where do you buy bread?",
+        "Where do you get your bread?",
+        "Where do you get bread?",
+        "Where do you usually buy bread?"
+      ]
+    },
+    {
+      "word": "aren’t you",
+      "partOfSpeech": "question tag",
+      "ipa": "/ˈɑːnt ju/",
+      "uzbek": "(siz …siz,) shunday emasmi?",
+      "sentence": "You are Ali’s brother, aren’t you?",
+      "sentenceUzbek": "Siz Alining akasisiz, shunday emasmi?",
+      "formInSentence": "aren’t you",
+      "note": "“Shunday emasmi?” never changes, but the English tag does: you are … , aren’t you?",
+      "acceptedSentences": [
+        "You are the brother of Ali, aren’t you?",
+        "You are Ali’s older brother, aren’t you?",
+        "You are Ali’s big brother, aren’t you?"
+      ]
+    },
+    {
+      "word": "doesn’t he",
+      "partOfSpeech": "question tag",
+      "ipa": "/ˈdʌznt hi/",
+      "uzbek": "(u …di,) shunday emasmi?",
+      "sentence": "Your brother works at the airport, doesn’t he?",
+      "sentenceUzbek": "Akangiz aeroportda ishlaydi, shunday emasmi?",
+      "formInSentence": "doesn’t he",
+      "note": "After “works” the tag has “does”: he works here, doesn’t he? Not “isn’t he?”",
+      "acceptedSentences": [
+        "Your brother works in the airport, doesn’t he?",
+        "Your older brother works at the airport, doesn’t he?",
+        "Your big brother works at the airport, doesn’t he?"
+      ]
+    },
+    {
+      "word": "do not know",
+      "partOfSpeech": "negative sentence",
+      "ipa": "/du nɒt ˈnəʊ/",
+      "uzbek": "(men) bilmayman",
+      "sentence": "I do not know her name.",
+      "sentenceUzbek": "Men uning ismini bilmayman.",
+      "formInSentence": "do not know",
+      "note": "“Bilmayman” is three words in English: I do not know, not “I not know” or “I know not”.",
+      "acceptedSentences": [
+        "I do not know his name.",
+        "I do not know what her name is.",
+        "I do not know what his name is."
+      ]
+    },
+    {
+      "word": "sit down",
+      "partOfSpeech": "imperative",
+      "ipa": "/sɪt ˈdaʊn/",
+      "uzbek": "oʻtiring",
+      "sentence": "Please sit down and have some tea.",
+      "sentenceUzbek": "Iltimos, oʻtiring, choy iching.",
+      "formInSentence": "sit down",
+      "note": "There is no “you” here: sit down, not “you sit down”. “Please” makes it polite.",
+      "acceptedSentences": [
+        "Please sit down and drink some tea.",
+        "Sit down and have some tea, please.",
+        "Sit down and drink some tea, please.",
+        "Please sit down and drink tea.",
+        "Please sit down and have a cup of tea."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Do you like your neighbours?",
+      "sentenceUzbek": "Qoʻshnilaringiz sizga yoqadimi?",
+      "acceptedSentences": [
+        "Do you like your neighbors?",
+        "Do you like the people next door?"
+      ]
+    },
+    {
+      "sentence": "Where do you get off the bus?",
+      "sentenceUzbek": "Avtobusdan qayerda tushasiz?",
+      "acceptedSentences": [
+        "Where do you usually get off the bus?",
+        "Where do you get off your bus?"
+      ]
+    },
+    {
+      "sentence": "Your cousin speaks English, doesn’t he?",
+      "sentenceUzbek": "Amakivachchangiz inglizcha gapiradi, shunday emasmi?",
+      "acceptedSentences": [
+        "Your cousin speaks English, doesn’t she?",
+        "Your cousin speaks the English language, doesn’t he?"
+      ]
+    },
+    {
+      "sentence": "Please sit down. Breakfast is ready.",
+      "sentenceUzbek": "Iltimos, oʻtiring. Nonushta tayyor.",
+      "acceptedSentences": [
+        "Sit down, please. Breakfast is ready.",
+        "Please sit down. The breakfast is ready.",
+        "Please sit down. Your breakfast is ready."
+      ]
+    }
+  ]
+}

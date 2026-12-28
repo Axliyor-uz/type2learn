@@ -1,0 +1,223 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "one-child-two-children",
+  "title": "one child, two children",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Can you count it?",
+    "picture": "one-child",
+    "examples": [
+      {
+        "english": "I have **one son** and **two daughters**.",
+        "uzbek": "Bitta oʻgʻlim va ikkita qizim bor."
+      },
+      {
+        "english": "We have **bread** and **six eggs**.",
+        "uzbek": "Bizda non va oltita tuxum bor."
+      },
+      {
+        "english": "**Bukhara** is an old **town**.",
+        "uzbek": "Buxoro qadimiy shahar."
+      },
+      {
+        "english": "My **team is** very good.",
+        "uzbek": "Jamoam juda kuchli."
+      }
+    ],
+    "table": [
+      ["singular noun: one", "**a child**"],
+      ["plural noun: more", "**two children**"],
+      ["countable", "one pen, **three pens**"],
+      ["uncountable", "**water**, bread"],
+      ["proper: a name", "**Samarkand**"],
+      ["common: every one", "a **city**"],
+      ["abstract: an idea", "**honesty**"],
+      ["collective: a group", "**my family is**"]
+    ],
+    "choose": [
+      {
+        "sentence": "I live in ___.",
+        "options": ["Tashkent", "tashkent"],
+        "right": "Tashkent"
+      },
+      {
+        "sentence": "She has three ___.",
+        "options": ["child", "childs", "children"],
+        "right": "children"
+      },
+      {
+        "sentence": "We need ___ for the soup.",
+        "options": ["a water", "water"],
+        "right": "water"
+      },
+      {
+        "sentence": "He has ___.",
+        "options": ["two bags", "two bag"],
+        "right": "two bags"
+      },
+      {
+        "sentence": "___ is important in a family.",
+        "options": ["A honesty", "Honesty"],
+        "right": "Honesty"
+      },
+      {
+        "sentence": "My aunt has ___.",
+        "options": ["child", "a child"],
+        "right": "a child"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "a child",
+      "partOfSpeech": "singular noun",
+      "ipa": "/ə ˈtʃaɪld/",
+      "uzbek": "bitta bola",
+      "sentence": "I am sixteen. I am not a child.",
+      "sentenceUzbek": "Men oʻn olti yoshdaman. Bola emasman.",
+      "formInSentence": "a child",
+      "note": "One person or thing needs “a”, also when Uzbek has no “bitta”: I am not a child, not “I am not child”.",
+      "acceptedSentences": [
+        "I am sixteen years old. I am not a child.",
+        "I am sixteen, so I am not a child.",
+        "I am 16. I am not a child.",
+        "I am 16 years old. I am not a child."
+      ]
+    },
+    {
+      "word": "two children",
+      "partOfSpeech": "plural noun",
+      "ipa": "/tuː ˈtʃɪldrən/",
+      "uzbek": "ikkita bola",
+      "sentence": "My sister has two children.",
+      "sentenceUzbek": "Opamning ikkita bolasi bor.",
+      "formInSentence": "two children",
+      "note": "After a number, Uzbek has no “-lar”, but English needs the plural: two children, not “two child”.",
+      "acceptedSentences": [
+        "My sister has got two children.",
+        "My older sister has two children.",
+        "My big sister has two children."
+      ]
+    },
+    {
+      "word": "three pens",
+      "partOfSpeech": "countable noun",
+      "ipa": "/θriː ˈpenz/",
+      "uzbek": "uchta ruchka",
+      "sentence": "I have three pens in my bag.",
+      "sentenceUzbek": "Sumkamda uchta ruchka bor.",
+      "formInSentence": "three pens",
+      "note": "You can count pens, so the word gets “-s”: one pen, three pens, not “three pen”.",
+      "acceptedSentences": [
+        "There are three pens in my bag.",
+        "I have got three pens in my bag.",
+        "In my bag I have three pens."
+      ]
+    },
+    {
+      "word": "water",
+      "partOfSpeech": "uncountable noun",
+      "ipa": "/ˈwɔːtə/",
+      "uzbek": "suv",
+      "sentence": "Water is good for you.",
+      "sentenceUzbek": "Suv sogʻliq uchun foydali.",
+      "formInSentence": "water",
+      "note": "Water has no “a” and no number: some water, or two glasses of water, not “two waters”.",
+      "acceptedSentences": [
+        "Water is good for your health.",
+        "Water is good for health."
+      ]
+    },
+    {
+      "word": "Samarkand",
+      "partOfSpeech": "proper noun",
+      "ipa": "/ˈsæməkænd/",
+      "uzbek": "Samarqand",
+      "sentence": "Samarkand is very old.",
+      "sentenceUzbek": "Samarqand juda qadimiy.",
+      "formInSentence": "Samarkand",
+      "note": "A name always has a capital letter. In English this city is “Samarkand”, with “k” and not “q”.",
+      "acceptedSentences": [
+        "Samarkand is really old.",
+        "Samarkand is a very old city.",
+        "The city of Samarkand is very old.",
+        "Samarkand is very ancient."
+      ]
+    },
+    {
+      "word": "city",
+      "partOfSpeech": "common noun",
+      "ipa": "/ˈsɪti/",
+      "uzbek": "shahar",
+      "sentence": "My city is big and beautiful.",
+      "sentenceUzbek": "Mening shahrim katta va chiroyli.",
+      "formInSentence": "city",
+      "note": "The plural of “city” is “cities”. After a number say “two cities”, not “two city”.",
+      "acceptedSentences": [
+        "My city is large and beautiful.",
+        "My city is beautiful and big.",
+        "My city is big and pretty."
+      ]
+    },
+    {
+      "word": "honesty",
+      "partOfSpeech": "abstract noun",
+      "ipa": "/ˈɒnəsti/",
+      "uzbek": "halollik, rostgoʻylik",
+      "sentence": "Honesty is very important.",
+      "sentenceUzbek": "Halollik juda muhim.",
+      "formInSentence": "honesty",
+      "note": "You do not say the “h”: /ˈɒnəsti/. An idea like this has no “a” and no plural.",
+      "acceptedSentences": [
+        "Honesty is really important.",
+        "Honesty is a very important thing.",
+        "Honesty matters a lot."
+      ]
+    },
+    {
+      "word": "my family is",
+      "partOfSpeech": "collective noun",
+      "ipa": "/maɪ ˈfæmli ɪz/",
+      "uzbek": "(mening) oilam …",
+      "sentence": "My family is very big.",
+      "sentenceUzbek": "Mening oilam juda katta.",
+      "formInSentence": "my family is",
+      "note": "Uzbek has no word for “is” here. One family is one group, so it is “is”: my family is big.",
+      "acceptedSentences": [
+        "My family is really big.",
+        "My family is very large."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I have two children. They wake up early.",
+      "sentenceUzbek": "Ikkita bolam bor. Ular erta uygʻonadi.",
+      "acceptedSentences": [
+        "I have two children, and they wake up early.",
+        "I have got two children. They wake up early.",
+        "I have two children. They get up early."
+      ]
+    },
+    {
+      "sentence": "I drink water before breakfast.",
+      "sentenceUzbek": "Nonushtadan oldin suv ichaman.",
+      "acceptedSentences": [
+        "Before breakfast I drink water.",
+        "I drink some water before breakfast.",
+        "I have some water before breakfast."
+      ]
+    },
+    {
+      "sentence": "My family is happy about the news.",
+      "sentenceUzbek": "Oilam bu yangilikdan xursand.",
+      "acceptedSentences": [
+        "My family is happy about this news.",
+        "My family is happy with the news.",
+        "My family is glad about the news."
+      ]
+    }
+  ]
+}
