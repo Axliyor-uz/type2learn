@@ -1,0 +1,218 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "i-was-sleeping",
+  "title": "I was sleeping when you called",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "What was long, and what was short?",
+    "picture": "long-and-short",
+    "examples": [
+      {
+        "english": "I **was sleeping** at ten o’clock.",
+        "uzbek": "Soat oʻnda uxlayotgan edim."
+      },
+      {
+        "english": "I **was sleeping when** you **called**.",
+        "uzbek": "Siz qoʻngʻiroq qilganingizda uxlayotgan edim."
+      },
+      {
+        "english": "**While** she **was cooking**, we **were reading**.",
+        "uzbek": "U ovqat pishirayotganda, biz kitob oʻqiyotgan edik."
+      },
+      {
+        "english": "**Were** you **sleeping** when I came?",
+        "uzbek": "Men kelganimda uxlayotganmidingiz?"
+      }
+    ],
+    "table": [
+      ["past continuous: long", "I **was sleeping**"],
+      ["we, you, they", "they **were sleeping**"],
+      ["two long things", "**while** she was cooking"],
+      ["one short thing", "**when** you called"]
+    ],
+    "choose": [
+      {
+        "sentence": "I ___ dinner when you called.",
+        "options": ["was cooking", "cooked", "am cooking"],
+        "right": "was cooking"
+      },
+      {
+        "sentence": "They ___ football when it got dark.",
+        "options": ["was playing", "were playing"],
+        "right": "were playing"
+      },
+      {
+        "sentence": "We were watching TV when the lights ___.",
+        "options": ["were going out", "went out"],
+        "right": "went out"
+      },
+      {
+        "sentence": "___ I was working, my son was drawing.",
+        "options": ["While", "Until"],
+        "right": "While"
+      },
+      {
+        "sentence": "What ___ at eight last night?",
+        "options": ["did you doing", "were you doing"],
+        "right": "were you doing"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "was sleeping",
+      "partOfSpeech": "past continuous",
+      "ipa": "/wəz ˈsliːpɪŋ/",
+      "uzbek": "uxlayotgan edim",
+      "sentence": "I was sleeping when the phone rang.",
+      "sentenceUzbek": "Telefon jiringlaganda uxlayotgan edim.",
+      "formInSentence": "was sleeping",
+      "note": "“Uxlayotgan edim” is “I was sleeping”: it was going on. “Uxladim” is “I slept”: it is finished.",
+      "acceptedSentences": [
+        "When the phone rang, I was sleeping.",
+        "I was sleeping when my phone rang.",
+        "I was sleeping when the telephone rang."
+      ]
+    },
+    {
+      "word": "were watching",
+      "partOfSpeech": "past continuous",
+      "ipa": "/wə ˈwɒtʃɪŋ/",
+      "uzbek": "(biz) koʻrayotgan edik",
+      "sentence": "We were watching a film at nine last night.",
+      "sentenceUzbek": "Kecha kechqurun soat toʻqqizda film koʻrayotgan edik.",
+      "formInSentence": "were watching",
+      "note": "“I, he, she, it” go with “was”, but “we, you, they” go with “were”: we were watching.",
+      "acceptedSentences": [
+        "We were watching a movie at nine last night.",
+        "At nine last night we were watching a film.",
+        "Last night at nine we were watching a film.",
+        "We were watching a film at nine yesterday evening."
+      ]
+    },
+    {
+      "word": "was not listening",
+      "partOfSpeech": "past continuous",
+      "ipa": "/wəz nɒt ˈlɪsnɪŋ/",
+      "uzbek": "(u) tinglamayotgan edi",
+      "sentence": "He was not listening to the teacher.",
+      "sentenceUzbek": "U oʻqituvchini tinglamayotgan edi.",
+      "formInSentence": "was not listening",
+      "note": "“Oʻqituvchini tinglamoq” needs “to” in English: listen to the teacher, not “listen the teacher”.",
+      "acceptedSentences": [
+        "She was not listening to the teacher.",
+        "He was not listening to his teacher.",
+        "She was not listening to her teacher."
+      ]
+    },
+    {
+      "word": "were you doing",
+      "partOfSpeech": "past continuous",
+      "ipa": "/wə ju ˈduːɪŋ/",
+      "uzbek": "(nima) qilayotgan edingiz?",
+      "sentence": "What were you doing in the kitchen?",
+      "sentenceUzbek": "Oshxonada nima qilayotgan edingiz?",
+      "formInSentence": "were you doing",
+      "note": "In a question “were” goes before “you”: What were you doing? Not “What you were doing?”",
+      "acceptedSentences": [
+        "What were you doing there in the kitchen?",
+        "What were you doing when you were in the kitchen?"
+      ]
+    },
+    {
+      "word": "was raining",
+      "partOfSpeech": "past continuous",
+      "ipa": "/wəz ˈreɪnɪŋ/",
+      "uzbek": "yomgʻir yogʻayotgan edi",
+      "sentence": "It was raining in the morning.",
+      "sentenceUzbek": "Ertalab yomgʻir yogʻayotgan edi.",
+      "formInSentence": "was raining",
+      "note": "English says “it was raining”, and there is no word for “yogʻmoq” there. Do not forget “it”.",
+      "acceptedSentences": [
+        "In the morning it was raining.",
+        "It was raining this morning.",
+        "This morning it was raining."
+      ]
+    },
+    {
+      "word": "while",
+      "partOfSpeech": "conjunction",
+      "ipa": "/waɪl/",
+      "uzbek": "…ayotganda, …ayotgan paytda",
+      "sentence": "My sister was singing while I was cooking.",
+      "sentenceUzbek": "Men ovqat pishirayotganimda, opam kuylayotgan edi.",
+      "formInSentence": "while",
+      "note": "“While” is for something long: while I was cooking. For something short say “when”.",
+      "acceptedSentences": [
+        "While I was cooking, my sister was singing.",
+        "My older sister was singing while I was cooking.",
+        "While I was cooking, my older sister was singing.",
+        "When I was cooking, my sister was singing.",
+        "My sister was singing when I was cooking."
+      ]
+    },
+    {
+      "word": "when you called",
+      "partOfSpeech": "when + past simple",
+      "ipa": "/wen ju ˈkɔːld/",
+      "uzbek": "siz qoʻngʻiroq qilganingizda",
+      "sentence": "I was driving when you called.",
+      "sentenceUzbek": "Siz qoʻngʻiroq qilganingizda mashina haydayotgan edim.",
+      "formInSentence": "when you called",
+      "note": "The call is short, so it is “called”: when you called, not “when you were calling”.",
+      "acceptedSentences": [
+        "When you called, I was driving.",
+        "I was driving a car when you called.",
+        "I was driving when you called me.",
+        "I was driving when you phoned.",
+        "When you phoned, I was driving."
+      ]
+    },
+    {
+      "word": "when I met",
+      "partOfSpeech": "when + past simple",
+      "ipa": "/wen aɪ ˈmet/",
+      "uzbek": "men uchratganimda",
+      "sentence": "She was waiting for a taxi when I met her.",
+      "sentenceUzbek": "Men uni uchratganimda, u taksi kutayotgan edi.",
+      "formInSentence": "when",
+      "note": "“Kutmoq” needs “for” in English: she was waiting for a taxi, not “waiting a taxi”.",
+      "acceptedSentences": [
+        "When I met her, she was waiting for a taxi.",
+        "He was waiting for a taxi when I met him.",
+        "When I met him, he was waiting for a taxi."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "What were you doing when the guests came?",
+      "sentenceUzbek": "Mehmonlar kelganda nima qilayotgan edingiz?",
+      "acceptedSentences": [
+        "When the guests came, what were you doing?",
+        "What were you doing when the guests arrived?",
+        "What were you doing when your guests came?"
+      ]
+    },
+    {
+      "sentence": "It was raining, so nobody was at the bus stop.",
+      "sentenceUzbek": "Yomgʻir yogʻayotgan edi, shuning uchun avtobus bekatida hech kim yoʻq edi.",
+      "acceptedSentences": [
+        "It was raining, so there was nobody at the bus stop.",
+        "Nobody was at the bus stop because it was raining.",
+        "It was raining, so there was no one at the bus stop."
+      ]
+    },
+    {
+      "sentence": "My phone rang while we were testing the app.",
+      "sentenceUzbek": "Biz ilovani sinab koʻrayotganimizda telefonim jiringladi.",
+      "acceptedSentences": [
+        "While we were testing the app, my phone rang.",
+        "My phone rang when we were testing the app.",
+        "When we were testing the app, my phone rang."
+      ]
+    }
+  ]
+}

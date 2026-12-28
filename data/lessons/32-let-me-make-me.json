@@ -1,0 +1,218 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "let-me-make-me",
+  "title": "let me help, make me laugh",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "Who lets, who makes, who helps?",
+    "picture": "let-make-help",
+    "examples": [
+      {
+        "english": "My parents **let me go** to the party.",
+        "uzbek": "Ota-onam bayramga borishimga ruxsat berishdi."
+      },
+      {
+        "english": "This song **makes me cry**.",
+        "uzbek": "Bu qoʻshiq meni yigʻlatadi."
+      },
+      {
+        "english": "**Let’s** eat. Dinner is ready.",
+        "uzbek": "Keling, ovqatlanaylik. Kechki ovqat tayyor."
+      },
+      {
+        "english": "I **want him to help** us.",
+        "uzbek": "Men uning bizga yordam berishini xohlayman."
+      }
+    ],
+    "table": [
+      ["it is OK", "**let** him go"],
+      ["we do it together", "**let’s** go"],
+      ["you must, or it causes it", "**make** him go"],
+      ["with or without “to”", "**help** him go, **help** him to go"],
+      ["verb + object + infinitive", "**want** him **to go**, **ask** him **to go**"],
+      ["base verb: no “to”", "let me **go**, make me **go**"]
+    ],
+    "choose": [
+      {
+        "sentence": "The film made me ___.",
+        "options": ["to cry", "cry"],
+        "right": "cry"
+      },
+      {
+        "sentence": "My father does not let me ___ at night.",
+        "options": ["drive", "to drive"],
+        "right": "drive"
+      },
+      {
+        "sentence": "I want ___ to me.",
+        "options": ["that you listen", "you to listen"],
+        "right": "you to listen"
+      },
+      {
+        "sentence": "___ go to the park together.",
+        "options": ["Let’s", "Let"],
+        "right": "Let’s"
+      },
+      {
+        "sentence": "The teacher told us ___ quiet.",
+        "options": ["be", "to be"],
+        "right": "to be"
+      },
+      {
+        "sentence": "Can you help me ___ this door?",
+        "options": ["open", "opening"],
+        "right": "open"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "let me",
+      "partOfSpeech": "let + object + verb",
+      "ipa": "/ˈlet mi/",
+      "uzbek": "keling, (men) …ay",
+      "sentence": "Let me carry your bag.",
+      "sentenceUzbek": "Keling, sumkangizni koʻtarib beray.",
+      "formInSentence": "let me",
+      "note": "“Koʻtarib beray” is “let me carry”. There is no “to” after “let”: not “let me to carry”.",
+      "acceptedSentences": [
+        "Let me carry your bag for you.",
+        "Let me take your bag.",
+        "Let me take your bag for you."
+      ]
+    },
+    {
+      "word": "let’s",
+      "partOfSpeech": "let’s + verb",
+      "ipa": "/lets/",
+      "uzbek": "keling, (biz) …aylik",
+      "sentence": "Let’s meet at the station at six.",
+      "sentenceUzbek": "Keling, soat oltida vokzalda uchrashaylik.",
+      "formInSentence": "let’s",
+      "note": "“Let’s” is “let us”: you and I do it together. “Lets” without the sign is another word: he lets me go.",
+      "acceptedSentences": [
+        "Let’s meet at six at the station.",
+        "Let’s meet at the station at six o’clock.",
+        "Let’s meet at the train station at six."
+      ]
+    },
+    {
+      "word": "let him",
+      "partOfSpeech": "let + object + verb",
+      "ipa": "/ˈlet ɪm/",
+      "uzbek": "unga ruxsat bering (erkak)",
+      "sentence": "Your son is tired. Let him sleep.",
+      "sentenceUzbek": "Oʻgʻlingiz charchagan. Qoʻying, uxlasin.",
+      "formInSentence": "let him",
+      "note": "“Uxlasin” is “let him sleep”. For a girl say “let her sleep”.",
+      "acceptedSentences": [
+        "Let him sleep. Your son is tired.",
+        "Your son is tired, so let him sleep.",
+        "Your boy is tired. Let him sleep."
+      ]
+    },
+    {
+      "word": "made me laugh",
+      "partOfSpeech": "make + object + verb",
+      "ipa": "/meɪd mi ˈlɑːf/",
+      "uzbek": "meni kuldirdi",
+      "sentence": "Your story made me laugh.",
+      "sentenceUzbek": "Hikoyangiz meni kuldirdi.",
+      "formInSentence": "made me laugh",
+      "note": "“Kuldirdi” is one word, but English has two verbs: made me laugh, not “made me to laugh”.",
+      "acceptedSentences": [
+        "Your story really made me laugh.",
+        "The story you told made me laugh."
+      ]
+    },
+    {
+      "word": "make us",
+      "partOfSpeech": "make + object + verb",
+      "ipa": "/ˈmeɪk əs/",
+      "uzbek": "bizni majbur qiladi",
+      "sentence": "Our teachers make us read a lot.",
+      "sentenceUzbek": "Oʻqituvchilarimiz bizni koʻp oʻqishga majbur qiladi.",
+      "formInSentence": "make us",
+      "note": "“Oʻqishga majbur qiladi” has “-ga”, but English has no “to” here: they make us read.",
+      "acceptedSentences": [
+        "Our teachers make us read a great deal.",
+        "Our teachers make us read very much.",
+        "The teachers make us read a lot."
+      ]
+    },
+    {
+      "word": "help me carry",
+      "partOfSpeech": "help + object + verb",
+      "ipa": "/ˌhelp mi ˈkæri/",
+      "uzbek": "menga koʻtarishga yordam …",
+      "sentence": "Can you help me carry these boxes?",
+      "sentenceUzbek": "Bu qutilarni koʻtarishga yordam bera olasizmi?",
+      "formInSentence": "help me carry",
+      "note": "After “help” both are right: help me carry, and help me to carry.",
+      "acceptedSentences": [
+        "Can you help me to carry these boxes?",
+        "Could you help me carry these boxes?",
+        "Could you help me to carry these boxes?"
+      ]
+    },
+    {
+      "word": "asked me to",
+      "partOfSpeech": "ask + object + infinitive",
+      "ipa": "/ˈɑːskt mi tə/",
+      "uzbek": "mendan … soʻradi",
+      "sentence": "My neighbour asked me to feed her cat.",
+      "sentenceUzbek": "Qoʻshnim mendan mushugiga ovqat berishimni soʻradi.",
+      "formInSentence": "asked me to",
+      "note": "“Mendan soʻradi” has “-dan”, but English has no “from”: she asked me, not “asked from me”.",
+      "acceptedSentences": [
+        "My neighbour asked me to feed his cat.",
+        "My neighbour asked me to feed the cat.",
+        "My neighbour asked me to give her cat some food."
+      ]
+    },
+    {
+      "word": "want you to",
+      "partOfSpeech": "want + object + infinitive",
+      "ipa": "/ˈwɒnt ju tə/",
+      "uzbek": "…ishingizni xohlayman",
+      "sentence": "I want you to come to my birthday party.",
+      "sentenceUzbek": "Tugʻilgan kun bazmimga kelishingizni xohlayman.",
+      "formInSentence": "want you to",
+      "note": "“Kelishingizni xohlayman” is “I want you to come”, not “I want that you come”.",
+      "acceptedSentences": [
+        "I want you to come to my birthday.",
+        "I want you to be at my birthday party.",
+        "I want you to come to my birthday celebration."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "Let me try on this coat.",
+      "sentenceUzbek": "Bu paltoni kiyib koʻray.",
+      "acceptedSentences": [
+        "Let me try this coat on.",
+        "Please let me try on this coat.",
+        "Let me try on the coat."
+      ]
+    },
+    {
+      "sentence": "Loud music makes my headache worse. Let’s go.",
+      "sentenceUzbek": "Baland musiqa bosh ogʻrigʻimni kuchaytiradi. Keling, ketaylik.",
+      "acceptedSentences": [
+        "Loud music makes my headache worse, so let’s go.",
+        "Loud music makes my headache worse. Let’s leave."
+      ]
+    },
+    {
+      "sentence": "My uncle asked me to charge his laptop.",
+      "sentenceUzbek": "Amakim mendan noutbukini zaryadlashimni soʻradi.",
+      "acceptedSentences": [
+        "My uncle asked me to charge his laptop for him.",
+        "My uncle asked me to charge the laptop."
+      ]
+    }
+  ]
+}

@@ -12,12 +12,16 @@ import { HERE_THERE } from "./HereThere";
 import { HOW_MUCH } from "./HowMuch";
 import { IF_THEN } from "./IfThen";
 import { IN_ON_AT } from "./InOnAt";
+import { LET_MAKE_HELP } from "./LetMakeHelp";
+import { LONG_AND_SHORT } from "./LongAndShort";
 import { NOW_OR_PLANNED } from "./NowOrPlanned";
 import { ONE_CHILD } from "./OneChild";
 import { ONE_OF_MANY } from "./OneOfMany";
 import { Canvas, type Drawing } from "./parts";
 import { QUESTION_BLOCKS } from "./QuestionBlocks";
+import { REASON_RESULT } from "./ReasonResult";
 import { SHE_WORKS } from "./SheWorks";
+import { SURE_LINE } from "./SureLine";
 import { THREE_HOUSES } from "./ThreeHouses";
 
 /** The drawings by the name in “learn”. */
@@ -39,7 +43,11 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["ball-and-box", BALL_AND_BOX],
   ["days-line", DAYS_LINE],
   ["now-or-planned", NOW_OR_PLANNED],
+  ["long-and-short", LONG_AND_SHORT],
+  ["reason-result", REASON_RESULT],
   ["can-must-should", CAN_MUST_SHOULD],
+  ["sure-line", SURE_LINE],
+  ["let-make-help", LET_MAKE_HELP],
   ["if-then", IF_THEN],
 ]);
 

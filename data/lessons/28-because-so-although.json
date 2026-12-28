@@ -1,0 +1,231 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "because-so-although",
+  "title": "because, so, although",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "A reason, a result or a surprise?",
+    "picture": "reason-result",
+    "examples": [
+      {
+        "english": "I stayed at home **because** I was ill.",
+        "uzbek": "Kasal boʻlganim uchun uyda qoldim."
+      },
+      {
+        "english": "I was ill, **so** I stayed at home.",
+        "uzbek": "Kasal edim, shuning uchun uyda qoldim."
+      },
+      {
+        "english": "**Although** I was ill, I went to work.",
+        "uzbek": "Garchi kasal boʻlsam ham, ishga bordim."
+      },
+      {
+        "english": "**Despite** the rain, we went out.",
+        "uzbek": "Yomgʻirga qaramay, tashqariga chiqdik."
+      }
+    ],
+    "table": [
+      ["a reason", "**because**, **since** it rained"],
+      ["a result", "it rained, **so** I went home"],
+      ["what you want", "**so that** you can see"],
+      ["a surprise", "**although**, **though** it rained"],
+      ["a surprise + noun", "**despite**, **in spite of** the rain"],
+      ["immediately after", "**as soon as** it stops"]
+    ],
+    "choose": [
+      {
+        "sentence": "___ it was late, we were not tired.",
+        "options": ["Although", "Because"],
+        "right": "Although"
+      },
+      {
+        "sentence": "She was hungry, ___ she made a sandwich.",
+        "options": ["because", "so"],
+        "right": "so"
+      },
+      {
+        "sentence": "___ the cold, he swims in the river.",
+        "options": ["Despite", "Although", "Despite of"],
+        "right": "Despite"
+      },
+      {
+        "sentence": "Although he is rich, ___ happy.",
+        "options": ["but he is not", "he is not"],
+        "right": "he is not"
+      },
+      {
+        "sentence": "Speak louder ___ everybody can hear you.",
+        "options": ["so that", "because"],
+        "right": "so that"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "because",
+      "partOfSpeech": "conjunction",
+      "ipa": "/bɪˈkɒz/",
+      "uzbek": "chunki, …gani uchun",
+      "sentence": "We went home because it was getting dark.",
+      "sentenceUzbek": "Qorongʻi tushayotgani uchun uyga ketdik.",
+      "formInSentence": "because",
+      "note": "“Because” already says the reason, so there is no “that is why” after it.",
+      "acceptedSentences": [
+        "Because it was getting dark, we went home.",
+        "We went home since it was getting dark.",
+        "Since it was getting dark, we went home.",
+        "It was getting dark, so we went home."
+      ]
+    },
+    {
+      "word": "since",
+      "partOfSpeech": "conjunction",
+      "ipa": "/sɪns/",
+      "uzbek": "modomiki, …gan ekan",
+      "sentence": "Since you are here, let us start the lesson.",
+      "sentenceUzbek": "Modomiki shu yerda ekansiz, keling, darsni boshlaylik.",
+      "formInSentence": "since",
+      "note": "“Since” has two meanings: “…dan beri” (since Monday) and “modomiki” (since you are here).",
+      "acceptedSentences": [
+        "Since you are here, let us begin the lesson.",
+        "Because you are here, let us start the lesson.",
+        "You are here, so let us start the lesson.",
+        "Let us start the lesson, since you are here."
+      ]
+    },
+    {
+      "word": "so",
+      "partOfSpeech": "conjunction",
+      "ipa": "/səʊ/",
+      "uzbek": "shuning uchun",
+      "sentence": "The bus was full, so we took a taxi.",
+      "sentenceUzbek": "Avtobus toʻla edi, shuning uchun taksiga oʻtirdik.",
+      "formInSentence": "so",
+      "note": "After “because” comes the reason, and after “so” comes the result. Do not use both in one sentence.",
+      "acceptedSentences": [
+        "We took a taxi because the bus was full.",
+        "Because the bus was full, we took a taxi.",
+        "Since the bus was full, we took a taxi.",
+        "The bus was full, so we went by taxi."
+      ]
+    },
+    {
+      "word": "so that",
+      "partOfSpeech": "conjunction",
+      "ipa": "/ˈsəʊ ðət/",
+      "uzbek": "…ishi uchun, toki",
+      "sentence": "Open the window so that we can get some air.",
+      "sentenceUzbek": "Ozroq havo kirishi uchun derazani oching.",
+      "formInSentence": "so that",
+      "note": "“So” is a result, and “so that” is what you want. After it, “can” or “will” often comes.",
+      "acceptedSentences": [
+        "Open the window so that some air can come in.",
+        "Open the window so that we get some air.",
+        "Please open the window so that we can get some air.",
+        "Open the window so we can get some air."
+      ]
+    },
+    {
+      "word": "although",
+      "partOfSpeech": "conjunction",
+      "ipa": "/ɔːlˈðəʊ/",
+      "uzbek": "garchi … ham",
+      "sentence": "Although it rained, we went out because the children were bored.",
+      "sentenceUzbek": "Garchi yomgʻir yogʻgan boʻlsa ham, bolalar zerikkani uchun tashqariga chiqdik.",
+      "formInSentence": "although",
+      "note": "“Garchi … ham, lekin” has two words, but English has only one: no “but” after “although”.",
+      "acceptedSentences": [
+        "Though it rained, we went out because the children were bored.",
+        "Even though it rained, we went out because the children were bored.",
+        "Although it was raining, we went out because the children were bored.",
+        "Although it rained, we went outside because the children were bored.",
+        "Because the children were bored, we went out although it rained.",
+        "Despite the rain, we went out because the children were bored.",
+        "We went out because the children were bored, although it rained."
+      ]
+    },
+    {
+      "word": "despite",
+      "partOfSpeech": "preposition",
+      "ipa": "/dɪˈspaɪt/",
+      "uzbek": "…ga qaramay (d…)",
+      "sentence": "Despite the rain, we played football.",
+      "sentenceUzbek": "Yomgʻirga qaramay, futbol oʻynadik.",
+      "formInSentence": "despite",
+      "note": "There is no “of” after “despite”: despite the rain. But “in spite of the rain” has it.",
+      "acceptedSentences": [
+        "We played football despite the rain.",
+        "In spite of the rain, we played football.",
+        "We played football in spite of the rain.",
+        "Although it was raining, we played football."
+      ]
+    },
+    {
+      "word": "in spite of",
+      "partOfSpeech": "preposition",
+      "ipa": "/ɪn ˈspaɪt əv/",
+      "uzbek": "…ga qaramay (i…)",
+      "sentence": "In spite of the high price, he bought the car.",
+      "sentenceUzbek": "Narxi balandligiga qaramay, u mashinani sotib oldi.",
+      "formInSentence": "in spite of",
+      "note": "After “in spite of” comes a noun, and not a sentence: in spite of the price.",
+      "acceptedSentences": [
+        "He bought the car in spite of the high price.",
+        "Despite the high price, he bought the car.",
+        "He bought the car despite the high price.",
+        "Although the price was high, he bought the car.",
+        "In spite of the high price, she bought the car."
+      ]
+    },
+    {
+      "word": "as soon as",
+      "partOfSpeech": "conjunction",
+      "ipa": "/əz ˈsuːn əz/",
+      "uzbek": "…ishi bilan, …gan zahoti",
+      "sentence": "I will call you as soon as I arrive.",
+      "sentenceUzbek": "Yetib borishim bilan sizga qoʻngʻiroq qilaman.",
+      "formInSentence": "as soon as",
+      "note": "It is about the future, but there is no “will” after “as soon as”: as soon as I arrive.",
+      "acceptedSentences": [
+        "As soon as I arrive, I will call you.",
+        "I will phone you as soon as I arrive.",
+        "I will call you as soon as I get there.",
+        "As soon as I get there, I will call you."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I missed the lecture because I had a headache.",
+      "sentenceUzbek": "Boshim ogʻrigani uchun maʼruzani oʻtkazib yubordim.",
+      "acceptedSentences": [
+        "Because I had a headache, I missed the lecture.",
+        "I had a headache, so I missed the lecture.",
+        "I missed the lecture since I had a headache."
+      ]
+    },
+    {
+      "sentence": "Despite the price, she bought the coat.",
+      "sentenceUzbek": "Narxiga qaramay, u paltoni sotib oldi.",
+      "acceptedSentences": [
+        "In spite of the price, she bought the coat.",
+        "She bought the coat despite the price.",
+        "She bought the coat in spite of the price.",
+        "Despite the price, he bought the coat.",
+        "He bought the coat despite the price.",
+        "In spite of the price, he bought the coat."
+      ]
+    },
+    {
+      "sentence": "We will share the results as soon as we can.",
+      "sentenceUzbek": "Imkon topishimiz bilanoq natijalarni boʻlishamiz.",
+      "acceptedSentences": [
+        "As soon as we can, we will share the results.",
+        "We will share the results as soon as possible.",
+        "We will share our results as soon as we can."
+      ]
+    }
+  ]
+}
