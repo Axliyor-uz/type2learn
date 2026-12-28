@@ -66,10 +66,6 @@ const UNITS = [
 ];
 /** The units that are not there yet. Take a unit out when it is made. */
 const STILL_TO_MAKE: readonly string[] = [
-  "02-eight-kinds-of-words",
-  "04-one-child-two-children",
-  "08-this-that-there-is",
-  "13-do-you-like-tea",
   "18-some-any-much-many",
   "20-always-hardly-still",
   "23-too-hot-old-enough",
@@ -98,6 +94,11 @@ const STILL_TO_MAKE: readonly string[] = [
 const MADE = UNITS.filter((name) => !STILL_TO_MAKE.includes(name));
 /** The first six lessons are older than the rules for new units. */
 const OLD = ["daily-routine", "airport", "university-life", "talking-about-projects", "cv-and-experience", "job-interview"];
+/** The first grammar units came before the list of rules. */
+const BEFORE_RULES = [
+  "am-is-are", "i-work-she-works", "a-an-the", "in-on-at", "i-worked-i-went", "i-work-i-am-working",
+  "i-have-lived", "bigger-the-biggest", "will-going-to", "can-must-should", "if-it-rains",
+];
 const MOST_WORDS = 12;
 /** A longer answer to choose is wider than a phone. */
 const MOST_LETTERS = 30;
@@ -249,6 +250,19 @@ describe("the grammar rules", () => {
         const words = files.find(({ id }) => id === unit)?.items.map(({ word }) => word) ?? [];
         return forms.filter((form) => !words.includes(form)).map((form) => `${number}: “${form}” is not in ${unit}`);
       });
+    expect(missing).toEqual([]);
+  });
+
+  it("are in Learn with every word of their name, so a rule opens a page about it", () => {
+    const missing = files.flatMap(({ id, title, learn }) => {
+      if (!learn || BEFORE_RULES.includes(id)) return [];
+      const { question, examples, table = [], choose } = learn;
+      const texts = [title, question, ...examples.map(({ english }) => english), ...table.flat(), ...choose.flatMap((one) => [complete(one), ...one.options])];
+      const words = slug(withoutMarks(texts.join(" ").replaceAll("…", " "))).split("-");
+      return rules
+        .filter(({ unit }) => unit === id)
+        .flatMap(({ number, name }) => slug(name.replaceAll("…", " ")).split("-").filter((word) => !words.includes(word)).map((word) => `${number}: “${word}” is not in Learn of ${id}`));
+    });
     expect(missing).toEqual([]);
   });
 

@@ -32,6 +32,12 @@ describe("the drawings", () => {
     }
   });
 
+  it.each(units.filter(([, { picture }]) => picture !== "three-houses"))("of “%s” has no text that is too small", (_, { picture }) => {
+    const sizes = [...draw(picture, null).matchAll(/font-size="([\d.]+)"/g)].map(([, size]) => Number(size));
+    expect(sizes.length).toBeGreaterThan(0);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(14);
+  });
+
   it.each(units)("of “%s” says in words what it shows", (_, { picture }) => {
     expect(DRAWINGS.get(picture!)!.about).toMatch(/^[A-Z“].{20,}\.$/);
   });

@@ -1,0 +1,238 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "this-that-there-is",
+  "title": "this, that, there is",
+  "level": "A2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Here or there? One or many?",
+    "picture": "here-there",
+    "examples": [
+      {
+        "english": "**This** is my cup, and **that** is your cup.",
+        "uzbek": "Bu mening piyolam, ana u esa sizniki."
+      },
+      {
+        "english": "**These** eggs are fresh, but **those** eggs are old.",
+        "uzbek": "Bu tuxumlar yangi, ana u tuxumlar esa eski."
+      },
+      {
+        "english": "**There is** a cat in the garden.",
+        "uzbek": "Bogʻda mushuk bor."
+      },
+      {
+        "english": "**It is** cold, so I make tea for **myself**.",
+        "uzbek": "Havo sovuq, shuning uchun oʻzimga choy damlayman."
+      }
+    ],
+    "table": [
+      ["near", "**this** cup, **these** cups"],
+      ["far", "**that** cup, **those** cups"],
+      ["in a place", "**there is** one, **there are** two"],
+      ["weather, distance", "**it is** cold, **it is** far"],
+      ["reflexive pronoun", "I do it **myself**"]
+    ],
+    "choose": [
+      {
+        "sentence": "___ flowers are beautiful.",
+        "options": ["This", "These"],
+        "right": "These"
+      },
+      {
+        "sentence": "___ a hospital in our street.",
+        "options": ["Is", "There is"],
+        "right": "There is"
+      },
+      {
+        "sentence": "Look at ___ mountains over there.",
+        "options": ["those", "these"],
+        "right": "those"
+      },
+      {
+        "sentence": "___ seven days in a week.",
+        "options": ["There is", "There are"],
+        "right": "There are"
+      },
+      {
+        "sentence": "___ far from here to the river.",
+        "options": ["It is", "Is"],
+        "right": "It is"
+      },
+      {
+        "sentence": "I live alone, so I cook for ___.",
+        "options": ["me", "myself"],
+        "right": "myself"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "this",
+      "partOfSpeech": "demonstrative",
+      "ipa": "/ðɪs/",
+      "uzbek": "bu (birlik)",
+      "sentence": "This book is very interesting.",
+      "sentenceUzbek": "Bu kitob juda qiziq.",
+      "formInSentence": "this",
+      "note": "“This” is for one thing near you. For two or more things say “these”: these books.",
+      "acceptedSentences": [
+        "This is a very interesting book.",
+        "This book is really interesting.",
+        "This book is so interesting."
+      ]
+    },
+    {
+      "word": "that",
+      "partOfSpeech": "demonstrative",
+      "ipa": "/ðæt/",
+      "uzbek": "ana u, oʻsha (birlik)",
+      "sentence": "Who is that man over there?",
+      "sentenceUzbek": "Ana u kishi kim?",
+      "formInSentence": "that",
+      "note": "“U” alone is “he”, “she” or “it”, but “ana u” before a noun is “that”: that man.",
+      "acceptedSentences": [
+        "Who is that man?",
+        "Who is that man there?",
+        "Who is that guy over there?",
+        "Who is that person over there?",
+        "Who is that person?"
+      ]
+    },
+    {
+      "word": "these",
+      "partOfSpeech": "demonstrative",
+      "ipa": "/ðiːz/",
+      "uzbek": "bu (koʻplik)",
+      "sentence": "These apples are very sweet.",
+      "sentenceUzbek": "Bu olmalar juda shirin.",
+      "formInSentence": "these",
+      "note": "“Bu” is “this” for one thing and “these” for many: this apple, these apples.",
+      "acceptedSentences": [
+        "These apples are really sweet.",
+        "These are very sweet apples.",
+        "These apples are so sweet."
+      ]
+    },
+    {
+      "word": "those",
+      "partOfSpeech": "demonstrative",
+      "ipa": "/ðəʊz/",
+      "uzbek": "ana u, oʻsha (koʻplik)",
+      "sentence": "Those houses are very old.",
+      "sentenceUzbek": "Ana u uylar juda eski.",
+      "formInSentence": "those",
+      "note": "“Those” needs a plural noun and “are”: those houses are old, not “those house is old”.",
+      "acceptedSentences": [
+        "Those houses are really old.",
+        "Those are very old houses.",
+        "Those houses over there are very old.",
+        "Those houses there are very old."
+      ]
+    },
+    {
+      "word": "there is",
+      "partOfSpeech": "there is + one",
+      "ipa": "/ðeər ˈɪz/",
+      "uzbek": "(biror joyda) … bor (birlik)",
+      "sentence": "There is a park near my house.",
+      "sentenceUzbek": "Uyim yonida bitta park bor.",
+      "formInSentence": "there is",
+      "note": "“Uyim yonida park bor” starts with “there is” in English, not “Near my house is park”.",
+      "acceptedSentences": [
+        "There is a park near my home.",
+        "There is one park near my house.",
+        "There is a park next to my house.",
+        "There is a park close to my house.",
+        "Near my house there is a park.",
+        "There is a park by my house."
+      ]
+    },
+    {
+      "word": "there are",
+      "partOfSpeech": "there are + many",
+      "ipa": "/ðeər ˈɑː/",
+      "uzbek": "(biror joyda) … bor (koʻplik)",
+      "sentence": "There are three schools in this street.",
+      "sentenceUzbek": "Bu koʻchada uchta maktab bor.",
+      "formInSentence": "there are",
+      "note": "After “uchta” Uzbek has no plural, but English has two plurals here: there are three schools.",
+      "acceptedSentences": [
+        "There are three schools on this street.",
+        "In this street there are three schools.",
+        "On this street there are three schools.",
+        "This street has three schools."
+      ]
+    },
+    {
+      "word": "it is far",
+      "partOfSpeech": "“it” for distance",
+      "ipa": "/ɪt ɪz ˈfɑː/",
+      "uzbek": "uzoq (masofa)",
+      "sentence": "It is far from my house to the school.",
+      "sentenceUzbek": "Uyimdan maktabgacha uzoq.",
+      "formInSentence": "it is far",
+      "note": "Do not forget “it”: it is far, not “is far”. The same with weather and time: it is cold, it is late.",
+      "acceptedSentences": [
+        "It is far from my home to the school.",
+        "It is far from my house to school.",
+        "It is far from my home to school.",
+        "It is far to school from my house."
+      ]
+    },
+    {
+      "word": "myself",
+      "partOfSpeech": "reflexive pronoun",
+      "ipa": "/maɪˈself/",
+      "uzbek": "oʻzim, oʻzimni, oʻzimga",
+      "sentence": "I cook dinner myself.",
+      "sentenceUzbek": "Kechki ovqatni oʻzim pishiraman.",
+      "formInSentence": "myself",
+      "note": "“Oʻzim” is one word in English too: myself, not “my self”. “Oʻzi” is “himself” or “herself”.",
+      "acceptedSentences": [
+        "I make dinner myself.",
+        "I cook my dinner myself.",
+        "I myself cook dinner.",
+        "I cook the dinner myself."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "There is no salt in this soup.",
+      "sentenceUzbek": "Bu shoʻrvada tuz yoʻq.",
+      "acceptedSentences": [
+        "There is not any salt in this soup.",
+        "This soup has no salt in it.",
+        "This soup has no salt.",
+        "There is no salt in the soup."
+      ]
+    },
+    {
+      "sentence": "That man is our neighbour.",
+      "sentenceUzbek": "Ana u kishi bizning qoʻshnimiz.",
+      "acceptedSentences": [
+        "That man is our neighbor.",
+        "That man over there is our neighbour.",
+        "That person is our neighbour."
+      ]
+    },
+    {
+      "sentence": "There are two guests in the kitchen.",
+      "sentenceUzbek": "Oshxonada ikkita mehmon bor.",
+      "acceptedSentences": [
+        "In the kitchen there are two guests.",
+        "There are two guests in our kitchen."
+      ]
+    },
+    {
+      "sentence": "These carrots are for the soup.",
+      "sentenceUzbek": "Bu sabzilar shoʻrva uchun.",
+      "acceptedSentences": [
+        "These are the carrots for the soup.",
+        "These carrots are for soup.",
+        "These carrots are for making soup."
+      ]
+    }
+  ]
+}
