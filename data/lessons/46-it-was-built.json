@@ -1,0 +1,217 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "it-was-built",
+  "title": "It was built in 1420",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Who did it, or what was done?",
+    "picture": "builder-building",
+    "examples": [
+      {
+        "english": "My father **built** this house.",
+        "uzbek": "Bu uyni otam qurgan."
+      },
+      {
+        "english": "This house **was built** in 1990.",
+        "uzbek": "Bu uy 1990-yilda qurilgan."
+      },
+      {
+        "english": "Rice **is grown** in Khorezm.",
+        "uzbek": "Xorazmda sholi yetishtiriladi."
+      },
+      {
+        "english": "I **had** my car **washed** yesterday.",
+        "uzbek": "Kecha mashinamni yuvdirdim."
+      }
+    ],
+    "table": [
+      ["active voice: who does it", "he **wrote** the book"],
+      ["passive voice: always", "cars **are sold** here"],
+      ["passive voice: past", "it **was built** in 1420"],
+      ["passive, until now", "it **has been repaired**"],
+      ["passive, future", "it **will be opened**"],
+      ["passive, and who", "it **was written by** her"],
+      ["causative: something done", "I **had my hair cut**"]
+    ],
+    "choose": [
+      {
+        "sentence": "This mosque ___ in 1580.",
+        "options": ["built", "was built"],
+        "right": "was built"
+      },
+      {
+        "sentence": "My uncle is a builder. He ___ our school.",
+        "options": ["built", "was built"],
+        "right": "built"
+      },
+      {
+        "sentence": "English ___ all over the world.",
+        "options": ["is speaking", "is spoken"],
+        "right": "is spoken"
+      },
+      {
+        "sentence": "This letter was written ___ a child.",
+        "options": ["by", "from"],
+        "right": "by"
+      },
+      {
+        "sentence": "My hair is too long. I must have it ___.",
+        "options": ["to cut", "cut"],
+        "right": "cut"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "was built",
+      "partOfSpeech": "passive, past",
+      "ipa": "/wəz ˈbɪlt/",
+      "uzbek": "qurilgan",
+      "sentence": "This madrasa was built in 1420.",
+      "sentenceUzbek": "Bu madrasa 1420-yilda qurilgan.",
+      "formInSentence": "was built",
+      "note": "“Qurilgan” is one word, but English has two: was built. Do not forget “was”.",
+      "acceptedSentences": [
+        "This madrasah was built in 1420.",
+        "The madrasa was built in 1420.",
+        "In 1420 this madrasa was built."
+      ]
+    },
+    {
+      "word": "is made",
+      "partOfSpeech": "passive, present",
+      "ipa": "/ɪz ˈmeɪd/",
+      "uzbek": "tayyorlanadi",
+      "sentence": "Cheese is made from milk.",
+      "sentenceUzbek": "Pishloq sutdan tayyorlanadi.",
+      "formInSentence": "is made",
+      "note": "“Tayyorlaydi” is “makes”, and “tayyorlanadi” is “is made”. The Uzbek “-n-” or “-l-” is “is” here.",
+      "acceptedSentences": [
+        "Cheese is made with milk.",
+        "Cheese is made out of milk.",
+        "Cheese is made using milk."
+      ]
+    },
+    {
+      "word": "are sold",
+      "partOfSpeech": "passive, present",
+      "ipa": "/ə ˈsəʊld/",
+      "uzbek": "sotiladi",
+      "sentence": "Tickets are sold at the station.",
+      "sentenceUzbek": "Chiptalar vokzalda sotiladi.",
+      "formInSentence": "are sold",
+      "note": "Tickets do not sell anything. Somebody sells them, so “tickets are sold”, not “tickets sell”.",
+      "acceptedSentences": [
+        "The tickets are sold at the station.",
+        "Tickets are sold at the train station.",
+        "Tickets are sold at the railway station."
+      ]
+    },
+    {
+      "word": "was written by",
+      "partOfSpeech": "passive, and who did it",
+      "ipa": "/wəz ˈrɪtn baɪ/",
+      "uzbek": "… tomonidan yozilgan",
+      "sentence": "This song was written by a young singer.",
+      "sentenceUzbek": "Bu qoʻshiq yosh xonanda tomonidan yozilgan.",
+      "formInSentence": "was written by",
+      "note": "“Tomonidan” is “by”, not “from”, and it goes before the person: by a young singer.",
+      "acceptedSentences": [
+        "The song was written by a young singer.",
+        "This song was written by the young singer.",
+        "A young singer wrote this song."
+      ]
+    },
+    {
+      "word": "has been repaired",
+      "partOfSpeech": "passive, present perfect",
+      "ipa": "/həz bɪn rɪˈpeəd/",
+      "uzbek": "(endi) taʼmirlandi",
+      "sentence": "The road has been repaired. We can use it now.",
+      "sentenceUzbek": "Yoʻl taʼmirlandi. Endi undan foydalansak boʻladi.",
+      "formInSentence": "has been repaired",
+      "note": "Do not forget “been”: “has repaired” is “taʼmirladi”, and “has been repaired” is “taʼmirlandi”.",
+      "acceptedSentences": [
+        "The road has been repaired. Now we can use it.",
+        "The road has been repaired, so we can use it now.",
+        "The road has been repaired, and we can use it now.",
+        "The road has been repaired, so now we can use it."
+      ]
+    },
+    {
+      "word": "will be opened",
+      "partOfSpeech": "passive, future",
+      "ipa": "/wɪl bi ˈəʊpənd/",
+      "uzbek": "(… tomonidan) ochiladi",
+      "sentence": "The new bridge will be opened by the mayor tomorrow.",
+      "sentenceUzbek": "Yangi koʻprik ertaga hokim tomonidan ochiladi.",
+      "formInSentence": "will be opened",
+      "note": "After “will” comes “be”, and then the third form: will be opened, will be built, will be sold.",
+      "acceptedSentences": [
+        "Tomorrow the new bridge will be opened by the mayor.",
+        "The new bridge will be opened tomorrow by the mayor.",
+        "The new bridge will be opened by the governor tomorrow."
+      ]
+    },
+    {
+      "word": "wrote",
+      "partOfSpeech": "active, past",
+      "ipa": "/rəʊt/",
+      "uzbek": "yozgan (oʻzi)",
+      "sentence": "Navoi wrote this poem.",
+      "sentenceUzbek": "Bu sheʼrni Navoiy yozgan.",
+      "formInSentence": "wrote",
+      "note": "In Uzbek the poem can be first: “sheʼrni Navoiy yozgan”. In English the writer is first.",
+      "acceptedSentences": [
+        "Navoiy wrote this poem.",
+        "This poem was written by Navoi.",
+        "This poem was written by Navoiy.",
+        "It was Navoi who wrote this poem."
+      ]
+    },
+    {
+      "word": "had my hair cut",
+      "partOfSpeech": "have + something + done",
+      "ipa": "/ˌhæd maɪ ˈheə kʌt/",
+      "uzbek": "sochimni oldirdim",
+      "sentence": "I had my hair cut at the new salon.",
+      "sentenceUzbek": "Yangi salonda sochimni oldirdim.",
+      "formInSentence": "had my hair cut",
+      "note": "“Oldirdim” means that somebody else did it: I had my hair cut. “I cut my hair” is “oʻzim oldim”.",
+      "acceptedSentences": [
+        "I had my hair cut in the new salon.",
+        "I had my hair cut at a new salon.",
+        "At the new salon I had my hair cut."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "The prescription was written by a young doctor.",
+      "sentenceUzbek": "Retsept yosh shifokor tomonidan yozilgan.",
+      "acceptedSentences": [
+        "This prescription was written by a young doctor.",
+        "The prescription was written by the young doctor.",
+        "A young doctor wrote the prescription."
+      ]
+    },
+    {
+      "sentence": "Bread and soup are sold here.",
+      "sentenceUzbek": "Bu yerda non va shoʻrva sotiladi.",
+      "acceptedSentences": [
+        "Here bread and soup are sold.",
+        "Soup and bread are sold here."
+      ]
+    },
+    {
+      "sentence": "My laptop has already been repaired.",
+      "sentenceUzbek": "Noutbukim allaqachon taʼmirlangan.",
+      "acceptedSentences": [
+        "My laptop has been repaired already.",
+        "The laptop has already been repaired."
+      ]
+    }
+  ]
+}

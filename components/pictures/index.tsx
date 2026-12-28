@@ -3,6 +3,7 @@ import { ADVERB_PLACES } from "./AdverbPlaces";
 import { AM_IS_ARE } from "./AmIsAre";
 import { BALL_AND_BOX } from "./BallAndBox";
 import { BORROW_LEND } from "./BorrowLend";
+import { BUILDER_BUILDING } from "./BuilderBuilding";
 import { CAN_MUST_SHOULD } from "./CanMustShould";
 import { DAYS_LINE } from "./DaysLine";
 import { DOT_GROUPS } from "./DotGroups";
@@ -12,6 +13,7 @@ import { FINISHED_TIME } from "./FinishedTime";
 import { HAVE_LIVED } from "./HaveLived";
 import { HERE_THERE } from "./HereThere";
 import { HOW_MUCH } from "./HowMuch";
+import { ICE_SEA_EXAM } from "./IceSeaExam";
 import { IF_THEN } from "./IfThen";
 import { IN_ON_AT } from "./InOnAt";
 import { LAMP_BLOCKS } from "./LampBlocks";
@@ -23,10 +25,12 @@ import { ONE_OF_MANY } from "./OneOfMany";
 import { Canvas, type Drawing } from "./parts";
 import { QUESTION_BLOCKS } from "./QuestionBlocks";
 import { REASON_RESULT } from "./ReasonResult";
+import { RING_AROUND_ONE } from "./RingAroundOne";
 import { SHE_WORKS } from "./SheWorks";
 import { SURE_LINE } from "./SureLine";
 import { THREE_CARDS } from "./ThreeCards";
 import { THREE_HOUSES } from "./ThreeHouses";
+import { THREE_TIME_LINES } from "./ThreeTimeLines";
 import { TRAIN_FIRST } from "./TrainFirst";
 import { TWO_BASKETS } from "./TwoBaskets";
 import { VILLAGE_AND_SNOW } from "./VillageAndSnow";
@@ -65,6 +69,10 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["wrong-words", WRONG_WORDS],
   ["train-first", TRAIN_FIRST],
   ["three-cards", THREE_CARDS],
+  ["three-time-lines", THREE_TIME_LINES],
+  ["builder-building", BUILDER_BUILDING],
+  ["ice-sea-exam", ICE_SEA_EXAM],
+  ["ring-around-one", RING_AROUND_ONE],
 ]);
 
 /** Draws nothing when it does not know the name. With a question, it marks the parts that explain the answer. */
