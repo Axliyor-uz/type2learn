@@ -208,8 +208,7 @@
       "sentenceUzbek": "Avtobusdan qayerda tushasiz?",
       "acceptedSentences": [
         "Where do you usually get off the bus?",
-        "Where do you get off your bus?",
-        "Where do you leave the bus?"
+        "Where do you get off your bus?"
       ]
     },
     {
@@ -217,7 +216,7 @@
       "sentenceUzbek": "Amakivachchangiz inglizcha gapiradi, shunday emasmi?",
       "acceptedSentences": [
         "Your cousin speaks English, doesn’t she?",
-        "Your cousin speaks in English, doesn’t he?"
+        "Your cousin speaks the English language, doesn’t he?"
       ]
     },
     {

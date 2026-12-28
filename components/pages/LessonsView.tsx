@@ -5,7 +5,9 @@ import { Card } from "@astryxdesign/core/Card";
 import { ClickableCard } from "@astryxdesign/core/ClickableCard";
 import { Icon } from "@astryxdesign/core/Icon";
 import { useState } from "react";
+import { create } from "zustand";
 import { ButtonLink } from "@/components/Button";
+import { Choice } from "@/components/Choice";
 import { useLessons } from "@/components/LessonsProvider";
 import { ModeLink } from "@/components/ModeLink";
 import { usePhone } from "@/hooks/useTouch";
@@ -13,32 +15,43 @@ import { cx } from "@/lib/cx";
 import { firstWords, practiceHref } from "@/lib/lessons";
 import { MODE_INFO, pageInfo } from "@/lib/modes";
 import { finishedModes, isLearned, openRound, suggestNext, type Progress } from "@/lib/progress";
-import { LEVELS, MODES, type Lesson, type Mode } from "@/lib/types";
+import { LEVELS, MODES, type Lesson, type Mode, type Topic } from "@/lib/types";
 import { useSavedDataReady } from "@/store/hydration";
 import { useProgress } from "@/store/progress";
+
+const TOPIC_CHOICES: { value: Topic | "all"; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "words", label: "Words" },
+  { value: "grammar", label: "Grammar" },
+];
+/** Only in memory: after a lesson, Back shows the same list again. */
+const useChosen = create<{ topic: Topic | "all" }>(() => ({ topic: "all" }));
 
 export function LessonsView() {
   const ready = useSavedDataReady();
   const lessons = useLessons();
   const progress = useProgress();
   const phone = usePhone();
+  const { topic } = useChosen();
   if (!ready) return <div aria-busy className="min-h-96" />;
 
   const next = suggestNext(progress, lessons).lesson;
+  const chosen = lessons.filter((lesson) => topic === "all" || (lesson.topic ?? "words") === topic);
   const groups = [
-    { title: "Your exercises", lessons: lessons.filter((lesson) => lesson.imported) },
+    { title: "Your exercises", lessons: chosen.filter((lesson) => lesson.imported) },
     // The course gets harder, so every level is one part of it.
     ...LEVELS.map((level) => ({
       title: level,
-      lessons: lessons.filter((lesson) => !lesson.imported && lesson.level === level),
+      lessons: chosen.filter((lesson) => !lesson.imported && lesson.level === level),
     })),
   ].filter((group) => group.lessons.length > 0);
   return (
-    <div className="mt-8 animate-open space-y-12">
+    <div className="mt-8 animate-open space-y-12 phone:space-y-8">
+      <Choice label="Lessons about" hideLabel value={topic} options={TOPIC_CHOICES} onChange={(value) => useChosen.setState({ topic: value })} />
       {groups.map((group) => (
         <section key={group.title}>
           <h2 className="mb-4 text-xl font-semibold">
-            {group.title} <Units lessons={group.lessons} />
+            {group.title} {topic === "all" && <Units lessons={group.lessons} />}
           </h2>
           <ul className={phone ? "grid items-start gap-3 sm:grid-cols-2" : "grid gap-5 md:grid-cols-2 xl:grid-cols-3"}>
             {group.lessons.map((lesson) => (

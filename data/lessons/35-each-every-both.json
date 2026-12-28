@@ -177,7 +177,6 @@
       "formInSentence": "either today or tomorrow",
       "note": "“Yo …, yo …” has one word two times, but English has two words: either today or tomorrow.",
       "acceptedSentences": [
-        "We can either meet today or tomorrow.",
         "We could meet either today or tomorrow.",
         "We may meet either today or tomorrow.",
         "Either today or tomorrow we can meet."
@@ -195,8 +194,7 @@
       "acceptedSentences": [
         "I drink neither coffee nor tea.",
         "I do not drink either tea or coffee.",
-        "I do not drink either coffee or tea.",
-        "I neither drink tea nor coffee."
+        "I do not drink either coffee or tea."
       ]
     }
   ],

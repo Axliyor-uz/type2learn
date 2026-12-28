@@ -64,10 +64,6 @@ const UNITS = [
   "51-however-therefore",
   "52-according-to",
 ];
-/** The units that are not there yet. Take a unit out when it is made. */
-const STILL_TO_MAKE: readonly string[] = [
-];
-const MADE = UNITS.filter((name) => !STILL_TO_MAKE.includes(name));
 /** The first six lessons are older than the rules for new units. */
 const OLD = ["daily-routine", "airport", "university-life", "talking-about-projects", "cv-and-experience", "job-interview"];
 /** The first grammar units came before the list of rules. */
@@ -91,8 +87,8 @@ const withoutMarks = (text: string) => text.replaceAll("**", "");
 
 describe("the course", () => {
   it("has its units in this order", () => {
-    expect(readdirSync("data/lessons")).toEqual(MADE.map((name) => `${name}.json`));
-    expect(files.map(({ id }) => id)).toEqual(MADE.map((name) => name.slice(3)));
+    expect(readdirSync("data/lessons")).toEqual(UNITS.map((name) => `${name}.json`));
+    expect(files.map(({ id }) => id)).toEqual(UNITS.map((name) => name.slice(3)));
   });
 
   it("gets harder and not easier", () => {
@@ -219,13 +215,10 @@ describe("the grammar rules", () => {
   });
 
   it("have forms that are items in their unit", () => {
-    const later = STILL_TO_MAKE.map((name) => name.slice(3));
-    const missing = rules
-      .filter(({ unit }) => !later.includes(unit))
-      .flatMap(({ number, unit, forms }) => {
-        const words = files.find(({ id }) => id === unit)?.items.map(({ word }) => word) ?? [];
-        return forms.filter((form) => !words.includes(form)).map((form) => `${number}: “${form}” is not in ${unit}`);
-      });
+    const missing = rules.flatMap(({ number, unit, forms }) => {
+      const words = files.find(({ id }) => id === unit)?.items.map(({ word }) => word) ?? [];
+      return forms.filter((form) => !words.includes(form)).map((form) => `${number}: “${form}” is not in ${unit}`);
+    });
     expect(missing).toEqual([]);
   });
 

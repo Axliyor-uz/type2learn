@@ -205,7 +205,7 @@
       "sentence": "I had not only a headache but also a cough.",
       "sentenceUzbek": "Menda nafaqat bosh ogʻrigʻi, balki yoʻtal ham bor edi.",
       "acceptedSentences": [
-        "I not only had a headache but also a cough.",
+        "I had not only a cough but also a headache.",
         "I not only had a headache, but I also had a cough."
       ]
     },
