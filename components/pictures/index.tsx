@@ -1,11 +1,15 @@
 import { complete, type Question } from "@/lib/lesson-file";
+import { ADVERB_PLACES } from "./AdverbPlaces";
 import { AM_IS_ARE } from "./AmIsAre";
+import { BALL_AND_BOX } from "./BallAndBox";
 import { CAN_MUST_SHOULD } from "./CanMustShould";
+import { DAYS_LINE } from "./DaysLine";
 import { EIGHT_KINDS } from "./EightKinds";
 import { EVERY_DAY_NOW } from "./EveryDayNow";
 import { FINISHED_TIME } from "./FinishedTime";
 import { HAVE_LIVED } from "./HaveLived";
 import { HERE_THERE } from "./HereThere";
+import { HOW_MUCH } from "./HowMuch";
 import { IF_THEN } from "./IfThen";
 import { IN_ON_AT } from "./InOnAt";
 import { NOW_OR_PLANNED } from "./NowOrPlanned";
@@ -28,8 +32,12 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["question-blocks", QUESTION_BLOCKS],
   ["finished-time", FINISHED_TIME],
   ["every-day-now", EVERY_DAY_NOW],
+  ["how-much", HOW_MUCH],
   ["have-lived", HAVE_LIVED],
+  ["adverb-places", ADVERB_PLACES],
   ["three-houses", THREE_HOUSES],
+  ["ball-and-box", BALL_AND_BOX],
+  ["days-line", DAYS_LINE],
   ["now-or-planned", NOW_OR_PLANNED],
   ["can-must-should", CAN_MUST_SHOULD],
   ["if-then", IF_THEN],
