@@ -14,6 +14,7 @@ import { HERE_THERE } from "./HereThere";
 import { HOW_MUCH } from "./HowMuch";
 import { IF_THEN } from "./IfThen";
 import { IN_ON_AT } from "./InOnAt";
+import { LAMP_BLOCKS } from "./LampBlocks";
 import { LET_MAKE_HELP } from "./LetMakeHelp";
 import { LONG_AND_SHORT } from "./LongAndShort";
 import { NOW_OR_PLANNED } from "./NowOrPlanned";
@@ -24,9 +25,12 @@ import { QUESTION_BLOCKS } from "./QuestionBlocks";
 import { REASON_RESULT } from "./ReasonResult";
 import { SHE_WORKS } from "./SheWorks";
 import { SURE_LINE } from "./SureLine";
+import { THREE_CARDS } from "./ThreeCards";
 import { THREE_HOUSES } from "./ThreeHouses";
+import { TRAIN_FIRST } from "./TrainFirst";
 import { TWO_BASKETS } from "./TwoBaskets";
 import { VILLAGE_AND_SNOW } from "./VillageAndSnow";
+import { WRONG_WORDS } from "./WrongWords";
 
 /** The drawings by the name in “learn”. */
 export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
@@ -57,6 +61,10 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["borrow-lend", BORROW_LEND],
   ["if-then", IF_THEN],
   ["village-and-snow", VILLAGE_AND_SNOW],
+  ["lamp-blocks", LAMP_BLOCKS],
+  ["wrong-words", WRONG_WORDS],
+  ["train-first", TRAIN_FIRST],
+  ["three-cards", THREE_CARDS],
 ]);
 
 /** Draws nothing when it does not know the name. With a question, it marks the parts that explain the answer. */

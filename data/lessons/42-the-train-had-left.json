@@ -1,0 +1,229 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "the-train-had-left",
+  "title": "The train had left",
+  "level": "B1",
+  "topic": "grammar",
+  "learn": {
+    "question": "What was first?",
+    "picture": "train-first",
+    "examples": [
+      {
+        "english": "The shop **had closed**, so we went home.",
+        "uzbek": "Doʻkon yopilib boʻlgan edi, shuning uchun uyga ketdik."
+      },
+      {
+        "english": "I **had never flown** before that day.",
+        "uzbek": "Oʻsha kungacha hech qachon samolyotda uchmagan edim."
+      },
+      {
+        "english": "They **had been talking** for hours.",
+        "uzbek": "Ular soatlab gaplashib oʻtirishgan edi."
+      },
+      {
+        "english": "**By the time** he called, I **had gone** to bed.",
+        "uzbek": "U qoʻngʻiroq qilguncha, men yotib boʻlgan edim."
+      }
+    ],
+    "table": [
+      ["past perfect: first", "the train **had left**"],
+      ["past simple: later", "I arrived"],
+      ["past perfect continuous: how long", "we **had been waiting**"],
+      ["at that moment or before it", "**by the time** I came"]
+    ],
+    "choose": [
+      {
+        "sentence": "When we got to the cinema, the film ___.",
+        "options": ["has started", "had started"],
+        "right": "had started"
+      },
+      {
+        "sentence": "I was not hungry because I ___ lunch.",
+        "options": ["had ate", "had eaten"],
+        "right": "had eaten"
+      },
+      {
+        "sentence": "He had ___ for two hours when I came.",
+        "options": ["been sleeping", "sleeping"],
+        "right": "been sleeping"
+      },
+      {
+        "sentence": "___ I got home, everybody had gone to bed.",
+        "options": ["By the time", "By the time when"],
+        "right": "By the time"
+      },
+      {
+        "sentence": "Had you ___ her name before?",
+        "options": ["hear", "heard"],
+        "right": "heard"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "had left",
+      "partOfSpeech": "past perfect",
+      "ipa": "/həd ˈleft/",
+      "uzbek": "ketib qolgan edi",
+      "sentence": "When I arrived, the train had left.",
+      "sentenceUzbek": "Men yetib kelganimda, poyezd ketib qolgan edi.",
+      "formInSentence": "had left",
+      "note": "The train was first, so it has “had”: the train had left. I was second: I arrived.",
+      "acceptedSentences": [
+        "The train had left when I arrived.",
+        "When I arrived, the train had already left.",
+        "The train had already left when I arrived.",
+        "By the time I arrived, the train had left.",
+        "When I got there, the train had left.",
+        "By the time I arrived, the train had already left."
+      ]
+    },
+    {
+      "word": "had never seen",
+      "partOfSpeech": "past perfect",
+      "ipa": "/həd ˌnevə ˈsiːn/",
+      "uzbek": "hech qachon koʻrmagan edi",
+      "sentence": "She had never seen the sea before that summer.",
+      "sentenceUzbek": "U oʻsha yozgacha dengizni hech qachon koʻrmagan edi.",
+      "formInSentence": "had never seen",
+      "note": "“Hech qachon koʻrmagan” has two parts with “no”, but English has only “never”: she had never seen it.",
+      "acceptedSentences": [
+        "He had never seen the sea before that summer.",
+        "Before that summer she had never seen the sea.",
+        "Before that summer he had never seen the sea.",
+        "Until that summer she had never seen the sea.",
+        "Until that summer he had never seen the sea."
+      ]
+    },
+    {
+      "word": "had not eaten",
+      "partOfSpeech": "past perfect",
+      "ipa": "/həd nɒt ˈiːtn/",
+      "uzbek": "yemagan edim",
+      "sentence": "I was hungry because I had not eaten all day.",
+      "sentenceUzbek": "Och edim, chunki kun boʻyi hech narsa yemagan edim.",
+      "formInSentence": "had not eaten",
+      "note": "After “had” comes the third form: eat, ate, eaten. Say “I had not eaten”, not “I had not ate”.",
+      "acceptedSentences": [
+        "I had not eaten all day, so I was hungry.",
+        "I was hungry because I had not eaten anything all day.",
+        "Because I had not eaten all day, I was hungry.",
+        "I had not eaten anything all day, so I was hungry."
+      ]
+    },
+    {
+      "word": "had forgotten",
+      "partOfSpeech": "past perfect",
+      "ipa": "/həd fəˈɡɒtn/",
+      "uzbek": "unutgan edim",
+      "sentence": "I had forgotten my key, so I could not get in.",
+      "sentenceUzbek": "Kalitimni unutgan edim, shuning uchun ichkariga kira olmadim.",
+      "formInSentence": "had forgotten",
+      "note": "First I forgot the key, and then I came to the door. The first thing has “had”.",
+      "acceptedSentences": [
+        "I could not get in because I had forgotten my key.",
+        "Because I had forgotten my key, I could not get in.",
+        "I had forgotten my keys, so I could not get in.",
+        "I had forgotten my key, so I could not enter.",
+        "I had forgotten the key, so I could not get in."
+      ]
+    },
+    {
+      "word": "had you",
+      "partOfSpeech": "past perfect, question",
+      "ipa": "/ˈhæd ju/",
+      "uzbek": "(siz) …ganmidingiz?",
+      "sentence": "Had you met him before the party?",
+      "sentenceUzbek": "U bilan bazmdan oldin tanishganmidingiz?",
+      "formInSentence": "had you",
+      "note": "In a question “had” goes before “you”: Had you met him? Not “Did you had met him?”",
+      "acceptedSentences": [
+        "Had you met her before the party?",
+        "Had you already met him before the party?",
+        "Had you already met her before the party?",
+        "Before the party, had you met him?"
+      ]
+    },
+    {
+      "word": "had been waiting",
+      "partOfSpeech": "past perfect continuous",
+      "ipa": "/həd bɪn ˈweɪtɪŋ/",
+      "uzbek": "(… beri) kutayotgan edik",
+      "sentence": "We had been waiting for an hour when the bus came.",
+      "sentenceUzbek": "Avtobus kelganda, biz bir soatdan beri kutayotgan edik.",
+      "formInSentence": "had been waiting",
+      "note": "“Bir soatdan beri” says how long, so it is “had been waiting”, not “were waiting for an hour”.",
+      "acceptedSentences": [
+        "When the bus came, we had been waiting for an hour.",
+        "We had been waiting for an hour when the bus arrived.",
+        "When the bus arrived, we had been waiting for an hour.",
+        "We had been waiting for one hour when the bus came.",
+        "By the time the bus came, we had been waiting an hour."
+      ]
+    },
+    {
+      "word": "had been working",
+      "partOfSpeech": "past perfect continuous",
+      "ipa": "/həd bɪn ˈwɜːkɪŋ/",
+      "uzbek": "(tun boʻyi) ishlagan edi",
+      "sentence": "He was tired because he had been working all night.",
+      "sentenceUzbek": "U charchagan edi, chunki tun boʻyi ishlagan edi.",
+      "formInSentence": "had been working",
+      "note": "“Tun boʻyi” says how long, so use “had been” and “-ing”: he had been working all night.",
+      "acceptedSentences": [
+        "She was tired because she had been working all night.",
+        "He had been working all night, so he was tired.",
+        "She had been working all night, so she was tired.",
+        "He was tired because he had been working the whole night."
+      ]
+    },
+    {
+      "word": "by the time",
+      "partOfSpeech": "conjunction",
+      "ipa": "/baɪ ðə ˈtaɪm/",
+      "uzbek": "…gunimizcha, …guncha",
+      "sentence": "By the time we arrived, the film had started.",
+      "sentenceUzbek": "Biz yetib borgunimizcha, film boshlangan edi.",
+      "formInSentence": "by the time",
+      "note": "There is no “when” after it: by the time we arrived, not “by the time when we arrived”.",
+      "acceptedSentences": [
+        "The film had started by the time we arrived.",
+        "By the time we arrived, the film had already started.",
+        "By the time we got there, the film had started.",
+        "By the time we arrived, the movie had started.",
+        "By the time we arrived, the film had begun.",
+        "The film had already started by the time we arrived."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I had forgotten my password.",
+      "sentenceUzbek": "Men parolimni unutib qoʻygan edim.",
+      "acceptedSentences": [
+        "I had forgotten the password.",
+        "I had forgotten what my password was."
+      ]
+    },
+    {
+      "sentence": "By the time the guests came, the soup was cold.",
+      "sentenceUzbek": "Mehmonlar kelguncha, shoʻrva sovib qolgan edi.",
+      "acceptedSentences": [
+        "The soup was cold by the time the guests came.",
+        "By the time the guests arrived, the soup was cold.",
+        "By the time the guests came, the soup had gone cold.",
+        "By the time the guests came, the soup had got cold."
+      ]
+    },
+    {
+      "sentence": "My uncle had left before breakfast.",
+      "sentenceUzbek": "Amakim nonushtadan oldin ketgan edi.",
+      "acceptedSentences": [
+        "My uncle had already left before breakfast.",
+        "Before breakfast my uncle had left.",
+        "My uncle had left before we had breakfast."
+      ]
+    }
+  ]
+}
