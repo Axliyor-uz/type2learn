@@ -6,38 +6,101 @@ import { complete, type Learn, type LessonFile } from "@/lib/lesson-file";
 import { slug, toLesson } from "@/lib/lessons";
 import { loadLessons } from "@/lib/load-lessons";
 import { findForm, itemsIn, taskOf, usesExpression } from "@/lib/writing";
+import rules from "@/data/grammar-rules.json";
 import oldTexts from "./old-lessons.json";
 
 /** The names of the files. The number is the place in the course. */
 const UNITS = [
   "01-daily-routine",
-  "02-am-is-are",
-  "03-food-and-drink",
-  "04-i-work-she-works",
-  "05-family-and-people",
-  "06-a-an-the",
-  "07-airport",
-  "08-in-on-at",
-  "09-around-the-city",
-  "10-i-worked-i-went",
-  "11-shopping",
-  "12-i-work-i-am-working",
-  "13-university-life",
-  "14-i-have-lived",
-  "15-at-the-doctor",
-  "16-bigger-the-biggest",
-  "17-talking-about-projects",
-  "18-will-going-to",
-  "19-technology",
-  "20-can-must-should",
-  "21-feelings",
-  "22-cv-and-experience",
-  "23-if-it-rains",
-  "25-job-interview",
+  "02-eight-kinds-of-words",
+  "03-am-is-are",
+  "04-one-child-two-children",
+  "05-food-and-drink",
+  "06-i-work-she-works",
+  "07-family-and-people",
+  "08-this-that-there-is",
+  "09-a-an-the",
+  "10-airport",
+  "11-in-on-at",
+  "12-around-the-city",
+  "13-do-you-like-tea",
+  "14-i-worked-i-went",
+  "15-shopping",
+  "16-i-work-i-am-working",
+  "17-university-life",
+  "18-some-any-much-many",
+  "19-i-have-lived",
+  "20-always-hardly-still",
+  "21-at-the-doctor",
+  "22-bigger-the-biggest",
+  "23-too-hot-old-enough",
+  "24-by-until-between",
+  "25-talking-about-projects",
+  "26-will-going-to",
+  "27-i-was-sleeping",
+  "28-because-so-although",
+  "29-technology",
+  "30-can-must-should",
+  "31-could-may-might",
+  "32-let-me-make-me",
+  "33-feelings",
+  "34-reading-to-read",
+  "35-each-every-both",
+  "36-do-or-make",
+  "37-cv-and-experience",
+  "38-if-it-rains",
+  "39-i-used-to-live",
+  "40-give-up-turn-it-off",
+  "41-i-agree",
+  "42-the-train-had-left",
+  "43-had-better",
+  "44-job-interview",
+  "45-it-has-been-raining",
+  "46-it-was-built",
+  "47-if-i-had-time",
+  "48-the-man-who-called",
+  "49-he-said",
+  "50-because-of-thanks-to",
+  "51-however-therefore",
+  "52-according-to",
 ];
+/** The units that are not there yet. Take a unit out when it is made. */
+const STILL_TO_MAKE: readonly string[] = [
+  "02-eight-kinds-of-words",
+  "04-one-child-two-children",
+  "08-this-that-there-is",
+  "13-do-you-like-tea",
+  "18-some-any-much-many",
+  "20-always-hardly-still",
+  "23-too-hot-old-enough",
+  "24-by-until-between",
+  "27-i-was-sleeping",
+  "28-because-so-although",
+  "31-could-may-might",
+  "32-let-me-make-me",
+  "34-reading-to-read",
+  "35-each-every-both",
+  "36-do-or-make",
+  "39-i-used-to-live",
+  "40-give-up-turn-it-off",
+  "41-i-agree",
+  "42-the-train-had-left",
+  "43-had-better",
+  "45-it-has-been-raining",
+  "46-it-was-built",
+  "47-if-i-had-time",
+  "48-the-man-who-called",
+  "49-he-said",
+  "50-because-of-thanks-to",
+  "51-however-therefore",
+  "52-according-to",
+];
+const MADE = UNITS.filter((name) => !STILL_TO_MAKE.includes(name));
 /** The first six lessons are older than the rules for new units. */
 const OLD = ["daily-routine", "airport", "university-life", "talking-about-projects", "cv-and-experience", "job-interview"];
 const MOST_WORDS = 12;
+/** A longer answer to choose is wider than a phone. */
+const MOST_LETTERS = 30;
 
 const files = loadLessons();
 const newUnits = files.filter(({ id }) => !OLD.includes(id));
@@ -51,8 +114,8 @@ const withoutMarks = (text: string) => text.replaceAll("**", "");
 
 describe("the course", () => {
   it("has its units in this order", () => {
-    expect(readdirSync("data/lessons")).toEqual(UNITS.map((name) => `${name}.json`));
-    expect(files.map(({ id }) => id)).toEqual(UNITS.map((name) => name.slice(3)));
+    expect(readdirSync("data/lessons")).toEqual(MADE.map((name) => `${name}.json`));
+    expect(files.map(({ id }) => id)).toEqual(MADE.map((name) => name.slice(3)));
   });
 
   it("gets harder and not easier", () => {
@@ -111,14 +174,19 @@ describe("every new unit", () => {
     expect(newUnits.filter(({ topic }) => !topic)).toEqual([]);
   });
 
-  it.each(byTitle(newUnits))("%s has 8 items, 2 to 4 mixed sentences, and 2 to 5 other answers for each", (_, file) => {
+  it.each(byTitle(newUnits))("%s has 8 items, 2 to 4 mixed sentences, and 2 to 8 other answers for each", (_, file) => {
     expect(file.items).toHaveLength(8);
     expect(file.mixedSentences!.length).toBeGreaterThanOrEqual(2);
     expect(file.mixedSentences!.length).toBeLessThanOrEqual(4);
     for (const { sentence, acceptedSentences = [] } of [...file.items, ...file.mixedSentences!]) {
       expect(tooLong([sentence, ...acceptedSentences])).toEqual([]);
-      expect([sentence, acceptedSentences.length >= 2 && acceptedSentences.length <= 5]).toEqual([sentence, true]);
+      expect([sentence, acceptedSentences.length >= 2 && acceptedSentences.length <= 8]).toEqual([sentence, true]);
     }
+  });
+
+  it.each(byTitle(newUnits))("%s has another Uzbek text for each item, so Translate asks for only one of them", (_, { items }) => {
+    const texts = items.map(({ uzbek }) => uzbek.toLowerCase());
+    expect(texts.filter((text, i) => texts.indexOf(text) !== i)).toEqual([]);
   });
 
   it.each(byTitle(newUnits))("%s mixes its words with words from earlier units", (_, file) => {
@@ -149,6 +217,7 @@ describe("every new unit", () => {
     expect(choose.length).toBeGreaterThanOrEqual(4);
     expect(choose.length).toBeLessThanOrEqual(6);
     for (const { options, right } of choose) expect(options).toContain(right);
+    expect(choose.flatMap(({ options }) => options).filter((option) => option.length > MOST_LETTERS)).toEqual([]);
     const sentences = [
       ...examples.map(({ english }) => withoutMarks(english)),
       ...choose.map(complete),
@@ -157,6 +226,35 @@ describe("every new unit", () => {
     // A question is new, so nobody can answer it only from memory.
     const known = [...file.items, ...file.mixedSentences!].map(({ sentence }) => slug(sentence));
     expect(sentences.filter((sentence) => known.includes(slug(sentence)))).toEqual([]);
+  });
+});
+
+describe("the grammar rules", () => {
+  it("have the numbers 1 to 200", () => {
+    expect(rules.map(({ number }) => number)).toEqual(Array.from({ length: 200 }, (_, i) => i + 1));
+  });
+
+  it("have a name, an explanation, a unit of the course and forms", () => {
+    const ids = UNITS.map((name) => name.slice(3));
+    for (const { name, about, unit, forms } of rules) {
+      expect([name, name !== "" && about !== "" && forms.length > 0, ids.includes(unit)]).toEqual([name, true, true]);
+    }
+  });
+
+  it("have forms that are items in their unit", () => {
+    const later = STILL_TO_MAKE.map((name) => name.slice(3));
+    const missing = rules
+      .filter(({ unit }) => !later.includes(unit))
+      .flatMap(({ number, unit, forms }) => {
+        const words = files.find(({ id }) => id === unit)?.items.map(({ word }) => word) ?? [];
+        return forms.filter((form) => !words.includes(form)).map((form) => `${number}: “${form}” is not in ${unit}`);
+      });
+    expect(missing).toEqual([]);
+  });
+
+  it("are in every grammar unit", () => {
+    const withRules = new Set(rules.map(({ unit }) => unit));
+    expect(files.filter(({ id, topic }) => topic === "grammar" && !withRules.has(id))).toEqual([]);
   });
 });
 

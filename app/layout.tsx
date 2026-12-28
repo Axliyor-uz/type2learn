@@ -6,7 +6,6 @@ import { AppSetup } from "@/components/AppSetup";
 import { DesignSystem } from "@/components/DesignSystem";
 import { LessonsProvider } from "@/components/LessonsProvider";
 import { APP_NAME, APP_TAGLINE } from "@/lib/app";
-import { loadLessons } from "@/lib/load-lessons";
 
 const commissioner = Commissioner({
   subsets: ["latin"],
@@ -46,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full">
         <DesignSystem>
           <AppSetup />
-          <LessonsProvider files={loadLessons()}>{children}</LessonsProvider>
+          <LessonsProvider>{children}</LessonsProvider>
         </DesignSystem>
       </body>
     </html>
