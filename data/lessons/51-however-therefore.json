@@ -1,0 +1,222 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "however-therefore",
+  "title": "however, therefore",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "But, so, also, or what for?",
+    "picture": "four-bridges",
+    "examples": [
+      {
+        "english": "I love this jacket. **However**, it is too expensive.",
+        "uzbek": "Bu kurtka menga juda yoqadi. Biroq u haddan tashqari qimmat."
+      },
+      {
+        "english": "The lift is broken. **Therefore**, we took the stairs.",
+        "uzbek": "Lift buzilgan. Shu sababli zinadan chiqdik."
+      },
+      {
+        "english": "He is saving money **in order to** travel.",
+        "uzbek": "U sayohat qilish uchun pul yigʻyapti."
+      }
+    ],
+    "table": [
+      ["but, new sentence", "**However**, it is far"],
+      ["so, formal", "**Therefore**, we closed it"],
+      ["and, stronger", "**Moreover**, it is cheap"],
+      ["and, another fact", "**In addition**, it is new"],
+      ["two good points", "**not only** kind **but also** clever"],
+      ["what for?", "**in order to** see"],
+      ["what for, formal", "**so as to** see"],
+      ["although", "**though** it is old"]
+    ],
+    "choose": [
+      {
+        "sentence": "I came here ___ English.",
+        "options": ["for to learn", "in order to learn"],
+        "right": "in order to learn"
+      },
+      {
+        "sentence": "The hotel was cheap. ___, the food was bad.",
+        "options": ["However", "Therefore"],
+        "right": "However"
+      },
+      {
+        "sentence": "It is raining. ___, we will stay at home.",
+        "options": ["Moreover", "Therefore"],
+        "right": "Therefore"
+      },
+      {
+        "sentence": "She speaks not only Uzbek ___ Russian.",
+        "options": ["but also", "and also"],
+        "right": "but also"
+      },
+      {
+        "sentence": "The room is clean. ___, it has a nice view.",
+        "options": ["However", "Moreover"],
+        "right": "Moreover"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "however",
+      "partOfSpeech": "adverb",
+      "ipa": "/haʊˈevə/",
+      "uzbek": "biroq (yangi gap boshida)",
+      "sentence": "The hotel is cheap. However, it is far from the centre.",
+      "sentenceUzbek": "Mehmonxona arzon. Biroq u markazdan uzoqda.",
+      "formInSentence": "however",
+      "note": "“Biroq” can join two sentences, but “however” starts a new one, and it has a comma after it.",
+      "acceptedSentences": [
+        "This hotel is cheap. However, it is far from the centre.",
+        "The hotel is cheap. However, it is far from the center.",
+        "The hotel is cheap. It is far from the centre, however.",
+        "The hotel is cheap, though it is far from the centre."
+      ]
+    },
+    {
+      "word": "therefore",
+      "partOfSpeech": "adverb, formal",
+      "ipa": "/ˈðeəfɔː/",
+      "uzbek": "shu sababli",
+      "sentence": "The road is icy. Therefore, please drive slowly.",
+      "sentenceUzbek": "Yoʻl muzlagan. Shu sababli, iltimos, sekin haydang.",
+      "formInSentence": "therefore",
+      "note": "“Therefore” is “so” in a formal text. It starts a new sentence and has a comma after it.",
+      "acceptedSentences": [
+        "The road is icy. Therefore, drive slowly, please.",
+        "The road is frozen. Therefore, please drive slowly.",
+        "There is ice on the road. Therefore, please drive slowly."
+      ]
+    },
+    {
+      "word": "moreover",
+      "partOfSpeech": "adverb, formal",
+      "ipa": "/mɔːrˈəʊvə/",
+      "uzbek": "bundan tashqari (m…)",
+      "sentence": "This phone is small. Moreover, it is very cheap.",
+      "sentenceUzbek": "Bu telefon kichkina. Bundan tashqari (m…), u juda arzon.",
+      "formInSentence": "moreover",
+      "note": "Both points go the same way: two good things, or two bad things. For “but”, say “however”.",
+      "acceptedSentences": [
+        "This phone is small. In addition, it is very cheap.",
+        "The phone is small. Moreover, it is very cheap.",
+        "This phone is small. Moreover, it is really cheap.",
+        "This phone is little. Moreover, it is very cheap."
+      ]
+    },
+    {
+      "word": "in addition",
+      "partOfSpeech": "adverb, formal",
+      "ipa": "/ɪn əˈdɪʃn/",
+      "uzbek": "bundan tashqari (i…)",
+      "sentence": "The room has a balcony. In addition, breakfast is free.",
+      "sentenceUzbek": "Xonaning balkoni bor. Bundan tashqari (i…), nonushta bepul.",
+      "formInSentence": "in addition",
+      "note": "Before a noun it has “to”: in addition to breakfast. Before a sentence it has only a comma.",
+      "acceptedSentences": [
+        "The room has a balcony. Moreover, breakfast is free.",
+        "The room has got a balcony. In addition, breakfast is free.",
+        "There is a balcony in the room. In addition, breakfast is free."
+      ]
+    },
+    {
+      "word": "not only … but also",
+      "partOfSpeech": "pair of words",
+      "ipa": "/nɒt ˈəʊnli bət ˈɔːlsəʊ/",
+      "uzbek": "nafaqat …, balki … ham",
+      "sentence": "He not only sings but also plays the guitar.",
+      "sentenceUzbek": "U nafaqat kuylaydi, balki gitara ham chaladi.",
+      "formInSentence": "not only sings but also",
+      "note": "Put the same kind of word after both parts: not only sings but also plays.",
+      "acceptedSentences": [
+        "She not only sings but also plays the guitar.",
+        "He not only sings, but he also plays the guitar.",
+        "She not only sings, but she also plays the guitar.",
+        "Not only does he sing, but he also plays the guitar.",
+        "Not only does she sing, but she also plays the guitar."
+      ]
+    },
+    {
+      "word": "in order to",
+      "partOfSpeech": "in order + infinitive",
+      "ipa": "/ɪn ˈɔːdə tə/",
+      "uzbek": "…ish uchun (i…)",
+      "sentence": "She went to London in order to study law.",
+      "sentenceUzbek": "U huquq oʻqish uchun (i…) Londonga ketdi.",
+      "formInSentence": "in order to",
+      "note": "“Oʻqish uchun” is “in order to study”, or only “to study”, but not “for to study”.",
+      "acceptedSentences": [
+        "He went to London in order to study law.",
+        "In order to study law, she went to London.",
+        "In order to study law, he went to London.",
+        "She went to London so as to study law.",
+        "He went to London so as to study law."
+      ]
+    },
+    {
+      "word": "so as to",
+      "partOfSpeech": "so as + infinitive, formal",
+      "ipa": "/ˈsəʊ əz tə/",
+      "uzbek": "…ish uchun (s…)",
+      "sentence": "We got up early so as to catch the train.",
+      "sentenceUzbek": "Poyezdga ulgurish uchun (s…) erta turdik.",
+      "formInSentence": "so as to",
+      "note": "After “so as to” comes only the verb: so as to catch, not “so as to catching”.",
+      "acceptedSentences": [
+        "We got up early in order to catch the train.",
+        "So as to catch the train, we got up early.",
+        "We woke up early so as to catch the train.",
+        "We got up early so as not to miss the train."
+      ]
+    },
+    {
+      "word": "though",
+      "partOfSpeech": "conjunction",
+      "ipa": "/ðəʊ/",
+      "uzbek": "… boʻlsa ham",
+      "sentence": "Though he is rich, he drives an old car.",
+      "sentenceUzbek": "U boy boʻlsa ham, eski mashina haydaydi.",
+      "formInSentence": "though",
+      "note": "“Though” is a short “although”. There is no “but” in the other part: though he is rich, he drives …",
+      "acceptedSentences": [
+        "He drives an old car though he is rich.",
+        "Even though he is rich, he drives an old car.",
+        "Though she is rich, she drives an old car.",
+        "She drives an old car though she is rich.",
+        "He drives an old car even though he is rich."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "I am tired. However, I must finish my essay.",
+      "sentenceUzbek": "Charchadim. Biroq essemni tugatishim kerak.",
+      "acceptedSentences": [
+        "I am tired. However, I have to finish my essay.",
+        "I am tired. However, I need to finish my essay.",
+        "I am tired. However, I must finish the essay."
+      ]
+    },
+    {
+      "sentence": "I had not only a headache but also a cough.",
+      "sentenceUzbek": "Menda nafaqat bosh ogʻrigʻi, balki yoʻtal ham bor edi.",
+      "acceptedSentences": [
+        "I not only had a headache but also a cough.",
+        "I not only had a headache, but I also had a cough."
+      ]
+    },
+    {
+      "sentence": "My cousin is saving money in order to buy a new laptop.",
+      "sentenceUzbek": "Amakivachcham yangi noutbuk sotib olish uchun (i…) pul yigʻyapti.",
+      "acceptedSentences": [
+        "My cousin is saving money so as to buy a new laptop.",
+        "My cousin is saving up in order to buy a new laptop.",
+        "My cousin is saving in order to buy a new laptop."
+      ]
+    }
+  ]
+}

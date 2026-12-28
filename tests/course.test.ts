@@ -66,10 +66,6 @@ const UNITS = [
 ];
 /** The units that are not there yet. Take a unit out when it is made. */
 const STILL_TO_MAKE: readonly string[] = [
-  "49-he-said",
-  "50-because-of-thanks-to",
-  "51-however-therefore",
-  "52-according-to",
 ];
 const MADE = UNITS.filter((name) => !STILL_TO_MAKE.includes(name));
 /** The first six lessons are older than the rules for new units. */

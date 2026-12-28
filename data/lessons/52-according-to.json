@@ -1,0 +1,228 @@
+{
+  "$schema": "../lesson.schema.json",
+  "version": 1,
+  "id": "according-to",
+  "title": "according to, on behalf of",
+  "level": "B2",
+  "topic": "grammar",
+  "learn": {
+    "question": "Which phrase is right in a formal letter?",
+    "picture": "formal-letter",
+    "examples": [
+      {
+        "english": "**According to** my sister, the film is good.",
+        "uzbek": "Singlimning aytishicha, film yaxshi."
+      },
+      {
+        "english": "**In my opinion**, it is too long.",
+        "uzbek": "Menimcha, u haddan tashqari uzun."
+      },
+      {
+        "english": "She spoke **on behalf of** the class.",
+        "uzbek": "U sinf nomidan gapirdi."
+      },
+      {
+        "english": "He called **with regard to** the job.",
+        "uzbek": "U ish masalasida qoʻngʻiroq qildi."
+      }
+    ],
+    "table": [
+      ["others say it", "**according to** the news"],
+      ["I think so", "**in my opinion**"],
+      ["for other people", "**on behalf of** my class"],
+      ["only one side", "**in terms of** price"],
+      ["“about”, formal", "**with regard to** your letter"],
+      ["you support it", "**in favour of** the plan"],
+      ["two things", "**in comparison with** last year"],
+      ["what for, formal", "**for the purpose of** research"],
+      ["what you want", "**with the aim of** helping"]
+    ],
+    "choose": [
+      {
+        "sentence": "___, this book is boring.",
+        "options": ["According to me", "In my opinion"],
+        "right": "In my opinion"
+      },
+      {
+        "sentence": "___ the news, it will snow.",
+        "options": ["According to", "According"],
+        "right": "According to"
+      },
+      {
+        "sentence": "She came with the aim ___ English.",
+        "options": ["to learn", "of learning"],
+        "right": "of learning"
+      },
+      {
+        "sentence": "I am writing with regard ___ your letter.",
+        "options": ["to", "of"],
+        "right": "to"
+      },
+      {
+        "sentence": "Most people are ___ favour of the plan.",
+        "options": ["on", "in"],
+        "right": "in"
+      }
+    ]
+  },
+  "items": [
+    {
+      "word": "according to",
+      "partOfSpeech": "preposition",
+      "ipa": "/əˈkɔːdɪŋ tə/",
+      "uzbek": "…ning aytishicha",
+      "sentence": "According to the doctor, she needs a rest.",
+      "sentenceUzbek": "Shifokorning aytishicha, u dam olishi kerak.",
+      "formInSentence": "according to",
+      "note": "Somebody else says it. “Menimcha” is “in my opinion”, not “according to me”.",
+      "acceptedSentences": [
+        "According to the doctor, he needs a rest.",
+        "According to the doctor, she needs to rest.",
+        "According to the doctor, he needs to rest.",
+        "According to the doctor, she should rest.",
+        "According to the doctor, he should rest.",
+        "According to the doctor, she must rest.",
+        "According to the doctor, he must rest.",
+        "She needs a rest, according to the doctor."
+      ]
+    },
+    {
+      "word": "on behalf of",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/ɒn bɪˈhɑːf əv/",
+      "uzbek": "… nomidan",
+      "sentence": "I thank you on behalf of my family.",
+      "sentenceUzbek": "Oilam nomidan sizga rahmat aytaman.",
+      "formInSentence": "on behalf of",
+      "note": "You speak for other people. The word is “on”, not “from”: on behalf of my family.",
+      "acceptedSentences": [
+        "On behalf of my family, I thank you.",
+        "On behalf of my family, thank you.",
+        "Thank you on behalf of my family.",
+        "I would like to thank you on behalf of my family."
+      ]
+    },
+    {
+      "word": "in terms of",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/ɪn ˈtɜːmz əv/",
+      "uzbek": "… jihatidan",
+      "sentence": "This car is the best in terms of price.",
+      "sentenceUzbek": "Narx jihatidan bu mashina eng yaxshisi.",
+      "formInSentence": "in terms of",
+      "note": "“Terms” always has “-s” here: in terms of price, in terms of time, in terms of quality.",
+      "acceptedSentences": [
+        "In terms of price, this car is the best.",
+        "In terms of price, this is the best car.",
+        "This is the best car in terms of price."
+      ]
+    },
+    {
+      "word": "with regard to",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/wɪð rɪˈɡɑːd tə/",
+      "uzbek": "… munosabati bilan",
+      "sentence": "I am writing with regard to your advertisement.",
+      "sentenceUzbek": "Sizga eʼloningiz munosabati bilan yozyapman.",
+      "formInSentence": "with regard to",
+      "note": "Say “with regard to”, without “-s”. “Regards” with “-s” is for the end of a letter.",
+      "acceptedSentences": [
+        "I am writing to you with regard to your advertisement.",
+        "I am writing with regard to your advert.",
+        "I am writing to you with regard to your advert."
+      ]
+    },
+    {
+      "word": "in favour of",
+      "partOfSpeech": "preposition",
+      "ipa": "/ɪn ˈfeɪvər əv/",
+      "uzbek": "…ni yoqlab, … tarafdori",
+      "sentence": "Most students are in favour of the new plan.",
+      "sentenceUzbek": "Koʻpchilik talabalar yangi reja tarafdori.",
+      "formInSentence": "in favour of",
+      "note": "You need “be” before it: they are in favour of the plan, not “they in favour of the plan”.",
+      "acceptedSentences": [
+        "Most of the students are in favour of the new plan.",
+        "The majority of students are in favour of the new plan.",
+        "Many students are in favour of the new plan."
+      ]
+    },
+    {
+      "word": "in comparison with",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/ɪn kəmˈpærɪsn wɪð/",
+      "uzbek": "… bilan solishtirganda",
+      "sentence": "Our house is small in comparison with yours.",
+      "sentenceUzbek": "Sizning uyingiz bilan solishtirganda, bizniki kichkina.",
+      "formInSentence": "in comparison with",
+      "note": "“Siznikidan kichikroq” is “smaller than yours”. With “in comparison with” you can say “small”.",
+      "acceptedSentences": [
+        "In comparison with yours, our house is small.",
+        "Our house is small in comparison with your house.",
+        "In comparison with your house, our house is small.",
+        "In comparison with your house, ours is small."
+      ]
+    },
+    {
+      "word": "for the purpose of",
+      "partOfSpeech": "preposition, very formal",
+      "ipa": "/fə ðə ˈpɜːpəs əv/",
+      "uzbek": "… maqsadida",
+      "sentence": "We collect this information for the purpose of research.",
+      "sentenceUzbek": "Biz bu maʼlumotni tadqiqot maqsadida yigʻamiz.",
+      "formInSentence": "for the purpose of",
+      "note": "It is only for very formal texts. To a friend, say “for research”.",
+      "acceptedSentences": [
+        "We collect this data for the purpose of research.",
+        "We are collecting this information for the purpose of research.",
+        "We gather this information for the purpose of research.",
+        "This information is collected for the purpose of research."
+      ]
+    },
+    {
+      "word": "with the aim of",
+      "partOfSpeech": "preposition, formal",
+      "ipa": "/wɪð ði ˈeɪm əv/",
+      "uzbek": "…ish niyatida",
+      "sentence": "They opened the school with the aim of helping girls.",
+      "sentenceUzbek": "Ular maktabni qizlarga yordam berish niyatida ochishdi.",
+      "formInSentence": "with the aim of",
+      "note": "After “of” the verb has “-ing”: with the aim of helping, not “with the aim to help”.",
+      "acceptedSentences": [
+        "They opened a school with the aim of helping girls.",
+        "With the aim of helping girls, they opened the school.",
+        "With the aim of helping girls, they opened a school.",
+        "They opened this school with the aim of helping girls."
+      ]
+    }
+  ],
+  "mixedSentences": [
+    {
+      "sentence": "According to the news, the weather will improve.",
+      "sentenceUzbek": "Yangiliklarda aytilishicha, ob-havo yaxshilanadi.",
+      "acceptedSentences": [
+        "The weather will improve, according to the news.",
+        "According to the news, the weather will get better.",
+        "According to the news, the weather is going to improve."
+      ]
+    },
+    {
+      "sentence": "In terms of price, this laptop is better.",
+      "sentenceUzbek": "Narx jihatidan bu noutbuk yaxshiroq.",
+      "acceptedSentences": [
+        "This laptop is better in terms of price.",
+        "In terms of the price, this laptop is better."
+      ]
+    },
+    {
+      "sentence": "On behalf of the team, I thank all our users.",
+      "sentenceUzbek": "Jamoa nomidan barcha foydalanuvchilarimizga rahmat aytaman.",
+      "acceptedSentences": [
+        "I thank all our users on behalf of the team.",
+        "On behalf of the team, I thank all of our users.",
+        "On behalf of our team, I thank all our users.",
+        "On behalf of the team, thank you to all our users."
+      ]
+    }
+  ]
+}

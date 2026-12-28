@@ -10,12 +10,15 @@ import { DOT_GROUPS } from "./DotGroups";
 import { EIGHT_KINDS } from "./EightKinds";
 import { EVERY_DAY_NOW } from "./EveryDayNow";
 import { FINISHED_TIME } from "./FinishedTime";
+import { FORMAL_LETTER } from "./FormalLetter";
+import { FOUR_BRIDGES } from "./FourBridges";
 import { HAVE_LIVED } from "./HaveLived";
 import { HERE_THERE } from "./HereThere";
 import { HOW_MUCH } from "./HowMuch";
 import { ICE_SEA_EXAM } from "./IceSeaExam";
 import { IF_THEN } from "./IfThen";
 import { IN_ON_AT } from "./InOnAt";
+import { INTO_THE_PAST } from "./IntoThePast";
 import { LAMP_BLOCKS } from "./LampBlocks";
 import { LET_MAKE_HELP } from "./LetMakeHelp";
 import { LONG_AND_SHORT } from "./LongAndShort";
@@ -33,6 +36,7 @@ import { THREE_HOUSES } from "./ThreeHouses";
 import { THREE_TIME_LINES } from "./ThreeTimeLines";
 import { TRAIN_FIRST } from "./TrainFirst";
 import { TWO_BASKETS } from "./TwoBaskets";
+import { TWO_WAYS } from "./TwoWays";
 import { VILLAGE_AND_SNOW } from "./VillageAndSnow";
 import { WRONG_WORDS } from "./WrongWords";
 
@@ -73,6 +77,10 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["builder-building", BUILDER_BUILDING],
   ["ice-sea-exam", ICE_SEA_EXAM],
   ["ring-around-one", RING_AROUND_ONE],
+  ["into-the-past", INTO_THE_PAST],
+  ["two-ways", TWO_WAYS],
+  ["four-bridges", FOUR_BRIDGES],
+  ["formal-letter", FORMAL_LETTER],
 ]);
 
 /** Draws nothing when it does not know the name. With a question, it marks the parts that explain the answer. */
