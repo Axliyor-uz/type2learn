@@ -2,8 +2,10 @@ import { complete, type Question } from "@/lib/lesson-file";
 import { ADVERB_PLACES } from "./AdverbPlaces";
 import { AM_IS_ARE } from "./AmIsAre";
 import { BALL_AND_BOX } from "./BallAndBox";
+import { BORROW_LEND } from "./BorrowLend";
 import { CAN_MUST_SHOULD } from "./CanMustShould";
 import { DAYS_LINE } from "./DaysLine";
+import { DOT_GROUPS } from "./DotGroups";
 import { EIGHT_KINDS } from "./EightKinds";
 import { EVERY_DAY_NOW } from "./EveryDayNow";
 import { FINISHED_TIME } from "./FinishedTime";
@@ -23,6 +25,8 @@ import { REASON_RESULT } from "./ReasonResult";
 import { SHE_WORKS } from "./SheWorks";
 import { SURE_LINE } from "./SureLine";
 import { THREE_HOUSES } from "./ThreeHouses";
+import { TWO_BASKETS } from "./TwoBaskets";
+import { VILLAGE_AND_SNOW } from "./VillageAndSnow";
 
 /** The drawings by the name in “learn”. */
 export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
@@ -48,7 +52,11 @@ export const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
   ["can-must-should", CAN_MUST_SHOULD],
   ["sure-line", SURE_LINE],
   ["let-make-help", LET_MAKE_HELP],
+  ["two-baskets", TWO_BASKETS],
+  ["dot-groups", DOT_GROUPS],
+  ["borrow-lend", BORROW_LEND],
   ["if-then", IF_THEN],
+  ["village-and-snow", VILLAGE_AND_SNOW],
 ]);
 
 /** Draws nothing when it does not know the name. With a question, it marks the parts that explain the answer. */

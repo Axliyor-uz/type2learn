@@ -66,10 +66,6 @@ const UNITS = [
 ];
 /** The units that are not there yet. Take a unit out when it is made. */
 const STILL_TO_MAKE: readonly string[] = [
-  "34-reading-to-read",
-  "35-each-every-both",
-  "36-do-or-make",
-  "39-i-used-to-live",
   "40-give-up-turn-it-off",
   "41-i-agree",
   "42-the-train-had-left",
